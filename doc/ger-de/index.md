@@ -20,7 +20,8 @@ verlangt.
 
 ## Installation
 
-1. `composer require se7enxweb/exponential-platform-custom-tags-bundle`
+1. `composer require "se7enxweb/exponential-platform-custom-tags-bundle:^4.0@dev"` (bis zur ersten Veröffentlichung des Branches 4.x gibt es nur seine Entwicklungsversion; ab der
+   Veröffentlichung genügt `composer require se7enxweb/exponential-platform-custom-tags-bundle`)
 2. `Exponential\Platform\CustomTags\ExponentialPlatformCustomTagsBundle` in `config/bundles.php` eintragen (2.x:
    `app/AppKernel.php`), falls Symfony Flex es nicht getan hat.
 3. `bin/console assets:install` und `bin/console cache:clear`.
