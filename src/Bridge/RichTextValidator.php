@@ -9,7 +9,7 @@ namespace Exponential\Platform\CustomTags\Bridge;
 
 use DOMDocument;
 use Exponential\Platform\CustomTags\Validation\DocumentValidator;
-use Ibexa\Contracts\FieldTypeRichText\RichText\ValidatorInterface;
+use EzSystems\EzPlatformRichText\eZ\RichText\ValidatorInterface;
 
 /**
  * Hooks the library's document validator into the rich text input validation of this generation.

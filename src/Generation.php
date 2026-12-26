@@ -13,30 +13,30 @@ namespace Exponential\Platform\CustomTags;
  * Each branch of the bundle carries one copy of this class with its own values; everything else in src/Library,
  * src/Validation, src/Manifest, src/Parity, src/Draft and src/Translation is the same file on every branch.
  *
- * Branch 4.x: Exponential Platform v4 (DXP 4.6, Platform Legacy 4.6, Nexus 1.2), Symfony 5.4, fieldtype-richtext 4.6.
+ * Branch 3.x: Exponential Platform v3 (DXP 3.3, Platform Legacy 3.3, Nexus 1.1), Symfony 5.4, ezplatform-richtext 2.3.
  */
 final class Generation
 {
     /** The bundle branch */
-    const BRANCH = '4.x';
+    const BRANCH = '3.x';
 
     /** The rich text semantic configuration root */
-    const RICHTEXT_CONFIG_ROOT = 'ibexa_fieldtype_richtext';
+    const RICHTEXT_CONFIG_ROOT = 'ezrichtext';
 
     /** The siteaccess-aware configuration root */
-    const SITEACCESS_CONFIG_ROOT = 'ibexa';
+    const SITEACCESS_CONFIG_ROOT = 'ezpublish';
 
     /** The rich text key under system.<scope>.fieldtypes */
     const SITEACCESS_FIELDTYPE_KEY = 'ezrichtext';
 
     /** The design namespace the templates are registered under */
-    const DESIGN_NAMESPACE = '@ibexadesign';
+    const DESIGN_NAMESPACE = '@ezdesign';
 
     /** The Online Editor */
-    const EDITOR = 'ckeditor5';
+    const EDITOR = 'alloyeditor';
 
     /** Whether enabled_attribute_types exists (custom attribute types may be registered) */
-    const OPEN_ATTRIBUTE_TYPES = true;
+    const OPEN_ATTRIBUTE_TYPES = false;
 
     /** The translation key prefix the rich text UI mappers use */
     const TRANSLATION_PREFIX = 'ezrichtext.custom_tags';
@@ -45,7 +45,7 @@ final class Generation
     const TRANSLATION_DOMAIN = 'custom_tags';
 
     /** The container tag of rich text input validators */
-    const VALIDATOR_TAG = 'ibexa.field_type.richtext.validator.input.xhtml5';
+    const VALIDATOR_TAG = 'ezrichtext.validator.input.ezxhtml5';
 
     /** The scope the editor configuration is written for */
     const EDITOR_SCOPE = 'admin_group';
