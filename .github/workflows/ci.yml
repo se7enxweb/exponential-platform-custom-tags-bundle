@@ -16,7 +16,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        php: ['8.4', '8.5']
+        php: ['8.3', '8.4', '8.5']
     steps:
       - uses: actions/checkout@v4
       - uses: shivammathur/setup-php@v2
@@ -31,7 +31,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/deps"
           cd "$RUNNER_TEMP/deps"
           composer init --no-interaction --name=local/deps
-          composer require --no-interaction --no-progress symfony/yaml:^8.1 symfony/console:^8.1 symfony/config:^8.1 symfony/dependency-injection:^8.1 symfony/http-kernel:^8.1 twig/twig:^3.0
+          composer require --no-interaction --no-progress symfony/yaml:^7.4 symfony/console:^7.4 symfony/config:^7.4 symfony/dependency-injection:^7.4 symfony/http-kernel:^7.4 twig/twig:^3.0
       - name: Tests
         run: CUSTOM_TAGS_AUTOLOAD="$RUNNER_TEMP/deps/vendor/autoload.php" php tests/run.php
       - name: Parity with the kernel manifest in this repository
