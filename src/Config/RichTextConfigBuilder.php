@@ -23,7 +23,7 @@ final class RichTextConfigBuilder
     private $library;
     /** @var string */
     private $designNamespace;
-    /** @var string ckeditor5 or alloyeditor */
+    /** @var string ckeditor5, alloyeditor (toolbars per siteaccess) or alloyeditor-admin-ui (2.5: toolbars from the admin UI) */
     private $editor;
     /** @var string[] */
     private $colorTokens;
@@ -97,7 +97,7 @@ final class RichTextConfigBuilder
             }
             $settings['toolbar'] = array( 'custom_tags_group' => array( 'priority' => 5, 'buttons' => $buttons ) );
         }
-        else
+        elseif ( $this->editor === 'alloyeditor' )
         {
             $toolbars = array();
             foreach ( $offered as $id )
