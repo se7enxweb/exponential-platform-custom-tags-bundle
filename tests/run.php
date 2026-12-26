@@ -163,6 +163,8 @@ $check( 'RC-04 CKEditor 5: custom_tags_group generated', $ck['custom_tags'] === 
                                                         && array_keys( $ck['toolbar']['custom_tags_group']['buttons'] ) === array( 'callout', 'video_player' ) );
 $alloy = ( new RichTextConfigBuilder( $library, '@ezdesign', 'alloyeditor', array() ) )->editorSettings( array( 'callout' ) );
 $check( 'RC-04 AlloyEditor: a toolbar per tag', isset( $alloy['toolbars']['callout']['buttons']['ezcustomtagedit'] ) && !isset( $alloy['toolbar'] ) );
+$alloy25 = ( new RichTextConfigBuilder( $library, '@ezdesign', 'alloyeditor-admin-ui', array() ) )->editorSettings( array( 'callout' ) );
+$check( 'RC-04 AlloyEditor 2.5: only the custom_tags list (no siteaccess toolbars)', $alloy25 === array( 'custom_tags' => array( 'callout' ) ) );
 
 // --- Container: the prepend writes the rich text configuration -----------------------------------------------
 $container = new ContainerBuilder();
