@@ -5,8 +5,6 @@
  * @license GNU General Public License v2.0 (or any later version)
  */
 
-declare(strict_types=1);
-
 namespace Exponential\Platform\CustomTags\Bridge;
 
 use DOMDocument;
@@ -19,12 +17,19 @@ use Ibexa\Contracts\FieldTypeRichText\RichText\ValidatorInterface;
  */
 final class RichTextValidator implements ValidatorInterface
 {
-    public function __construct(private readonly DocumentValidator $validator, private readonly bool $enabled = true)
+    /** @var DocumentValidator */
+    private $validator;
+    /** @var bool */
+    private $enabled;
+
+    public function __construct( DocumentValidator $validator, $enabled = true )
     {
+        $this->validator = $validator;
+        $this->enabled = (bool)$enabled;
     }
 
-    public function validateDocument(DOMDocument $xmlDocument): array
+    public function validateDocument( DOMDocument $xmlDocument ): array
     {
-        return $this->enabled ? $this->validator->validateDocument($xmlDocument) : [];
+        return $this->enabled ? $this->validator->validateDocument( $xmlDocument ) : array();
     }
 }

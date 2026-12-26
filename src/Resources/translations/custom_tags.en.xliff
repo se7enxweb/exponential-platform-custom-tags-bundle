@@ -14,92 +14,92 @@
         <source>exponential.custom_tags.consent.unavailable</source>
         <target>This content cannot be shown.</target>
       </trans-unit>
-      <trans-unit id="ef51b498f99e4ca1e1065c268ee7a372b5bea22e" resname="ibexa_richtext.custom_tags.Ausklappbarer_Textabschnitt.attributes.open.label">
-        <source>ibexa_richtext.custom_tags.Ausklappbarer_Textabschnitt.attributes.open.label</source>
+      <trans-unit id="97778f1e70c0f3c793d398e82ef7fcc718bab1b6" resname="ezrichtext.custom_tags.Ausklappbarer_Textabschnitt.attributes.open.label">
+        <source>ezrichtext.custom_tags.Ausklappbarer_Textabschnitt.attributes.open.label</source>
         <target>Open at first</target>
       </trans-unit>
-      <trans-unit id="5734f00091caa1c6747f3fe2233fe699f85987d9" resname="ibexa_richtext.custom_tags.Ausklappbarer_Textabschnitt.attributes.title.label">
-        <source>ibexa_richtext.custom_tags.Ausklappbarer_Textabschnitt.attributes.title.label</source>
+      <trans-unit id="538fff1a428f65cdaad69dfc34d4be3e0db36477" resname="ezrichtext.custom_tags.Ausklappbarer_Textabschnitt.attributes.title.label">
+        <source>ezrichtext.custom_tags.Ausklappbarer_Textabschnitt.attributes.title.label</source>
         <target>Summary</target>
       </trans-unit>
-      <trans-unit id="871556fdad388c779506312243587902ddf49489" resname="ibexa_richtext.custom_tags.Ausklappbarer_Textabschnitt.description">
-        <source>ibexa_richtext.custom_tags.Ausklappbarer_Textabschnitt.description</source>
+      <trans-unit id="58f375d8e8c5aa881b935cefcaa9075764e39430" resname="ezrichtext.custom_tags.Ausklappbarer_Textabschnitt.description">
+        <source>ezrichtext.custom_tags.Ausklappbarer_Textabschnitt.description</source>
         <target>A section with a visible summary that the reader opens and closes.</target>
       </trans-unit>
-      <trans-unit id="97d3f968fd4d231ff78b435e892f50c95495ce9c" resname="ibexa_richtext.custom_tags.Ausklappbarer_Textabschnitt.label">
-        <source>ibexa_richtext.custom_tags.Ausklappbarer_Textabschnitt.label</source>
+      <trans-unit id="e1f615708e2b2eabbc7048e35f4b00ae2b22b5a0" resname="ezrichtext.custom_tags.Ausklappbarer_Textabschnitt.label">
+        <source>ezrichtext.custom_tags.Ausklappbarer_Textabschnitt.label</source>
         <target>Collapsible section</target>
       </trans-unit>
-      <trans-unit id="a7fb79dd1ef217cb989446001c0c273fdd2b3c4f" resname="ibexa_richtext.custom_tags.callout.attributes.title.label">
-        <source>ibexa_richtext.custom_tags.callout.attributes.title.label</source>
+      <trans-unit id="c2ad343be4d070a5a62b23fa9e467d4d8c26b490" resname="ezrichtext.custom_tags.callout.attributes.title.label">
+        <source>ezrichtext.custom_tags.callout.attributes.title.label</source>
         <target>Heading</target>
       </trans-unit>
-      <trans-unit id="9e0c740c8a1452774a9d0cee030ec3a819f8ce68" resname="ibexa_richtext.custom_tags.callout.attributes.variant.choices.danger.label">
-        <source>ibexa_richtext.custom_tags.callout.attributes.variant.choices.danger.label</source>
+      <trans-unit id="09dd2a72d1ab1fc7f0b43d7ca3ef2c2bbf6d4102" resname="ezrichtext.custom_tags.callout.attributes.variant.choices.danger.label">
+        <source>ezrichtext.custom_tags.callout.attributes.variant.choices.danger.label</source>
         <target>Danger</target>
       </trans-unit>
-      <trans-unit id="bb5f8dc2fda3f4ba12b19940b1697bebd0ef1e2b" resname="ibexa_richtext.custom_tags.callout.attributes.variant.choices.info.label">
-        <source>ibexa_richtext.custom_tags.callout.attributes.variant.choices.info.label</source>
+      <trans-unit id="cdccbfad4a1be1d28358b20fe2090ae6d13f921e" resname="ezrichtext.custom_tags.callout.attributes.variant.choices.info.label">
+        <source>ezrichtext.custom_tags.callout.attributes.variant.choices.info.label</source>
         <target>Info</target>
       </trans-unit>
-      <trans-unit id="7ac3310f187cb6f0794fc9c84a7cd53baec0466d" resname="ibexa_richtext.custom_tags.callout.attributes.variant.choices.success.label">
-        <source>ibexa_richtext.custom_tags.callout.attributes.variant.choices.success.label</source>
+      <trans-unit id="aab5144a158012094c27b410853330c3a3242b87" resname="ezrichtext.custom_tags.callout.attributes.variant.choices.success.label">
+        <source>ezrichtext.custom_tags.callout.attributes.variant.choices.success.label</source>
         <target>Success</target>
       </trans-unit>
-      <trans-unit id="05fc11e96f03e0504f584c1c8733ebe190b8886c" resname="ibexa_richtext.custom_tags.callout.attributes.variant.choices.tip.label">
-        <source>ibexa_richtext.custom_tags.callout.attributes.variant.choices.tip.label</source>
+      <trans-unit id="329d18ca8f53549d106989806b87113e90d745fb" resname="ezrichtext.custom_tags.callout.attributes.variant.choices.tip.label">
+        <source>ezrichtext.custom_tags.callout.attributes.variant.choices.tip.label</source>
         <target>Tip</target>
       </trans-unit>
-      <trans-unit id="95801785b72b5cec36e4a1a67a714a596d686a4b" resname="ibexa_richtext.custom_tags.callout.attributes.variant.choices.warning.label">
-        <source>ibexa_richtext.custom_tags.callout.attributes.variant.choices.warning.label</source>
+      <trans-unit id="22acbe433542d6568a0739366a2566d6ac9b9297" resname="ezrichtext.custom_tags.callout.attributes.variant.choices.warning.label">
+        <source>ezrichtext.custom_tags.callout.attributes.variant.choices.warning.label</source>
         <target>Warning</target>
       </trans-unit>
-      <trans-unit id="623c400203adf49d97fc4848576706e08d0a9d1e" resname="ibexa_richtext.custom_tags.callout.attributes.variant.label">
-        <source>ibexa_richtext.custom_tags.callout.attributes.variant.label</source>
+      <trans-unit id="e37e7655c8c119c3ff51b180c019674ae4e7d382" resname="ezrichtext.custom_tags.callout.attributes.variant.label">
+        <source>ezrichtext.custom_tags.callout.attributes.variant.label</source>
         <target>Kind</target>
       </trans-unit>
-      <trans-unit id="acdb15b93adc9e5d978291cefa30a9a019545c68" resname="ibexa_richtext.custom_tags.callout.description">
-        <source>ibexa_richtext.custom_tags.callout.description</source>
+      <trans-unit id="4fc598920ac90c1cf4a11f4b93fb959c3ea17719" resname="ezrichtext.custom_tags.callout.description">
+        <source>ezrichtext.custom_tags.callout.description</source>
         <target>A highlighted note that draws attention to a tip, a warning or other information.</target>
       </trans-unit>
-      <trans-unit id="9798e0d83a10edc688a65ad225d7e1d399bc4e2a" resname="ibexa_richtext.custom_tags.callout.label">
-        <source>ibexa_richtext.custom_tags.callout.label</source>
+      <trans-unit id="17c997fc698761e19e87785ac118bc8d7b835ac4" resname="ezrichtext.custom_tags.callout.label">
+        <source>ezrichtext.custom_tags.callout.label</source>
         <target>Callout</target>
       </trans-unit>
-      <trans-unit id="52a3db2c43bfe8a02af2a12b6a6439cbc0210c48" resname="ibexa_richtext.custom_tags.collapsible_section.attributes.open.label">
-        <source>ibexa_richtext.custom_tags.collapsible_section.attributes.open.label</source>
+      <trans-unit id="6a4133f1fbb6f8de284636b17832a62f095c9d86" resname="ezrichtext.custom_tags.collapsible_section.attributes.open.label">
+        <source>ezrichtext.custom_tags.collapsible_section.attributes.open.label</source>
         <target>Open at first</target>
       </trans-unit>
-      <trans-unit id="ba05ddc2e023c6dde42ea1221e1c18765e75f1ab" resname="ibexa_richtext.custom_tags.collapsible_section.attributes.title.label">
-        <source>ibexa_richtext.custom_tags.collapsible_section.attributes.title.label</source>
+      <trans-unit id="9da54b95c0b811df6b555bf63ffc00e1e33cd61b" resname="ezrichtext.custom_tags.collapsible_section.attributes.title.label">
+        <source>ezrichtext.custom_tags.collapsible_section.attributes.title.label</source>
         <target>Summary</target>
       </trans-unit>
-      <trans-unit id="e411a9f44658947a25bf8fb9f553cdfadfe8e835" resname="ibexa_richtext.custom_tags.collapsible_section.description">
-        <source>ibexa_richtext.custom_tags.collapsible_section.description</source>
+      <trans-unit id="19688e8afb05ad73880210f02073d49d8f89d4d9" resname="ezrichtext.custom_tags.collapsible_section.description">
+        <source>ezrichtext.custom_tags.collapsible_section.description</source>
         <target>A section with a visible summary that the reader opens and closes.</target>
       </trans-unit>
-      <trans-unit id="21ac1ddc991eaa74ba6cbb8dcc0caddb88f44be5" resname="ibexa_richtext.custom_tags.collapsible_section.label">
-        <source>ibexa_richtext.custom_tags.collapsible_section.label</source>
+      <trans-unit id="40c8109d98d03e9e0a638f4ee5814bbf0b9c68cf" resname="ezrichtext.custom_tags.collapsible_section.label">
+        <source>ezrichtext.custom_tags.collapsible_section.label</source>
         <target>Collapsible section</target>
       </trans-unit>
-      <trans-unit id="d94eb7bcd73e402563a345d4ed8b9810ed16142d" resname="ibexa_richtext.custom_tags.video_player.attributes.start.label">
-        <source>ibexa_richtext.custom_tags.video_player.attributes.start.label</source>
+      <trans-unit id="574c3cb498f261063320882d0b528e1a8f199f85" resname="ezrichtext.custom_tags.video_player.attributes.start.label">
+        <source>ezrichtext.custom_tags.video_player.attributes.start.label</source>
         <target>Start at (seconds)</target>
       </trans-unit>
-      <trans-unit id="476f266a84a3153c18b336c343c25d0ac2ab2840" resname="ibexa_richtext.custom_tags.video_player.attributes.title.label">
-        <source>ibexa_richtext.custom_tags.video_player.attributes.title.label</source>
+      <trans-unit id="e468c3a39e81dc5f8c2324d937dbdcc4d4ce6c18" resname="ezrichtext.custom_tags.video_player.attributes.title.label">
+        <source>ezrichtext.custom_tags.video_player.attributes.title.label</source>
         <target>Title</target>
       </trans-unit>
-      <trans-unit id="138033bc7e388898c5ac2216353f19362f7f2639" resname="ibexa_richtext.custom_tags.video_player.attributes.url.label">
-        <source>ibexa_richtext.custom_tags.video_player.attributes.url.label</source>
+      <trans-unit id="e24e054eb346162c4e715b38b5e426dbd4a400b9" resname="ezrichtext.custom_tags.video_player.attributes.url.label">
+        <source>ezrichtext.custom_tags.video_player.attributes.url.label</source>
         <target>Video address</target>
       </trans-unit>
-      <trans-unit id="65d4a622c56be719227d5321f5b50363cfe27baf" resname="ibexa_richtext.custom_tags.video_player.description">
-        <source>ibexa_richtext.custom_tags.video_player.description</source>
+      <trans-unit id="ed501725968a8c8c6b31b71239430944a19d00c0" resname="ezrichtext.custom_tags.video_player.description">
+        <source>ezrichtext.custom_tags.video_player.description</source>
         <target>A YouTube or Vimeo video that loads only after the reader chose to, with a link that works without JavaScript.</target>
       </trans-unit>
-      <trans-unit id="45d255ac80f0e2952fa26a2504e0412edce86c72" resname="ibexa_richtext.custom_tags.video_player.label">
-        <source>ibexa_richtext.custom_tags.video_player.label</source>
+      <trans-unit id="0e6a8bea48b25f1c787391083ebfe7425c22141e" resname="ezrichtext.custom_tags.video_player.label">
+        <source>ezrichtext.custom_tags.video_player.label</source>
         <target>Video player</target>
       </trans-unit>
     </body>

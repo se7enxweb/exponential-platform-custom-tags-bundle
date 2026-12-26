@@ -13,12 +13,12 @@ namespace Exponential\Platform\CustomTags;
  * Each branch of the bundle carries one copy of this class with its own values; everything else in src/Library,
  * src/Validation, src/Manifest, src/Parity, src/Draft and src/Translation is the same file on every branch.
  *
- * Branch 6.x: Exponential Platform v6 (DXP v3.0, Platform Legacy 6.0, Nexus 6), Symfony 8, fieldtype-richtext 6.0.
+ * Branch 4.x: Exponential Platform v4 (DXP 4.6, Platform Legacy 4.6, Nexus 1.2), Symfony 5.4, fieldtype-richtext 4.6.
  */
 final class Generation
 {
     /** The bundle branch */
-    const BRANCH = '6.x';
+    const BRANCH = '4.x';
 
     /** The rich text semantic configuration root */
     const RICHTEXT_CONFIG_ROOT = 'ibexa_fieldtype_richtext';
@@ -27,7 +27,7 @@ final class Generation
     const SITEACCESS_CONFIG_ROOT = 'ibexa';
 
     /** The rich text key under system.<scope>.fieldtypes */
-    const SITEACCESS_FIELDTYPE_KEY = 'ibexa_richtext';
+    const SITEACCESS_FIELDTYPE_KEY = 'ezrichtext';
 
     /** The design namespace the templates are registered under */
     const DESIGN_NAMESPACE = '@ibexadesign';
@@ -39,7 +39,7 @@ final class Generation
     const OPEN_ATTRIBUTE_TYPES = true;
 
     /** The translation key prefix the rich text UI mappers use */
-    const TRANSLATION_PREFIX = 'ibexa_richtext.custom_tags';
+    const TRANSLATION_PREFIX = 'ezrichtext.custom_tags';
 
     /** The translation domain of custom tag labels */
     const TRANSLATION_DOMAIN = 'custom_tags';
