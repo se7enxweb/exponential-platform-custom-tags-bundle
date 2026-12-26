@@ -13,12 +13,12 @@ namespace Exponential\Platform\CustomTags;
  * Each branch of the bundle carries one copy of this class with its own values; everything else in src/Library,
  * src/Validation, src/Manifest, src/Parity, src/Draft and src/Translation is the same file on every branch.
  *
- * Branch 3.x: Exponential Platform v3 (DXP 3.3, Platform Legacy 3.3, Nexus 1.1), Symfony 5.4, ezplatform-richtext 2.3.
+ * Branch 2.x: Exponential Platform v2 (DXP 2.5, Platform Legacy 2.5, Nexus 1.0), Symfony 3.4, ezplatform-richtext 1.1.
  */
 final class Generation
 {
     /** The bundle branch */
-    const BRANCH = '3.x';
+    const BRANCH = '2.x';
 
     /** The rich text semantic configuration root */
     const RICHTEXT_CONFIG_ROOT = 'ezrichtext';

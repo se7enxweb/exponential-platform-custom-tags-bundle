@@ -19,16 +19,16 @@
         }
     ],
     "require": {
-        "php": "^7.3 || ^8.0",
+        "php": "^7.4 || ^8.0",
         "ext-dom": "*",
         "ext-json": "*",
-        "se7enxweb/ezplatform-richtext": "^2.3.26",
-        "symfony/config": "^5.4",
-        "symfony/console": "^5.4",
-        "symfony/dependency-injection": "^5.4",
-        "symfony/http-kernel": "^5.4",
-        "symfony/yaml": "^5.4",
-        "twig/twig": "^2.12 || ^3.0"
+        "se7enxweb/ezplatform-richtext": "^1.1.16",
+        "symfony/config": "^3.4",
+        "symfony/console": "^3.4",
+        "symfony/dependency-injection": "^3.4",
+        "symfony/http-kernel": "^3.4",
+        "symfony/yaml": "^3.4",
+        "twig/twig": "^2.12"
     },
     "autoload": {
         "psr-4": {
@@ -45,7 +45,7 @@
     },
     "extra": {
         "branch-alias": {
-            "dev-3.x": "3.0.x-dev"
+            "dev-2.x": "2.0.x-dev"
         }
     },
     "config": {
