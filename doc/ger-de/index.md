@@ -15,7 +15,7 @@ verlangt.
 | DXP v3.0, Platform Legacy 6.0, Nexus 6 | 6.x |
 | DXP 5.x, Platform Legacy 5.0, Nexus 1.3 | 5.x |
 | DXP 4.6, Platform Legacy 4.6, Nexus 1.2 | 4.x |
-| DXP 3.3, Platform Legacy 3.3, Nexus 1.1 | 3.x |
+| DXP 3.3, Platform Legacy 3.3, Nexus 1.1, Exponential Platform 3.2 | 3.x |
 | DXP 2.5, Platform Legacy 2.5, Nexus 1.0 | 2.x |
 
 ## Installation

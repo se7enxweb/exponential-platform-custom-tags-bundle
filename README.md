@@ -11,7 +11,7 @@ configuration at runtime.
 | 6.x | v6 | DXP v3.0, Platform Legacy 6.0, Nexus 6 | 8 | fieldtype-richtext 6.0 | CKEditor 5 | 8.4+ |
 | 5.x | v5 | DXP 5.x, Platform Legacy 5.0, Nexus 1.3 | 7.4 | fieldtype-richtext 5.0 | CKEditor 5 | 8.3+ |
 | 4.x | v4 | DXP 4.6, Platform Legacy 4.6, Nexus 1.2 | 5.4 | fieldtype-richtext 4.6 | CKEditor 5 | 7.4+ |
-| 3.x | v3 | DXP 3.3, Platform Legacy 3.3, Nexus 1.1 | 5.4 | ezplatform-richtext 2.3 | AlloyEditor | 7.3+ |
+| 3.x | v3 | DXP 3.3, Platform Legacy 3.3, Nexus 1.1, Exponential Platform 3.2 | 5.4 | ezplatform-richtext 2.3 | AlloyEditor | 7.3+ |
 | 2.x | v2 | DXP 2.5, Platform Legacy 2.5, Nexus 1.0 | 3.4 | ezplatform-richtext 1.1 | AlloyEditor | 7.4+ |
 
 ## Install
