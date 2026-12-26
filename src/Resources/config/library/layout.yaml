@@ -1,0 +1,47 @@
+# The layout family of the Exponential Platform custom tag library (its own definitions; decision: a separate
+# library). Kept in step with the Exponential kernel library by exponential:custom-tags:parity.
+# since: the library release the tag arrived in (the same number in the kernel library).
+tags:
+    callout:
+        label: Callout
+        description: 'A highlighted note that draws attention to a tip, a warning or other information.'
+        family: layout
+        since: 6.0.15
+        in_default_set: true
+        contains: block
+        attributes:
+            variant:
+                type: select
+                default: info
+                options:
+                    - info
+                    - tip
+                    - warning
+                    - danger
+                    - success
+                label: Kind
+            title:
+                type: text
+                max: 120
+                label: Heading
+    collapsible_section:
+        label: 'Collapsible section'
+        description: 'A section with a visible summary that the reader opens and closes.'
+        family: layout
+        since: 6.0.15
+        in_default_set: true
+        aliases:
+            - Ausklappbarer_Textabschnitt
+        attribute_aliases:
+            Name: title
+        contains: block
+        attributes:
+            title:
+                type: text
+                required: true
+                max: 200
+                label: Summary
+            open:
+                type: boolean
+                default: 'false'
+                label: 'Open at first'

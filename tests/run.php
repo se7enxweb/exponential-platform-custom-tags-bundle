@@ -1,0 +1,303 @@
+<?php
+
+/**
+ * The bundle's tests, without a database and without a Platform installation: php tests/run.php
+ *
+ * Autoload: vendor/autoload.php, or the file named by CUSTOM_TAGS_AUTOLOAD (symfony/yaml, symfony/console,
+ * symfony/config, symfony/dependency-injection, symfony/http-kernel and twig/twig are enough).
+ * Prints PASS/FAIL per check and exits 1 when any check fails.
+ *
+ * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
+ * @license GNU General Public License v2.0 (or any later version)
+ */
+
+$root = dirname( __DIR__ );
+require getenv( 'CUSTOM_TAGS_AUTOLOAD' ) ?: $root . '/vendor/autoload.php';
+spl_autoload_register( function ( $class ) use ( $root )
+{
+    $prefix = 'Exponential\\Platform\\CustomTags\\';
+    if ( strpos( $class, $prefix ) === 0 )
+    {
+        $file = $root . '/src/' . str_replace( '\\', '/', substr( $class, strlen( $prefix ) ) ) . '.php';
+        if ( is_file( $file ) )
+        {
+            require $file;
+        }
+    }
+} );
+
+use Exponential\Platform\CustomTags\Config\RichTextConfigBuilder;
+use Exponential\Platform\CustomTags\Consent\VideoFacade;
+use Exponential\Platform\CustomTags\DependencyInjection\ExponentialPlatformCustomTagsExtension;
+use Exponential\Platform\CustomTags\Draft\DraftGenerator;
+use Exponential\Platform\CustomTags\Generation;
+use Exponential\Platform\CustomTags\Library\Attribute;
+use Exponential\Platform\CustomTags\Library\Definition;
+use Exponential\Platform\CustomTags\Library\Library;
+use Exponential\Platform\CustomTags\Library\LibraryLoader;
+use Exponential\Platform\CustomTags\Manifest\Manifest;
+use Exponential\Platform\CustomTags\Parity\Exceptions;
+use Exponential\Platform\CustomTags\Parity\ParityChecker;
+use Exponential\Platform\CustomTags\Translation\XliffCatalogue;
+use Exponential\Platform\CustomTags\Twig\CustomTagsExtension;
+use Exponential\Platform\CustomTags\Validation\DocumentValidator;
+use Symfony\Component\DependencyInjection\ContainerBuilder;
+use Symfony\Component\Yaml\Yaml;
+
+$failures = 0;
+$checks = 0;
+$check = function ( $name, $condition, $detail = '' ) use ( &$failures, &$checks )
+{
+    $checks++;
+    if ( $condition )
+    {
+        echo "PASS $name\n";
+        return;
+    }
+    $failures++;
+    echo "FAIL $name" . ( $detail !== '' ? " -- $detail" : '' ) . "\n";
+};
+$throws = function ( callable $callable )
+{
+    try
+    {
+        $callable();
+    }
+    catch ( \InvalidArgumentException $e )
+    {
+        return $e->getMessage();
+    }
+    return null;
+};
+
+$libraryDir = $root . '/src/Resources/config/library';
+$library = LibraryLoader::load( array( $libraryDir ) );
+$manifest = Manifest::fromFile( $root . '/tests/fixtures/kernel-manifest.json' );
+
+// --- Attribute -----------------------------------------------------------------------------------------------
+$number = new Attribute( 'n', array( 'type' => 'number', 'min' => 0, 'max' => 10 ) );
+$check( 'AT-01 number in range', $number->validate( '5' ) === null );
+$check( 'AT-01 number below min', $number->validate( '-1' ) !== null );
+$check( 'AT-01 number above max', $number->validate( '11' ) !== null );
+$check( 'AT-01 not a number', $number->validate( 'x' ) !== null );
+$check( 'AT-02 empty optional is fine', $number->validate( '' ) === null );
+$required = new Attribute( 'r', array( 'type' => 'text', 'required' => true, 'max' => 3 ) );
+$check( 'AT-02 empty required fails', $required->validate( '' ) !== null );
+$check( 'AT-03 text length counts characters, not bytes', $required->validate( 'äöü' ) === null && $required->validate( 'äöüß' ) !== null );
+$url = new Attribute( 'u', array( 'type' => 'url', 'schemes' => array( 'https' ) ) );
+$check( 'AT-04 https allowed', $url->validate( 'https://example.com/' ) === null );
+$check( 'AT-04 scheme check is case-insensitive', $url->validate( 'JavaScript:alert(1)' ) !== null && $url->validate( 'HTTPS://example.com' ) === null );
+$check( 'AT-04 protocol-relative refused', $url->validate( '//evil.example' ) !== null );
+$check( 'AT-04 control characters refused', $url->validate( "java\tscript:alert(1)" ) !== null );
+$check( 'AT-04 internal links allowed', $url->validate( 'ezlocation://42' ) === null && $url->validate( 'eznode://42' ) === null );
+$select = new Attribute( 's', array( 'type' => 'select', 'options' => 'a;b' ) );
+$check( 'AT-05 select options from a ; list', $select->options() === array( 'a', 'b' ) && $select->validate( 'b' ) === null && $select->validate( 'c' ) !== null );
+$check( 'AT-05 select needs options', $throws( function () { new Attribute( 's', array( 'type' => 'select' ) ); } ) !== null );
+$check( 'AT-06 unknown type refused', $throws( function () { new Attribute( 'x', array( 'type' => 'blob' ) ); } ) !== null );
+$check( 'AT-07 boolean', ( new Attribute( 'b', array( 'type' => 'boolean' ) ) )->validate( 'maybe' ) !== null );
+$check( 'AT-07 date', ( new Attribute( 'd', array( 'type' => 'date' ) ) )->validate( '2026-12-26' ) === null
+                      && ( new Attribute( 'd', array( 'type' => 'date' ) ) )->validate( '26.12.2026' ) !== null );
+$check( 'AT-07 node takes location ids', ( new Attribute( 'l', array( 'type' => 'node' ) ) )->validate( '42' ) === null
+                                         && ( new Attribute( 'l', array( 'type' => 'node' ) ) )->validate( 'abc' ) !== null );
+$check( 'AT-07 color tokens', ( new Attribute( 'c', array( 'type' => 'color' ) ) )->validate( 'accent' ) === null
+                              && ( new Attribute( 'c', array( 'type' => 'color' ) ) )->validate( '#fff' ) !== null );
+$check( 'AT-08 pattern', ( new Attribute( 'p', array( 'type' => 'text', 'pattern' => '^[a-z]+$' ) ) )->validate( 'Abc' ) !== null );
+$check( 'AT-08 a broken pattern fails closed', ( new Attribute( 'p', array( 'type' => 'text', 'pattern' => '(' ) ) )->validate( 'a' ) !== null );
+
+// --- Definition and Library ----------------------------------------------------------------------------------
+$check( 'DF-01 invalid id refused', $throws( function () { new Definition( '1abc', array() ); } ) !== null );
+$check( 'DF-01 reserved attribute names refused', $throws( function () { new Definition( 'x', array( 'attributes' => array( 'align' => 'text' ) ) ); } ) !== null );
+$check( 'DF-01 contains must be known', $throws( function () { new Definition( 'x', array( 'contains' => 'some' ) ); } ) !== null );
+$check( 'DF-01 javascript must be a file name', $throws( function () { new Definition( 'x', array( 'javascript' => array( '../x.js' ) ) ); } ) !== null );
+$nest = new Definition( 'n', array( 'contains' => 'inline', 'allowed_children' => array( 'a' ) ) );
+$check( 'DF-02 nesting: inline only', !$nest->mayContain( 'a', false ) && $nest->mayContain( 'a', true ) );
+$check( 'DF-02 nesting: allowed children', !$nest->mayContain( 'b', true ) );
+$check( 'DF-02 nesting: none', !( new Definition( 'n', array( 'contains' => 'none' ) ) )->mayContain( 'a', true ) );
+$check( 'LB-01 the bundle library loads', count( $library->definitions() ) >= 3 );
+$check( 'LB-02 aliases resolve exactly, case-sensitive', $library->resolve( 'Ausklappbarer_Textabschnitt' ) !== null
+                                                       && $library->resolve( 'Ausklappbarer_Textabschnitt' )->id() === 'collapsible_section'
+                                                       && $library->resolve( 'ausklappbarer_textabschnitt' ) === null );
+$check( 'LB-02 attribute aliases resolve', $library->resolve( 'collapsible_section' )->attribute( 'Name' )->name() === 'title' );
+$check( 'LB-03 an alias that is a tag id is refused', $throws( function () { new Library( array( new Definition( 'a', array() ), new Definition( 'b', array( 'aliases' => array( 'a' ) ) ) ) ); } ) !== null );
+$check( 'LB-03 a tag defined twice is refused', $throws( function () { new Library( array( new Definition( 'a', array() ), new Definition( 'a', array() ) ) ); } ) !== null );
+$small = new Library( array( new Definition( 'a', array( 'in_default_set' => true ) ), new Definition( 'b', array() ), new Definition( 'c', array( 'aliases' => array( 'C_alt' ) ) ) ) );
+$check( 'LB-04 default set', $small->offered() === array( 'a' ) );
+$check( 'LB-04 all / none', $small->offered( 'all' ) === array( 'a', 'b', 'c' ) && $small->offered( 'none' ) === array() );
+$check( 'LB-04 enabled and disabled (aliases too)', $small->offered( 'default', array( 'C_alt' ), array( 'a' ) ) === array( 'c' ) );
+$check( 'LB-05 a broken library file names the file', strpos( (string)$throws( function () use ( $root ) {
+    $dir = sys_get_temp_dir() . '/exp-ct-' . getmypid();
+    @mkdir( $dir );
+    file_put_contents( $dir . '/bad.yaml', "tags:\n    '9x': {}\n" );
+    try { LibraryLoader::load( array( $dir ) ); } finally { unlink( $dir . '/bad.yaml' ); rmdir( $dir ); }
+} ), 'bad.yaml' ) !== false );
+
+// --- Rich text configuration ---------------------------------------------------------------------------------
+$builder = new RichTextConfigBuilder( $library, Generation::DESIGN_NAMESPACE, Generation::EDITOR, Attribute::DEFAULT_COLOR_TOKENS );
+$customTags = $builder->customTags();
+$check( 'RC-01 every tag and alias is configured', isset( $customTags['callout'], $customTags['collapsible_section'], $customTags['video_player'], $customTags['Ausklappbarer_Textabschnitt'] ) );
+$check( 'RC-01 template in the design namespace', $customTags['callout']['template'] === Generation::DESIGN_NAMESPACE . '/custom_tags/callout.html.twig' );
+$check( 'RC-01 an alias renders with the tag template', $customTags['Ausklappbarer_Textabschnitt']['template'] === $customTags['collapsible_section']['template'] );
+$check( 'RC-02 attribute alias names accepted under the alias only', isset( $customTags['Ausklappbarer_Textabschnitt']['attributes']['Name'] )
+                                                                   && !isset( $customTags['collapsible_section']['attributes']['Name'] )
+                                                                   && $customTags['Ausklappbarer_Textabschnitt']['attributes']['Name']['required'] === false );
+$check( 'RC-03 types map to the five Platform types', $customTags['callout']['attributes']['variant']['type'] === 'choice'
+                                                     && $customTags['callout']['attributes']['variant']['choices'] === array( 'info', 'tip', 'warning', 'danger', 'success' )
+                                                     && $customTags['video_player']['attributes']['url']['type'] === 'link'
+                                                     && $customTags['video_player']['attributes']['start']['type'] === 'number'
+                                                     && $customTags['collapsible_section']['attributes']['open']['type'] === 'boolean'
+                                                     && $customTags['collapsible_section']['attributes']['open']['default_value'] === false );
+$allowed = array( 'string', 'number', 'boolean', 'choice', 'link' );
+$onlyKnown = true;
+foreach ( $customTags as $entry )
+{
+    foreach ( $entry['attributes'] as $spec )
+    {
+        $onlyKnown = $onlyKnown && in_array( $spec['type'], $allowed, true ) && ( $spec['type'] === 'choice' || !isset( $spec['choices'] ) );
+    }
+}
+$check( 'RC-03 only types every line accepts; choices only on choice', $onlyKnown );
+$ck = ( new RichTextConfigBuilder( $library, '@ibexadesign', 'ckeditor5', array() ) )->editorSettings( array( 'callout', 'video_player' ) );
+$check( 'RC-04 CKEditor 5: custom_tags_group generated', $ck['custom_tags'] === array( 'callout', 'video_player' )
+                                                        && array_keys( $ck['toolbar']['custom_tags_group']['buttons'] ) === array( 'callout', 'video_player' ) );
+$alloy = ( new RichTextConfigBuilder( $library, '@ezdesign', 'alloyeditor', array() ) )->editorSettings( array( 'callout' ) );
+$check( 'RC-04 AlloyEditor: a toolbar per tag', isset( $alloy['toolbars']['callout']['buttons']['ezcustomtagedit'] ) && !isset( $alloy['toolbar'] ) );
+
+// --- Container: the prepend writes the rich text configuration -----------------------------------------------
+$container = new ContainerBuilder();
+$container->setParameter( 'kernel.project_dir', $root );
+$extension = new ExponentialPlatformCustomTagsExtension();
+$container->registerExtension( $extension );
+$container->loadFromExtension( 'exponential_platform_custom_tags', array( 'disabled' => array( 'video_player' ), 'scopes' => array( 'admin_group', 'site_group' ) ) );
+$extension->prepend( $container );
+$richtext = $container->getExtensionConfig( Generation::RICHTEXT_CONFIG_ROOT );
+$siteaccess = $container->getExtensionConfig( Generation::SITEACCESS_CONFIG_ROOT );
+$check( 'DI-01 custom_tags prepended under ' . Generation::RICHTEXT_CONFIG_ROOT, isset( $richtext[0]['custom_tags']['video_player'] ), json_encode( array_keys( $richtext ) ) );
+$editor = isset( $siteaccess[0]['system']['admin_group']['fieldtypes'][Generation::SITEACCESS_FIELDTYPE_KEY] ) ? $siteaccess[0]['system']['admin_group']['fieldtypes'][Generation::SITEACCESS_FIELDTYPE_KEY] : array();
+$check( 'DI-02 offered tags per scope; disabled tags still render', isset( $editor['custom_tags'] ) && !in_array( 'video_player', $editor['custom_tags'], true )
+                                                                && in_array( 'callout', $editor['custom_tags'], true )
+                                                                && isset( $siteaccess[0]['system']['site_group'] ) );
+$extension->load( $container->getExtensionConfig( 'exponential_platform_custom_tags' ), $container );
+$check( 'DI-03 services load', $container->hasDefinition( 'Exponential\\Platform\\CustomTags\\Bridge\\RichTextValidator' )
+                               && $container->getDefinition( 'Exponential\\Platform\\CustomTags\\Bridge\\RichTextValidator' )->hasTag( Generation::VALIDATOR_TAG ) );
+
+// --- Document validation -------------------------------------------------------------------------------------
+$docbook = function ( $body )
+{
+    $document = new DOMDocument();
+    $document->loadXML( '<?xml version="1.0" encoding="UTF-8"?>' . "\n" . '<section xmlns="http://docbook.org/ns/docbook" xmlns:ezxhtml="http://ibexa.co/xmlns/dxp/docbook/xhtml" version="5.0-variant ezpublish-1.0">' . $body . '</section>' );
+    return $document;
+};
+$validator = new DocumentValidator( $library );
+$ok = $docbook( '<eztemplate name="callout"><ezcontent><para>x</para></ezcontent><ezconfig><ezvalue key="variant">tip</ezvalue></ezconfig></eztemplate>' );
+$check( 'DV-01 a valid tag passes', $validator->validateDocument( $ok ) === array() );
+$bad = $docbook( "\n" . '<eztemplate name="callout"><ezcontent><para>x</para></ezcontent><ezconfig><ezvalue key="variant">loud</ezvalue></ezconfig></eztemplate>' );
+$errors = $validator->validateDocument( $bad );
+$check( 'DV-02 a wrong value fails with the tag and the line', count( $errors ) === 1 && strpos( $errors[0], "custom tag 'callout' (line 3)" ) === 0, implode( ' | ', $errors ) );
+$scheme = $docbook( '<eztemplate name="video_player"><ezcontent/><ezconfig><ezvalue key="url">javascript:alert(1)</ezvalue><ezvalue key="title">t</ezvalue></ezconfig></eztemplate>' );
+$check( 'DV-03 URL scheme refused', count( $validator->validateDocument( $scheme ) ) === 1 );
+$missing = $docbook( '<eztemplate name="video_player"><ezcontent/><ezconfig><ezvalue key="title">t</ezvalue></ezconfig></eztemplate>' );
+$check( 'DV-04 a missing required attribute fails', count( $validator->validateDocument( $missing ) ) === 1 );
+$alias = $docbook( '<eztemplate name="Ausklappbarer_Textabschnitt"><ezcontent><para>x</para></ezcontent><ezconfig><ezvalue key="Name">Mehr</ezvalue></ezconfig></eztemplate>' );
+$check( 'DV-05 alias with an attribute alias passes', $validator->validateDocument( $alias ) === array(), implode( ' | ', $validator->validateDocument( $alias ) ) );
+$unknown = $docbook( '<eztemplate name="someone_elses_tag"><ezconfig><ezvalue key="x">y</ezvalue></ezconfig></eztemplate><eztemplate name="callout"><ezcontent/><ezconfig><ezvalue key="legacy_extra">kept</ezvalue></ezconfig></eztemplate>' );
+$check( 'DV-06 tags outside the library and undeclared attributes are left alone', $validator->validateDocument( $unknown ) === array() );
+$nested = new DocumentValidator( new Library( array( new Definition( 'outer', array( 'contains' => 'inline' ) ), new Definition( 'inner', array() ) ) ) );
+$nestedDoc = $docbook( '<eztemplate name="outer"><ezcontent><eztemplate name="inner"><ezcontent/></eztemplate><para><eztemplateinline name="inner"><ezcontent/></eztemplateinline></para></ezcontent></eztemplate>' );
+$nestedErrors = $nested->validateDocument( $nestedDoc );
+$check( 'DV-07 nesting: a block child of an inline-only tag fails, the inline child passes', count( $nestedErrors ) === 1 && strpos( $nestedErrors[0], "may not contain custom tag 'inner'" ) !== false, implode( ' | ', $nestedErrors ) );
+$style = $docbook( '<eztemplate name="callout" type="style"><ezcontent/></eztemplate>' );
+$check( 'DV-08 custom styles are not checked', $validator->validateDocument( $style ) === array() );
+
+// --- Parity, drafts, translations ----------------------------------------------------------------------------
+$catalogue = XliffCatalogue::fromDirectory( Generation::TRANSLATION_PREFIX, $root . '/src/Resources/translations' );
+$exceptions = Exceptions::fromFile( $root . '/src/Resources/config/parity-exceptions.yaml' );
+$results = ( new ParityChecker( $manifest, $library, $exceptions, $catalogue ) )->check();
+$summary = array();
+foreach ( $results as $result )
+{
+    $summary[] = $result['status'] . ' ' . $result['tag'] . ': ' . $result['message'];
+}
+$check( 'PY-01 the library matches the kernel manifest, labels in every language', ParityChecker::passed( $results ), implode( ' | ', $summary ) );
+$check( 'PY-01 both languages shipped', $catalogue->locales() === array( 'de', 'en' ) );
+$tags = $manifest->tags();
+$drift = $tags;
+$drift['callout']['attributes']['variant']['options'][] = 'loud';
+$driftData = array( 'schema' => Manifest::SCHEMA, 'tags' => $drift );
+$check( 'PY-02 drift is reported', !ParityChecker::passed( ( new ParityChecker( new Manifest( $driftData ), $library ) )->check() ) );
+$trusted = $tags;
+$trusted['callout']['trusted'] = true;
+$check( 'PY-03 a trusted kernel tag fails unless it is an exception', !ParityChecker::passed( ( new ParityChecker( new Manifest( array( 'schema' => Manifest::SCHEMA, 'tags' => $trusted ) ), $library ) )->check() )
+                                                                    && ParityChecker::passed( ( new ParityChecker( new Manifest( array( 'schema' => Manifest::SCHEMA, 'tags' => $trusted ) ), $library, array( 'callout' => 'raw HTML' ) ) )->check() ) );
+$check( 'PY-04 not a manifest is refused', $throws( function () { new Manifest( array( 'tags' => array() ) ); } ) !== null );
+$generator = new DraftGenerator( $manifest, new Library( array() ), array(), Generation::TRANSLATION_PREFIX );
+$files = $generator->files();
+$check( 'DR-01 drafts for every kernel tag the library lacks', count( $generator->pending() ) === count( $tags ) && isset( $files['config/library/layout.yaml'], $files['translations/custom_tags.en.xliff'] ) );
+$drafted = array();
+foreach ( $files as $path => $contents )
+{
+    if ( strpos( $path, 'config/library/' ) === 0 )
+    {
+        $data = Yaml::parse( $contents );
+        $drafted += $data['tags'];
+    }
+}
+$shipped = array();
+foreach ( LibraryLoader::files( array( $libraryDir ) ) as $file )
+{
+    $data = Yaml::parse( file_get_contents( $file ) );
+    $shipped += $data['tags'];
+}
+ksort( $drafted );
+ksort( $shipped );
+$check( 'DR-02 the shipped library equals what the generator drafts from the kernel manifest', $drafted == $shipped );
+$check( 'DR-03 nothing pending against the shipped library', ( new DraftGenerator( $manifest, $library, $exceptions, Generation::TRANSLATION_PREFIX ) )->files() === array() );
+$xliff = XliffCatalogue::write( 'de', array( 'b' => 'Zwei & <drei>', 'a' => 'Eins' ) );
+$tmp = sys_get_temp_dir() . '/exp-ct-' . getmypid() . '.xliff';
+file_put_contents( $tmp, $xliff );
+$read = XliffCatalogue::read( $tmp );
+unlink( $tmp );
+$check( 'TR-01 XLIFF round trip, sorted, escaped', $read === array( 'a' => 'Eins', 'b' => 'Zwei & <drei>' ) && strpos( $xliff, 'resname="a"' ) < strpos( $xliff, 'resname="b"' ) );
+$check( 'TR-02 DOCTYPE refused', $throws( function () { $f = sys_get_temp_dir() . '/exp-ct-dtd-' . getmypid() . '.xliff'; file_put_contents( $f, '<?xml version="1.0"?><!DOCTYPE x [<!ENTITY e SYSTEM "file:///etc/passwd">]><x>&e;</x>' ); try { XliffCatalogue::read( $f ); } finally { unlink( $f ); } } ) !== null );
+
+// --- Video facade --------------------------------------------------------------------------------------------
+$yt = VideoFacade::video( 'https://www.youtube.com/watch?v=dQw4w9WgXcQ', 30 );
+$check( 'VF-01 YouTube through youtube-nocookie, start kept', $yt && $yt['frame'] === 'https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?autoplay=1&start=30' && $yt['link'] === 'https://www.youtube.com/watch?v=dQw4w9WgXcQ&t=30s' );
+$vimeo = VideoFacade::video( 'https://vimeo.com/76979871' );
+$check( 'VF-02 Vimeo with dnt', $vimeo && $vimeo['frame'] === 'https://player.vimeo.com/video/76979871?autoplay=1&dnt=1' );
+$check( 'VF-03 anything else is no video', VideoFacade::video( 'https://evil.example/watch?v=dQw4w9WgXcQ' ) === null && VideoFacade::video( 'javascript:alert(1)' ) === null );
+foreach ( array( VideoFacade::video( 'https://youtu.be/dQw4w9WgXcQ' ), $yt, $vimeo ) as $video )
+{
+    $check( 'VF-04 frame host is one of the allowed hosts', in_array( parse_url( $video['frame'], PHP_URL_HOST ), VideoFacade::FRAME_HOSTS, true ) );
+}
+
+// --- Templates -----------------------------------------------------------------------------------------------
+$loader = new \Twig\Loader\FilesystemLoader();
+$loader->addPath( $root . '/src/Resources/views/themes/standard', trim( Generation::DESIGN_NAMESPACE, '@' ) );
+$twig = new \Twig\Environment( $loader, array( 'strict_variables' => true, 'autoescape' => 'html' ) );
+$twig->addExtension( new CustomTagsExtension( $library, true ) );
+$twig->addFilter( new \Twig\TwigFilter( 'trans', function ( $id, array $parameters = array(), $domain = null ) { return strtr( $id, $parameters ); } ) );
+$render = function ( $name, array $params, $content = '<p>Inner</p>' ) use ( $twig, $customTags )
+{
+    return $twig->render( $customTags[$name]['template'], array( 'name' => $name, 'params' => $params, 'content' => $content, 'align' => null ) );
+};
+$hostile = '"><script>alert(1)</script>';
+$html = $render( 'callout', array( 'variant' => 'tip', 'title' => $hostile ) );
+$check( 'TP-01 callout: root markup, kind class, heading linked', strpos( $html, '<aside class="exp-tag exp-tag-callout exp-tag-callout--tip" data-exp-tag="callout" role="note" aria-labelledby="exp-tag-callout-' ) === 0, $html );
+$check( 'TP-02 values escaped, inner content raw', strpos( $html, '<script>alert(1)</script>' ) === false && strpos( $html, '&lt;script&gt;' ) !== false && strpos( $html, '<p>Inner</p>' ) !== false );
+$check( 'TP-03 assets once per page', substr_count( $html . $render( 'callout', array() ), 'customtags.css' ) === 1 );
+$check( 'TP-04 an unknown kind falls back to info', strpos( $render( 'callout', array( 'variant' => 'x" onclick="y' ) ), 'exp-tag-callout--info' ) !== false );
+$details = $render( 'Ausklappbarer_Textabschnitt', array( 'Name' => 'Mehr lesen', 'open' => 'true' ) );
+$check( 'TP-05 alias + attribute alias render with the tag template', strpos( $details, '<details class="exp-tag exp-tag-collapsible" data-exp-tag="collapsible_section" open>' ) === 0 && strpos( $details, 'Mehr lesen' ) !== false, $details );
+$closed = $render( 'collapsible_section', array( 'title' => 'T' ) );
+$check( 'TP-05 closed by default', strpos( $closed, ' open>' ) === false );
+$video = $render( 'video_player', array( 'url' => 'https://youtu.be/dQw4w9WgXcQ', 'title' => $hostile ), '' );
+$check( 'TP-06 video: no frame on load, facade link works without JavaScript', strpos( $video, '<iframe' ) === false && strpos( $video, 'href="https://www.youtube.com/watch?v=dQw4w9WgXcQ"' ) !== false && strpos( $video, 'exp-consent-facade.js' ) !== false, $video );
+$check( 'TP-06 video: JSON-LD cannot break out of the script element', strpos( $video, '</script>alert' ) === false && preg_match( '#<script type="application/ld\+json">[^<]*</script>#', $video ) === 1 );
+$check( 'TP-07 video: an unknown address shows the unavailable notice', strpos( $render( 'video_player', array( 'url' => 'https://evil.example/', 'title' => 't' ), '' ), 'exp-tag-consent__unavailable' ) !== false );
+foreach ( array_keys( $library->definitions() ) as $id )
+{
+    $check( "TP-08 every library tag has a template: $id", is_file( $root . '/src/Resources/views/themes/standard/custom_tags/' . $id . '.html.twig' ) );
+}
+
+echo ( $failures ? 'FAIL' : 'PASS' ) . " $checks checks, $failures failed\n";
+exit( $failures ? 1 : 0 );

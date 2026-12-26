@@ -1,0 +1,32 @@
+# The media family of the Exponential Platform custom tag library (its own definitions). Third-party tags load
+# nothing from the provider until the reader chose to (consent facade).
+tags:
+    video_player:
+        label: 'Video player'
+        description: 'A YouTube or Vimeo video that loads only after the reader chose to, with a link that works without JavaScript.'
+        family: media
+        since: 6.0.15
+        in_default_set: true
+        contains: block
+        interactive: true
+        consent: video
+        schema_type: VideoObject
+        javascript:
+            - exp-consent-facade.js
+        attributes:
+            url:
+                type: url
+                required: true
+                schemes:
+                    - https
+                label: 'Video address'
+            title:
+                type: text
+                required: true
+                max: 200
+                label: Title
+            start:
+                type: number
+                min: 0
+                max: 86400
+                label: 'Start at (seconds)'

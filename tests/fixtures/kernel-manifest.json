@@ -1,0 +1,166 @@
+{
+    "schema": "exponential-custom-tags-manifest/1",
+    "kernel_version": "6.0.15",
+    "tag_count": 3,
+    "tags": {
+        "callout": {
+            "id": "callout",
+            "label": "Callout",
+            "description": "A highlighted note that draws attention to a tip, a warning or other information.",
+            "family": "layout",
+            "since": "6.0.15",
+            "icon": "",
+            "inline": false,
+            "in_default_set": true,
+            "aliases": [],
+            "attribute_aliases": [],
+            "contains": "block",
+            "allowed_children": [],
+            "trusted": false,
+            "interactive": false,
+            "consent": "",
+            "schema_type": "",
+            "outputs": [],
+            "javascript": [],
+            "attributes": {
+                "variant": {
+                    "type": "select",
+                    "required": false,
+                    "default": "info",
+                    "min": null,
+                    "max": null,
+                    "options": [
+                        "info",
+                        "tip",
+                        "warning",
+                        "danger",
+                        "success"
+                    ],
+                    "pattern": "",
+                    "schemes": [],
+                    "label": "Kind"
+                },
+                "title": {
+                    "type": "text",
+                    "required": false,
+                    "default": null,
+                    "min": null,
+                    "max": 120,
+                    "options": [],
+                    "pattern": "",
+                    "schemes": [],
+                    "label": "Heading"
+                }
+            }
+        },
+        "collapsible_section": {
+            "id": "collapsible_section",
+            "label": "Collapsible section",
+            "description": "A section with a visible summary that the reader opens and closes.",
+            "family": "layout",
+            "since": "6.0.15",
+            "icon": "",
+            "inline": false,
+            "in_default_set": true,
+            "aliases": [
+                "Ausklappbarer_Textabschnitt"
+            ],
+            "attribute_aliases": {
+                "Name": "title"
+            },
+            "contains": "block",
+            "allowed_children": [],
+            "trusted": false,
+            "interactive": false,
+            "consent": "",
+            "schema_type": "",
+            "outputs": [
+                "email"
+            ],
+            "javascript": [],
+            "attributes": {
+                "title": {
+                    "type": "text",
+                    "required": true,
+                    "default": null,
+                    "min": null,
+                    "max": 200,
+                    "options": [],
+                    "pattern": "",
+                    "schemes": [],
+                    "label": "Summary"
+                },
+                "open": {
+                    "type": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "min": null,
+                    "max": null,
+                    "options": [],
+                    "pattern": "",
+                    "schemes": [],
+                    "label": "Open at first"
+                }
+            }
+        },
+        "video_player": {
+            "id": "video_player",
+            "label": "Video player",
+            "description": "A YouTube or Vimeo video that loads only after the reader chose to, with a link that works without JavaScript.",
+            "family": "media",
+            "since": "6.0.15",
+            "icon": "",
+            "inline": false,
+            "in_default_set": true,
+            "aliases": [],
+            "attribute_aliases": [],
+            "contains": "block",
+            "allowed_children": [],
+            "trusted": false,
+            "interactive": true,
+            "consent": "video",
+            "schema_type": "VideoObject",
+            "outputs": [],
+            "javascript": [
+                "customtags/exp-consent-facade.js"
+            ],
+            "attributes": {
+                "url": {
+                    "type": "url",
+                    "required": true,
+                    "default": null,
+                    "min": null,
+                    "max": null,
+                    "options": [],
+                    "pattern": "",
+                    "schemes": [
+                        "https"
+                    ],
+                    "label": "Video address"
+                },
+                "title": {
+                    "type": "text",
+                    "required": true,
+                    "default": null,
+                    "min": null,
+                    "max": 200,
+                    "options": [],
+                    "pattern": "",
+                    "schemes": [],
+                    "label": "Title"
+                },
+                "start": {
+                    "type": "number",
+                    "required": false,
+                    "default": null,
+                    "min": 0,
+                    "max": 86400,
+                    "options": [],
+                    "pattern": "",
+                    "schemes": [],
+                    "label": "Start at (seconds)"
+                }
+            }
+        }
+    }
+}
