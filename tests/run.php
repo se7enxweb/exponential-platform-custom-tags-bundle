@@ -139,7 +139,9 @@ $check( 'RC-01 template in the design namespace', $customTags['callout']['templa
 $check( 'RC-01 an alias renders with the tag template', $customTags['Ausklappbarer_Textabschnitt']['template'] === $customTags['collapsible_section']['template'] );
 $check( 'RC-02 attribute alias names accepted under the alias only', isset( $customTags['Ausklappbarer_Textabschnitt']['attributes']['Name'] )
                                                                    && !isset( $customTags['collapsible_section']['attributes']['Name'] )
-                                                                   && $customTags['Ausklappbarer_Textabschnitt']['attributes']['Name']['required'] === false );
+                                                                   && $customTags['Ausklappbarer_Textabschnitt']['attributes']['Name']['required'] === false
+                                                                   && $customTags['Ausklappbarer_Textabschnitt']['attributes']['title']['required'] === false
+                                                                   && $customTags['collapsible_section']['attributes']['title']['required'] === true );
 $check( 'RC-03 types map to the five Platform types', $customTags['callout']['attributes']['variant']['type'] === 'choice'
                                                      && $customTags['callout']['attributes']['variant']['choices'] === array( 'info', 'tip', 'warning', 'danger', 'success' )
                                                      && $customTags['video_player']['attributes']['url']['type'] === 'link'

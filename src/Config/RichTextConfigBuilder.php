@@ -63,6 +63,9 @@ final class RichTextConfigBuilder
                 {
                     $aliasEntry['attributes'][$attributeAlias] = array( 'required' => false ) + $entry['attributes'][$target];
                     unset( $aliasEntry['attributes'][$attributeAlias]['default_value'] );
+                    // either name may carry the value: the platform's own check cannot know that, the library's
+                    // validator checks the required value under both names
+                    $aliasEntry['attributes'][$target]['required'] = false;
                 }
             }
             foreach ( $definition->aliases() as $alias )
