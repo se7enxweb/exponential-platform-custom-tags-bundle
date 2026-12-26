@@ -33,7 +33,7 @@ final class Generation
     const DESIGN_NAMESPACE = '@ezdesign';
 
     /** The Online Editor */
-    const EDITOR = 'alloyeditor';
+    const EDITOR = 'alloyeditor-admin-ui';
 
     /** Whether enabled_attribute_types exists (custom attribute types may be registered) */
     const OPEN_ATTRIBUTE_TYPES = false;
