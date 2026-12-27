@@ -1,0 +1,13 @@
+{#- Library tag image_gallery (media family): Image gallery: A grid of images from a folder or from the images placed inside it, opened large in a lightbox.
+    Drafted from the kernel library: every value is escaped, addresses pass exp_custom_tag_url(), the inner
+    content is the rendered rich text. Override per design: templates/themes/<theme>/custom_tags/image_gallery.html.twig -#}
+{%- set p = exp_custom_tag_params(name, params|default({})) -%}
+{%- set heading_id = p['title']|default('') is not empty ? exp_custom_tag_id('image_gallery') : null -%}
+<section class="exp-tag exp-tag-image-gallery exp-tag-family-media{% if p['columns']|default('') in ['2', '3', '4', '5', '6'] %} exp-tag-image-gallery--columns-{{ p['columns'] }}{% endif %}{% if p['layout']|default('') in ['grid', 'masonry', 'justified'] %} exp-tag-image-gallery--layout-{{ p['layout'] }}{% endif %}{% if ((p['lightbox']|default('false')) ~ '')|lower in ['true', '1', 'yes', 'on'] %} exp-tag-image-gallery--lightbox{% endif %}{% if ((p['crop']|default('false')) ~ '')|lower in ['true', '1', 'yes', 'on'] %} exp-tag-image-gallery--crop{% endif %}" data-exp-tag="image_gallery"{% if heading_id %} aria-labelledby="{{ heading_id }}"{% endif %}>
+{%- if heading_id %}<p class="exp-tag__title" id="{{ heading_id }}">{{ p['title'] }}</p>{% endif -%}
+{%- if p['folder']|default('') is not empty or p['limit']|default('') is not empty %}<dl class="exp-tag__fields">
+{%- if p['folder']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--folder"><dt>{{ exp_custom_tag_attribute_label(name, 'folder') }}</dt><dd>{% set href = exp_custom_tag_url(p['folder']) %}{% if href %}<a href="{{ href }}">{{ exp_custom_tag_attribute_label(name, 'folder') }}</a>{% else %}{{ exp_custom_tag_attribute_label(name, 'folder') }}{% endif %}</dd></div>{% endif %}
+{%- if p['limit']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--limit"><dt>{{ exp_custom_tag_attribute_label(name, 'limit') }}</dt><dd>{{ p['limit'] }}</dd></div>{% endif %}
+</dl>{% endif -%}
+{%- if content|default('')|trim is not empty %}<div class="exp-tag__body">{{ content|raw }}</div>{% endif -%}
+</section>{{ exp_custom_tag_assets('image_gallery') }}
