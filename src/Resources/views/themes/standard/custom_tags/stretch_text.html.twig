@@ -1,5 +1,6 @@
-{#- Library tag stretch_text (layout family): Expandable detail: A short phrase that expands into a longer explanation in place when the reader asks for it.
-    Drafted from the kernel library: every value is escaped, addresses pass exp_custom_tag_url(), the inner
-    content is the rendered rich text. Override per design: templates/themes/<theme>/custom_tags/stretch_text.html.twig -#}
-{%- set p = exp_custom_tag_params(name, params|default({})) -%}
-<span class="exp-tag exp-tag-stretch-text exp-tag-family-layout" data-exp-tag="stretch_text">{{ content|default('')|raw }}{% if p['summary']|default('') is not empty %}<span class="exp-tag__value exp-tag__value--summary">{{ p['summary'] }}</span>{% endif %}</span>{{ exp_custom_tag_assets('stretch_text') }}
+{#- Library tag stretch_text (content.ini [stretch_text], family layout): a short phrase that expands into a longer explanation in place when the reader asks for it.
+    Ported from the kernel library template (content/datatype/view/ezxmltags/stretch_text.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/stretch_text.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+<span class="exp-tag exp-tag-stretch-text" data-exp-tag="stretch_text"><span class="exp-tag-stretch-text__summary">{{ ct.attr.summary }}</span> <span class="exp-tag-stretch-text__detail">({{ content|raw }})</span></span>{{ exp_custom_tag_assets('stretch_text') }}

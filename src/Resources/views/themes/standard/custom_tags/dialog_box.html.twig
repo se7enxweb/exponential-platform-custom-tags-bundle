@@ -1,12 +1,6 @@
-{#- Library tag dialog_box (layout family): Dialog box: Content that opens in a dialog window from a button, such as terms or a longer explanation.
-    Drafted from the kernel library: every value is escaped, addresses pass exp_custom_tag_url(), the inner
-    content is the rendered rich text. Override per design: templates/themes/<theme>/custom_tags/dialog_box.html.twig -#}
-{%- set p = exp_custom_tag_params(name, params|default({})) -%}
-{%- set heading_id = p['title']|default('') is not empty ? exp_custom_tag_id('dialog_box') : null -%}
-<section class="exp-tag exp-tag-dialog-box exp-tag-family-layout" data-exp-tag="dialog_box"{% if heading_id %} aria-labelledby="{{ heading_id }}"{% endif %}>
-{%- if heading_id %}<p class="exp-tag__title" id="{{ heading_id }}">{{ p['title'] }}</p>{% endif -%}
-{%- if p['button_label']|default('') is not empty %}<dl class="exp-tag__fields">
-{%- if p['button_label']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--button-label"><dt>{{ exp_custom_tag_attribute_label(name, 'button_label') }}</dt><dd>{{ p['button_label'] }}</dd></div>{% endif %}
-</dl>{% endif -%}
-{%- if content|default('')|trim is not empty %}<div class="exp-tag__body">{{ content|raw }}</div>{% endif -%}
-</section>{{ exp_custom_tag_assets('dialog_box') }}
+{#- Library tag dialog_box (content.ini [dialog_box], family layout): content that opens in a dialog window from a button, such as terms or a longer explanation.
+    Ported from the kernel library template (content/datatype/view/ezxmltags/dialog_box.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/dialog_box.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+<div class="exp-tag exp-tag-dialog-box" data-exp-tag="dialog_box" aria-labelledby="{{ ct.id }}" role="region" data-exp-close="{{ exp_custom_tag_text('Close') }}"><button type="button" class="exp-tag-dialog-box__open" hidden>{% if (ct.attr.button_label != '') %}{{ ct.attr.button_label }}{% else %}{{ ct.attr.title }}{% endif %}</button><div class="exp-tag-dialog-box__panel"><h3 class="exp-tag-dialog-box__title" id="{{ ct.id }}">{{ ct.attr.title }}</h3><div class="exp-tag-dialog-box__body">{{ content|raw }}</div></div></div>{{ exp_custom_tag_assets('dialog_box') }}

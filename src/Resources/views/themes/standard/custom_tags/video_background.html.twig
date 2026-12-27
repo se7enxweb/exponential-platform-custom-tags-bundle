@@ -1,11 +1,6 @@
-{#- Library tag video_background (media family): Background video: A muted, looping video behind a section of text, with a pause button and a still image for reduced motion.
-    Drafted from the kernel library: every value is escaped, addresses pass exp_custom_tag_url(), the inner
-    content is the rendered rich text. Override per design: templates/themes/<theme>/custom_tags/video_background.html.twig -#}
-{%- set p = exp_custom_tag_params(name, params|default({})) -%}
-<div class="exp-tag exp-tag-video-background exp-tag-family-media" data-exp-tag="video_background">
-{%- if p['file']|default('') is not empty or p['poster']|default('') is not empty %}<dl class="exp-tag__fields">
-{%- if p['file']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--file"><dt>{{ exp_custom_tag_attribute_label(name, 'file') }}</dt><dd>{% set href = exp_custom_tag_url(p['file']) %}{% if href %}<a href="{{ href }}">{{ exp_custom_tag_attribute_label(name, 'file') }}</a>{% else %}{{ exp_custom_tag_attribute_label(name, 'file') }}{% endif %}</dd></div>{% endif %}
-{%- if p['poster']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--poster"><dt>{{ exp_custom_tag_attribute_label(name, 'poster') }}</dt><dd>{% set href = exp_custom_tag_url(p['poster']) %}{% if href %}<a href="{{ href }}">{{ exp_custom_tag_attribute_label(name, 'poster') }}</a>{% endif %}</dd></div>{% endif %}
-</dl>{% endif -%}
-{%- if content|default('')|trim is not empty %}<div class="exp-tag__body">{{ content|raw }}</div>{% endif -%}
-</div>{{ exp_custom_tag_assets('video_background') }}
+{#- Library tag video_background (content.ini [video_background], family media): a muted looping video behind the content of the tag. With prefers-reduced-motion it shows the poster; javascript/customtags/exp-media-motion.js adds a pause button. The video is decorative (aria-hidden).
+    Ported from the kernel library template (content/datatype/view/ezxmltags/video_background.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/video_background.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+{% set v_file = exp_custom_tag_media('file', {('node_id'): ct.value.file}) %}{% set v_poster = exp_custom_tag_media('image', {('node_id'): ct.value.poster, ('alias'): 'large'}) %}<section class="exp-tag exp-tag-video-background" data-exp-tag="video_background"{{ exp_custom_tag_media_labels() }} data-exp-motion="">{% if v_file %}<video class="exp-tag-video-background__video" muted loop playsinline preload="none" aria-hidden="true" data-exp-motion-autoplay=""{% if v_poster %} poster="{{ v_poster.url }}"{% endif %}><source src="{{ v_file.url }}" type="{{ v_file.mime }}" /></video>{% elseif v_poster %}<img class="exp-tag-video-background__poster" src="{{ v_poster.url }}"{% if v_poster.width %} width="{{ v_poster.width }}" height="{{ v_poster.height }}"{% endif %} alt="{{ '' }}" loading="lazy" decoding="async" />{% endif %}<div class="exp-tag-video-background__content">{{ content|raw }}</div></section>{{ exp_custom_tag_assets('video_background') }}

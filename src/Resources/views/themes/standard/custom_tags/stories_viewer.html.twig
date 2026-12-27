@@ -1,13 +1,7 @@
-{#- Library tag stories_viewer (media family): Stories viewer: Full-height images from a folder that the reader taps through one by one, like social media stories.
-    Drafted from the kernel library: every value is escaped, addresses pass exp_custom_tag_url(), the inner
-    content is the rendered rich text. Override per design: templates/themes/<theme>/custom_tags/stories_viewer.html.twig -#}
-{%- set p = exp_custom_tag_params(name, params|default({})) -%}
-{%- set heading_id = p['title']|default('') is not empty ? exp_custom_tag_id('stories_viewer') : null -%}
-<section class="exp-tag exp-tag-stories-viewer exp-tag-family-media" data-exp-tag="stories_viewer"{% if heading_id %} aria-labelledby="{{ heading_id }}"{% endif %}>
-{%- if heading_id %}<p class="exp-tag__title" id="{{ heading_id }}">{{ p['title'] }}</p>{% endif -%}
-{%- if p['folder']|default('') is not empty or p['interval']|default('') is not empty or p['limit']|default('') is not empty %}<dl class="exp-tag__fields">
-{%- if p['folder']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--folder"><dt>{{ exp_custom_tag_attribute_label(name, 'folder') }}</dt><dd>{% set href = exp_custom_tag_url(p['folder']) %}{% if href %}<a href="{{ href }}">{{ exp_custom_tag_attribute_label(name, 'folder') }}</a>{% else %}{{ exp_custom_tag_attribute_label(name, 'folder') }}{% endif %}</dd></div>{% endif %}
-{%- if p['interval']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--interval"><dt>{{ exp_custom_tag_attribute_label(name, 'interval') }}</dt><dd>{{ p['interval'] }}</dd></div>{% endif %}
-{%- if p['limit']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--limit"><dt>{{ exp_custom_tag_attribute_label(name, 'limit') }}</dt><dd>{{ p['limit'] }}</dd></div>{% endif %}
-</dl>{% endif -%}
-</section>{{ exp_custom_tag_assets('stories_viewer') }}
+{#- Library tag stories_viewer (content.ini [stories_viewer], family media): full-height images of a folder tapped through one at a time (javascript/customtags/exp-media-slider.js); without JavaScript they scroll.
+    Ported from the kernel library template (content/datatype/view/ezxmltags/stories_viewer.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/stories_viewer.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+{% set v_images = exp_custom_tag_media('images', {('parent_node_id'): ct.value.folder, ('alias'): 'large', ('limit'): ct.value.limit}) %}
+<section class="exp-tag exp-tag-stories-viewer exp-tag-slider exp-tag-slider--single exp-tag-slider--tall" data-exp-tag="stories_viewer"{{ exp_custom_tag_media_labels() }} data-exp-slider="" data-exp-autoplay="{{ ct.value.interval }}" aria-roledescription="{{ exp_custom_tag_text('carousel') }}"{% if (ct.attr.title != '') %} aria-labelledby="{{ ct.id }}"{% else %} aria-label="{{ ct.label }}"{% endif %}>{% if (ct.attr.title != '') %}<h3 class="exp-tag-slider__title" id="{{ ct.id }}">{{ ct.attr.title }}</h3>{% endif %}<ul class="exp-tag-slider__track" tabindex="0">{% for v_i, v_image in v_images %}<li class="exp-tag-slider__slide" data-exp-slide="" aria-roledescription="{{ exp_custom_tag_text('slide') }}" aria-label="{{ (((exp_custom_tag_text('%n of %count') ~ '') ~ '')|split('%n')|join((v_i + 1)) ~ '')|split('%count')|join(v_images|length) }}"><img class="exp-tag-slider__image" src="{{ v_image.url }}"{% if v_image.width %} width="{{ v_image.width }}" height="{{ v_image.height }}"{% endif %} alt="{{ v_image.alt }}" loading="lazy" decoding="async" />{% if (v_image.alt != '') %}<p class="exp-tag-slider__caption">{{ v_image.alt }}</p>{% endif %}</li>{% endfor %}</ul>{% if (v_images|length == 0) %}<p class="exp-tag-media__missing">{{ exp_custom_tag_text('This content cannot be shown.') }}</p>{% endif %}</section>{{ exp_custom_tag_jsonld(name, ct, content|default('')) }}{{ exp_custom_tag_assets('stories_viewer') }}
