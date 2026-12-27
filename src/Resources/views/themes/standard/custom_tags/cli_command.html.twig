@@ -1,0 +1,11 @@
+{#- Library tag cli_command (data family): Command-line command: Documents one command of a command-line tool: what to type, its options and what each does.
+    Drafted from the kernel library: every value is escaped, addresses pass exp_custom_tag_url(), the inner
+    content is the rendered rich text. Override per design: templates/themes/<theme>/custom_tags/cli_command.html.twig -#}
+{%- set p = exp_custom_tag_params(name, params|default({})) -%}
+<div class="exp-tag exp-tag-cli-command exp-tag-family-data" data-exp-tag="cli_command">
+{%- if p['command']|default('') is not empty or p['synopsis']|default('') is not empty or p['data']|default('') is not empty %}<dl class="exp-tag__fields">
+{%- if p['command']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--command"><dt>{{ exp_custom_tag_attribute_label(name, 'command') }}</dt><dd>{{ p['command'] }}</dd></div>{% endif %}
+{%- if p['synopsis']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--synopsis"><dt>{{ exp_custom_tag_attribute_label(name, 'synopsis') }}</dt><dd>{{ p['synopsis'] }}</dd></div>{% endif %}
+{%- if p['data']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--data"><dt>{{ exp_custom_tag_attribute_label(name, 'data') }}</dt><dd>{{ p['data']|nl2br }}</dd></div>{% endif %}
+</dl>{% endif -%}
+</div>{{ exp_custom_tag_assets('cli_command') }}

@@ -115,7 +115,7 @@ final class XliffCatalogue
                 $out[$base . '.attributes.' . $attributeName . '.label'] = $attribute->label();
                 foreach ( TypeMap::platformType( $attribute ) === 'choice' ? TypeMap::choices( $attribute ) : array() as $choice )
                 {
-                    $out[$base . '.attributes.' . $attributeName . '.choices.' . $choice . '.label'] = ucfirst( str_replace( '_', ' ', $choice ) );
+                    $out[$base . '.attributes.' . $attributeName . '.choices.' . $choice . '.label'] = $attribute->optionLabel( $choice );
                 }
             }
         }
