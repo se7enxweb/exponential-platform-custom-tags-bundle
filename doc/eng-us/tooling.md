@@ -31,24 +31,34 @@ The templates follow the content rules of the kernel library: values escaped, ad
 `exp_custom_tag_url()`, select values as classes only when they are one of the options, translated labels, and for
 a tag with `consent` the consent facade, which loads nothing from the provider before the reader chose to.
 
-## 3. Labels and consent providers (one command)
+## 3. Labels, texts, scripts, style sheets and consent providers (one command)
 
 ```bash
 bin/exponential-custom-tags exponential:custom-tags:sync --kernel=../exponential
-bin/exponential-custom-tags exponential:custom-tags:sync --kernel=../exponential --locales=fr,it,pt_BR
+bin/exponential-custom-tags exponential:custom-tags:sync --kernel=../exponential --locales=fr=fre-FR,pt_BR=por-BR
 ```
 
 reads a checkout of the kernel (no installation needed) and rewrites, in the bundle's own Resources:
 
-- `translations/custom_tags.<locale>.xliff` for English and every language the bundle ships (and those named by
-  `--locales`; `fr=fre-FR` names the kernel locale when it is not found by the catalogue's language): the label,
-  description, attribute and option labels of every library tag, from the kernel's
-  `share/translations-customtags/<locale>/translation.ts` with `share/translations/<locale>/translation.ts` as its
-  fallback, context `content/customtags`, finished messages only. The lookup is the one of
-  `./console exp:customtag:export --labels`; a label without a translation stays English. Other keys of the files
-  (the consent texts) are kept.
+- `translations/custom_tags.en.xliff` (every library key with its English text) and, for every language the bundle
+  ships and those named by `--locales` (`fr=fre-FR` names the kernel locale when it is not found by the catalogue's
+  language), the table `translations/custom_tags.<locale>.exptable`: the label, description, attribute and option
+  texts of the library, from the kernel's `share/translations-customtags/<locale>/translation.ts` with
+  `share/translations/<locale>/translation.ts` as its fallback, context `content/customtags`, finished messages
+  only (the lookup of `./console exp:customtag:export --labels`). A text without a translation stays English.
+- `translations/custom_tags_texts.en.xliff` and `custom_tags_texts.<locale>.exptable`: the texts the ported
+  templates write (every `exp_custom_tag_text('...')` in the bundle's templates and the media scripts' labels), from
+  the contexts `design/standard/content/datatype/customtag` and `content/customtags`.
+- `public/js/*.js` and `public/css/{layout,media,commerce,data}.css`: the kernel library's scripts
+  (`design/standard/javascript/customtags`) and family style sheets (`design/standard/stylesheets/customtags`),
+  copied unchanged, so the ported templates and the kernel's behavior stay in step. A file the kernel no longer has
+  is reported, never removed; `--no-assets` leaves them alone. The bundle's own `customtags.css` is never touched.
 - `config/consent-providers.yaml`: the kernel's consent provider table and its allowed frame hosts
   (`[CustomTagSettings] ConsentFrameHosts[]`); `--no-providers` leaves it alone.
+
+The languages shipped are those of the kernel's catalogues that Platform's locale conversion serves
+(see [the library](library.md#languages)); to add one, name it with `--locales` once: the kernel locale of every
+table is kept in `config/translation-locales.yaml`, so later runs without `--locales` write the same languages.
 
 The output has no timestamp: the same kernel gives the same bytes, so run it again whenever the kernel's catalogues
 or providers change.
@@ -62,7 +72,9 @@ bin/console exponential:custom-tags:parity --manifest=manifest.json          # P
 
 The same rules on both sides: the same tag ids and aliases, the same inline flag, the same attribute names,
 compatible types (text and textarea are the same), the same options and required flags; on the Platform side also
-every label in every shipped language. Each tag is reported as PASS, FAIL or SKIP; the exit code is 1 when any tag
+every label in every shipped language, and every script and family style sheet of a kernel tag linked by the
+Platform tag and shipped in `Resources/public` (a new kernel script is reported until the sync copied it and the
+library links it). Each tag is reported as PASS, FAIL or SKIP; the exit code is 1 when any tag
 differs. `platform-library.json` is the output of `bin/console exponential:custom-tags:list --json`.
 
 A tag that differs on purpose is listed in `src/Resources/config/parity-exceptions.yaml` with a reason:

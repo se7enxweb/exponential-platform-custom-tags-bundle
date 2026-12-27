@@ -69,7 +69,7 @@ values) and `content` (the rendered inner content) and uses these helpers:
 | Helper | What it gives |
 | --- | --- |
 | `exp_custom_tag_params(name, params)` | The values by attribute name, attribute aliases resolved, defaults filled in. |
-| `exp_custom_tag_assets(id)` | The shared style sheet and the tag's scripts, once per page. |
+| `exp_custom_tag_assets(id)` | The shared style sheet, the tag's family style sheet and its scripts, each once per page. |
 | `exp_custom_tag_label(id)` | The tag's label in the current language. |
 | `exp_custom_tag_id(id)` | A page-unique element id (for `aria-labelledby`). |
 | `exp_custom_tag_video(url, start)` | The consent facade of a YouTube or Vimeo address, or null. |
@@ -77,6 +77,18 @@ values) and `content` (the rendered inner content) and uses these helpers:
 | `exp_custom_tag_attribute_label(name, attribute)` | An attribute's label in the current language. |
 | `exp_custom_tag_choice_label(name, attribute, value)` | The label of a select or color value in the current language. |
 | `exp_custom_tag_url(value)` | An address safe for `href`: http, https, mailto, tel, a site path, or a location link when the router can build it; `''` for anything else (`javascript:`, `data:`, protocol-relative). |
+
+The templates ported from the kernel (below) read the values the way the kernel's templates read `$customtag`:
+
+| Helper | What it gives |
+| --- | --- |
+| `exp_custom_tag(name, params)` | `attr` (printable values: a safe address, a class-safe color, `1` or empty for a boolean, the ISO date), `value` (typed: number, boolean, location id, `{iso, timestamp}` for a date; the default for an empty or invalid value), `id` and `label`. |
+| `exp_custom_tag_text(text, params)` | A text of the kernel's tag templates in the current language (domain `custom_tags_texts`, the English text is the id). |
+| `exp_custom_tag_date(timestamp, format)` | A date as the kernel writes it (`shortdate`, `date`, `shortdatetime`, `datetime`, `custom` with `%Y`-style letters). |
+| `exp_custom_tag_time(month, day, year)` | A timestamp (the kernel's `makedate`); without arguments the current time. |
+| `exp_custom_tag_media(kind, parameters)` | An `image`, `images`, a `file` or `files` of the repository by location id (below). |
+| `exp_custom_tag_media_labels()` | The `data-exp-l-*` attributes with the translated button labels the media scripts use. |
+| `exp_custom_tag_jsonld(name, tag, content)` | The schema.org JSON-LD element of a tag that declares a schema type (data, not a script). |
 
 Rules every template follows: the root element carries `class="exp-tag exp-tag-<id>" data-exp-tag="<id>"`; values
 are escaped by Twig, only `content` is written raw; no inline styles (colors, radius and spacing come from the
@@ -97,14 +109,42 @@ exponential_platform_custom_tags:
     consent_frame_hosts: [video.example.org]   # a self-hosted PeerTube, a frame tag's intranet page ...
 ```
 
+## Tags with the kernel's look and behavior
+
+168 tags render with the kernel's own markup, ported from its templates to Twig: the 98 tags that have a script in
+the kernel (accordion, tabs, countdowns, calculators, carousels, galleries, players, data tables, copy buttons and the
+rest) and 70 tags whose meaning lies in their elements (`<wbr>` and the soft hyphen of `word_break`, `<abbr>`,
+`<kbd>`, `<mark>`, `<q>`, `<del>`/`<ins>`, `<ruby>`, `<details>`, `<dfn>`, `<sub>`/`<sup>` and so on). The markup,
+classes, ids and data and aria attributes are the kernel's, so its scripts and style sheets work unchanged; the
+tests compare every one of them with the kernel's rendering.
+
+- **Scripts** are the kernel's files (`Resources/public/js`, copied unchanged by `exponential:custom-tags:sync`,
+  with their license headers), vanilla JavaScript loaded with `defer`, once per page, only by the tags that need
+  them. They only enhance: every tag reads well without JavaScript, keyboard and screen reader support is the
+  kernel's, and motion follows `prefers-reduced-motion`.
+- **Style sheets**: `customtags.css` is the shared one (tokens with light and dark values, the generic tag styles);
+  each tag also links the kernel's style sheet of its family (`layout.css`, `media.css`, `commerce.css`,
+  `data.css`). They follow the design's `--exp-color-*` tokens and dark mode (`prefers-color-scheme`,
+  `html[data-theme="dark"]`). Switch them off with `stylesheets: false`.
+- **No inline script or style**: the templates work under a strict Content Security Policy. The only script elements
+  are the linked files and JSON-LD data (`type="application/ld+json"`). Third-party content loads nothing before
+  consent.
+- **Media tags** (galleries, carousels, players, comparisons, downloads) read images and files by location id
+  through `Media\MediaResolver`, which uses the repository's location, content and image variation services of
+  whichever Platform generation runs (wired by the bundle); only locations the reader may see are shown. Without a
+  repository a media tag shows its empty state. A project can give its own resolver (any object with
+  `fetch(kind, parameters)`) through `CustomTagsExtension::setMediaResolver()`.
+- `data_table` builds its table from the `data` attribute; a `source` address is offered as a link, not fetched.
+- The texts of these templates (button labels, notices) come from the kernel's catalogues like the labels.
+
 ## The tags of this release
 
 The library has the 1,003 tags of the Exponential kernel library (layout 252, media 251, commerce 250, data 250),
 with the same ids, aliases, attributes, options and English, German labels; `bin/console exponential:custom-tags:list`
 lists them, and the kernel's reference (`doc/eng-us/reference/custom-tags/<family>/<id>.md`) describes each one.
 
-`callout`, `collapsible_section` and `video_player` have templates written for the Platform. The others start from
-the templates the draft generator writes: the shared root markup, a heading, the values as a description list with
+`callout`, `collapsible_section` and `video_player` have templates written for the Platform, and 168 tags the
+kernel's (above). The others use the templates the draft generator writes: the shared root markup, a heading, the values as a description list with
 translated labels, select and boolean values as classes (`exp-tag-<id>--<attribute>-<value>`), the inner content,
 and for the 162 third-party tags the consent facade. They follow the same rules (escaped values, safe addresses,
 nothing loaded before consent) but not the kernel's look and scripts for each tag: a design that wants those
@@ -115,7 +155,18 @@ overrides the template.
 1. Write the definition into a file in one of your `library_paths`, for example
    `config/custom_tags/my_tags.yaml`.
 2. Add the template `templates/themes/standard/custom_tags/<id>.html.twig`.
-3. Add the labels to `translations/custom_tags.<locale>.xliff` (keys:
+3. Add the labels to `translations/custom_tags.<locale>.xliff` (or `.yaml`; keys:
    `ibexa_richtext.custom_tags.<id>.label`, `.description`, `.attributes.<attribute>.label`,
    `.attributes.<attribute>.choices.<value>.label`; `ezrichtext.custom_tags.` on 2.x, 3.x and 4.x).
 4. Clear the cache. `bin/console exponential:custom-tags:list` shows the tag.
+
+## Languages
+
+The labels and template texts come in English and in Albanian, Arabic, Bosnian, Catalan, Chinese (simplified `zh`, traditional `zh_TW`), Croatian, Czech, Danish, Dutch, Esperanto, Finnish, French, German, Greek, Hebrew, Hindi, Hungarian, Igbo, Indonesian, Italian, Japanese, Korean, Macedonian, Norwegian, Persian, Polish, Portuguese (`pt`, Brazilian `pt_BR`), Russian, Serbian, Slovak, Spanish (`es`, Mexican `es_MX`), Swedish, Turkish, Ukrainian and Vietnamese: the languages of the kernel's catalogues that Platform's locale conversion serves (`ibexa.locale.conversion_map`). A regional variant falls back to its language (`fr_CA` to `fr`), and anything without a translation to English.
+
+English is the keyed catalogue `custom_tags.en.xliff`. Every other language is a compact table,
+`custom_tags.<locale>.exptable` (and `custom_tags_texts.<locale>.exptable`): a JSON object of English text =>
+translation, which the bundle's translation loader expands to the library keys. One label text is translated once,
+however many tags use it, so a language takes about 170 KB instead of 2.3 MB as keyed XLIFF; the 155 kernel
+languages as keyed XLIFF would have made the package over 350 MB. Your own translations in the project's
+`translations/` (XLIFF or YAML, the usual keys) take precedence over the bundle's.

@@ -10912,7 +10912,7 @@
       </trans-unit>
       <trans-unit id="daafee2896b6871269636744a9c8ab278aebed71" resname="ibexa_richtext.custom_tags.full_bleed.attributes.background.label">
         <source>ibexa_richtext.custom_tags.full_bleed.attributes.background.label</source>
-        <target>Background</target>
+        <target>Color</target>
       </trans-unit>
       <trans-unit id="e214bbc6067fd8771e8b6150d8baea3e787ece64" resname="ibexa_richtext.custom_tags.full_bleed.description">
         <source>ibexa_richtext.custom_tags.full_bleed.description</source>

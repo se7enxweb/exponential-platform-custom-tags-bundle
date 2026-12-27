@@ -1,14 +1,11 @@
-{#- Library tag deadline_notice (data family): Deadline notice: States a deadline and whether it is open, closing soon or closed, such as for applications or comments.
-    Drafted from the kernel library: every value is escaped, addresses pass exp_custom_tag_url(), the inner
-    content is the rendered rich text. Override per design: templates/themes/<theme>/custom_tags/deadline_notice.html.twig -#}
-{%- set p = exp_custom_tag_params(name, params|default({})) -%}
-{%- set heading_id = p['title']|default('') is not empty ? exp_custom_tag_id('deadline_notice') : null -%}
-<section class="exp-tag exp-tag-deadline-notice exp-tag-family-data" data-exp-tag="deadline_notice"{% if heading_id %} aria-labelledby="{{ heading_id }}"{% endif %}>
-{%- if heading_id %}<p class="exp-tag__title" id="{{ heading_id }}">{{ p['title'] }}</p>{% endif -%}
-{%- if p['date']|default('') is not empty or p['time']|default('') is not empty or p['soon_days']|default('') is not empty %}<dl class="exp-tag__fields">
-{%- if p['date']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--date"><dt>{{ exp_custom_tag_attribute_label(name, 'date') }}</dt><dd><time datetime="{{ p['date'] }}">{{ p['date'] }}</time></dd></div>{% endif %}
-{%- if p['time']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--time"><dt>{{ exp_custom_tag_attribute_label(name, 'time') }}</dt><dd>{{ p['time'] }}</dd></div>{% endif %}
-{%- if p['soon_days']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--soon-days"><dt>{{ exp_custom_tag_attribute_label(name, 'soon_days') }}</dt><dd>{{ p['soon_days'] }}</dd></div>{% endif %}
-</dl>{% endif -%}
-{%- if content|default('')|trim is not empty %}<div class="exp-tag__body">{{ content|raw }}</div>{% endif -%}
-</section>{{ exp_custom_tag_assets('deadline_notice') }}
+{#- Library tag deadline_notice (content.ini [deadline_notice], data family): States a deadline and whether it is open, closing soon or closed, such as for applications or comments.
+    Ported from the kernel library template (content/datatype/view/ezxmltags/deadline_notice.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/deadline_notice.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+<aside class="exp-tag exp-tag-deadline-notice exp-tag-data exp-tag-data--record" data-exp-tag="deadline_notice"{% if (ct.attr.title != '') %} aria-labelledby="{{ ct.id }}"{% endif %} role="note" data-exp-deadline="{{ ct.attr.date }}T{{ ct.attr.time }}:00" data-exp-soon="{{ ct.attr.soon_days }}">
+{% set v_dn_left = (((ct.value.date.timestamp|default(null)) + 86399) - exp_custom_tag_time()) %}{% set v_dn_date = (exp_custom_tag_date((ct.value.date.timestamp|default(null)), 'shortdate') ~ ' ' ~ ct.attr.time) %}
+{% if (ct.attr.title != '') %}<p class="exp-tag-data__title" id="{{ ct.id }}">{{ ct.attr.title }}</p>{% endif %}
+<p class="exp-tag-deadline-notice__status" data-exp-open="{{ exp_custom_tag_text('Open until %date', {('%date'): v_dn_date}) }}" data-exp-closing="{{ exp_custom_tag_text('Closing soon: %date', {('%date'): v_dn_date}) }}" data-exp-closed="{{ exp_custom_tag_text('Closed since %date', {('%date'): v_dn_date}) }}">{% if (v_dn_left < 0) %}<span class="exp-tag-data__badge exp-tag-data__badge--closed">{{ exp_custom_tag_text('Closed since %date', {('%date'): v_dn_date}) }}</span>{% elseif (v_dn_left < (ct.value.soon_days * 86400)) %}<span class="exp-tag-data__badge exp-tag-data__badge--closing">{{ exp_custom_tag_text('Closing soon: %date', {('%date'): v_dn_date}) }}</span>{% else %}<span class="exp-tag-data__badge exp-tag-data__badge--open">{{ exp_custom_tag_text('Open until %date', {('%date'): v_dn_date}) }}</span>{% endif %}</p>
+<div class="exp-tag-data__body">{{ content|raw }}</div>
+</aside>{{ exp_custom_tag_assets('deadline_notice') }}

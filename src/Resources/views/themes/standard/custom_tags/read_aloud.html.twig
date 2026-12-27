@@ -1,11 +1,6 @@
-{#- Library tag read_aloud (media family): Read aloud: A button that reads the text inside the tag aloud with the browser voice.
-    Drafted from the kernel library: every value is escaped, addresses pass exp_custom_tag_url(), the inner
-    content is the rendered rich text. Override per design: templates/themes/<theme>/custom_tags/read_aloud.html.twig -#}
-{%- set p = exp_custom_tag_params(name, params|default({})) -%}
-<div class="exp-tag exp-tag-read-aloud exp-tag-family-media" data-exp-tag="read_aloud">
-{%- if p['language']|default('') is not empty or p['rate']|default('') is not empty %}<dl class="exp-tag__fields">
-{%- if p['language']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--language"><dt>{{ exp_custom_tag_attribute_label(name, 'language') }}</dt><dd>{{ p['language'] }}</dd></div>{% endif %}
-{%- if p['rate']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--rate"><dt>{{ exp_custom_tag_attribute_label(name, 'rate') }}</dt><dd>{{ p['rate'] }}</dd></div>{% endif %}
-</dl>{% endif -%}
-{%- if content|default('')|trim is not empty %}<div class="exp-tag__body">{{ content|raw }}</div>{% endif -%}
-</div>{{ exp_custom_tag_assets('read_aloud') }}
+{#- Library tag read_aloud (content.ini [read_aloud], family media): a button that reads the text of the tag aloud with the browser voice (speechSynthesis, javascript/customtags/exp-media-read-aloud.js). Without JavaScript or speech support only the text is shown.
+    Ported from the kernel library template (content/datatype/view/ezxmltags/read_aloud.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/read_aloud.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+<section class="exp-tag exp-tag-read-aloud" data-exp-tag="read_aloud"{{ exp_custom_tag_media_labels() }} data-exp-read-aloud="{{ ct.value.rate }}"{% if (ct.attr.language != '') %} lang="{{ ct.attr.language }}"{% endif %}><div class="exp-tag-read-aloud__text">{{ content|raw }}</div></section>{{ exp_custom_tag_assets('read_aloud') }}

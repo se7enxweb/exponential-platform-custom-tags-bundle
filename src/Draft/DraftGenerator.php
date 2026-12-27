@@ -30,7 +30,8 @@ final class DraftGenerator
 {
     /** Keys of a manifest tag that belong in the Platform library definition */
     const LIBRARY_KEYS = array( 'label', 'description', 'family', 'since', 'icon', 'inline', 'in_default_set', 'aliases',
-                                'attribute_aliases', 'contains', 'allowed_children', 'interactive', 'consent', 'schema_type' );
+                                'attribute_aliases', 'contains', 'allowed_children', 'interactive', 'consent', 'schema_type',
+                                'schema_properties' );
 
     const ATTRIBUTE_KEYS = array( 'type', 'required', 'default', 'min', 'max', 'options', 'option_labels', 'pattern', 'schemes', 'label' );
 
@@ -49,6 +50,8 @@ final class DraftGenerator
     private $prefix;
     /** @var string[]|null the scripts the bundle ships (Resources/public/js), null for every script */
     private $scripts;
+    /** @var string[]|null the family stylesheets the bundle ships (Resources/public/css), null for every one */
+    private $stylesheets;
     /** @var string[] bundle locale => manifest (kernel) locale */
     private $locales;
 
@@ -61,13 +64,14 @@ final class DraftGenerator
      * @param string[] $locales bundle locale => manifest locale (de => ger-DE); only these languages are drafted
      *                          (exponential:custom-tags:sync takes over the labels of every shipped language)
      */
-    public function __construct( Manifest $manifest, Library $library, array $exceptions, $translationPrefix, ?array $scripts = null, array $locales = array() )
+    public function __construct( Manifest $manifest, Library $library, array $exceptions, $translationPrefix, ?array $scripts = null, array $locales = array(), ?array $stylesheets = null )
     {
         $this->manifest = $manifest;
         $this->library = $library;
         $this->exceptions = $exceptions;
         $this->prefix = (string)$translationPrefix;
         $this->scripts = $scripts;
+        $this->stylesheets = $stylesheets;
         $this->locales = $locales;
     }
 
@@ -138,7 +142,7 @@ final class DraftGenerator
         $byManifestLocale = array_flip( $this->locales );
         foreach ( $this->pending() as $id => $tag )
         {
-            $entry = self::libraryEntry( $tag, $this->scripts );
+            $entry = self::libraryEntry( $tag, $this->scripts, $this->stylesheets );
             $definition = new Definition( $id, $entry );
             $byFamily[$definition->family()][$id] = $entry;
             $files['views/themes/standard/custom_tags/' . $id . '.html.twig'] = self::template( $definition );
@@ -176,9 +180,10 @@ final class DraftGenerator
     /**
      * @param array $tag manifest entry
      * @param string[]|null $scripts the scripts the bundle ships, null for every script
+     * @param string[]|null $stylesheets the family stylesheets the bundle ships, null for every one
      * @return array library yaml entry
      */
-    public static function libraryEntry( array $tag, ?array $scripts = null )
+    public static function libraryEntry( array $tag, ?array $scripts = null, ?array $stylesheets = null )
     {
         $entry = array();
         foreach ( self::LIBRARY_KEYS as $key )
@@ -204,6 +209,18 @@ final class DraftGenerator
             if ( $javascript )
             {
                 $entry['javascript'] = $javascript;
+            }
+        }
+        if ( !empty( $tag['stylesheets'] ) )
+        {
+            $css = array_values( array_unique( array_map( 'basename', (array)$tag['stylesheets'] ) ) );
+            if ( $stylesheets !== null )
+            {
+                $css = array_values( array_intersect( $css, $stylesheets ) );
+            }
+            if ( $css )
+            {
+                $entry['stylesheets'] = $css;
             }
         }
         if ( isset( $entry['contains'] ) && $entry['contains'] === 'any' )
