@@ -1,12 +1,6 @@
-{#- Library tag file_list (media family): File list: A list of the files in a folder with their types, sizes and download links.
-    Drafted from the kernel library: every value is escaped, addresses pass exp_custom_tag_url(), the inner
-    content is the rendered rich text. Override per design: templates/themes/<theme>/custom_tags/file_list.html.twig -#}
-{%- set p = exp_custom_tag_params(name, params|default({})) -%}
-{%- set heading_id = p['title']|default('') is not empty ? exp_custom_tag_id('file_list') : null -%}
-<section class="exp-tag exp-tag-file-list exp-tag-family-media{% if p['kind']|default('') in ['any', 'pdf', 'image', 'audio', 'video'] %} exp-tag-file-list--kind-{{ p['kind'] }}{% endif %}" data-exp-tag="file_list"{% if heading_id %} aria-labelledby="{{ heading_id }}"{% endif %}>
-{%- if heading_id %}<p class="exp-tag__title" id="{{ heading_id }}">{{ p['title'] }}</p>{% endif -%}
-{%- if p['folder']|default('') is not empty or p['limit']|default('') is not empty %}<dl class="exp-tag__fields">
-{%- if p['folder']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--folder"><dt>{{ exp_custom_tag_attribute_label(name, 'folder') }}</dt><dd>{% set href = exp_custom_tag_url(p['folder']) %}{% if href %}<a href="{{ href }}">{{ exp_custom_tag_attribute_label(name, 'folder') }}</a>{% else %}{{ exp_custom_tag_attribute_label(name, 'folder') }}{% endif %}</dd></div>{% endif %}
-{%- if p['limit']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--limit"><dt>{{ exp_custom_tag_attribute_label(name, 'limit') }}</dt><dd>{{ p['limit'] }}</dd></div>{% endif %}
-</dl>{% endif -%}
-</section>{{ exp_custom_tag_assets('file_list') }}
+{#- Library tag file_list (content.ini [file_list], family media): the files of a folder, each with its type, size and a download link.
+    Ported from the kernel library template (content/datatype/view/ezxmltags/file_list.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/file_list.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+{% set v_kind = ct.attr.kind %}{% if (v_kind == 'any') %}{% set v_kind = '' %}{% endif %}{% set v_files = exp_custom_tag_media('files', {('parent_node_id'): ct.value.folder, ('kind'): v_kind, ('limit'): ct.value.limit}) %}<section class="exp-tag exp-tag-file-list" data-exp-tag="file_list"{% if (ct.attr.title != '') %} aria-labelledby="{{ ct.id }}"{% endif %}>{% if (ct.attr.title != '') %}<h3 class="exp-tag-file-list__title" id="{{ ct.id }}">{{ ct.attr.title }}</h3>{% endif %}<ul class="exp-tag-file-list__list">{% for v_file in v_files %}<li class="exp-tag-file">{% with {v_file: v_file, v_label: '', v_show_size: true} %}<a class="exp-tag-file__link" href="{{ v_file.url }}" download="{{ v_file.filename }}">{% if (v_label != '') %}{{ v_label }}{% else %}{{ v_file.name }}{% endif %}</a> <span class="exp-tag-file__meta">({{ ((v_file.filename ~ '')|split('.')|reverse|slice(0, 1)|join('') ~ '')|upper }}{% if v_show_size %}, {{ exp_custom_tag_size(v_file.size) }}{% endif %})</span>{% endwith %}</li>{% endfor %}</ul></section>{{ exp_custom_tag_assets('file_list') }}
