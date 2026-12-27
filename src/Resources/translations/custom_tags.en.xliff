@@ -5118,6 +5118,10 @@
         <source>ibexa_richtext.custom_tags.command_synopsis.label</source>
         <target>Command synopsis</target>
       </trans-unit>
+      <trans-unit id="af339af76495653d9b3a72a4eb4af64868e1480d" resname="ibexa_richtext.custom_tags.comment_list.attributes.classes.label">
+        <source>ibexa_richtext.custom_tags.comment_list.attributes.classes.label</source>
+        <target>Content classes</target>
+      </trans-unit>
       <trans-unit id="776d32c17ceb7ed3244f4e9ad706f824323a0f63" resname="ibexa_richtext.custom_tags.comment_list.attributes.limit.label">
         <source>ibexa_richtext.custom_tags.comment_list.attributes.limit.label</source>
         <target>Number of items</target>
@@ -9274,6 +9278,10 @@
         <source>ibexa_richtext.custom_tags.event.label</source>
         <target>Event</target>
       </trans-unit>
+      <trans-unit id="17731ff774f071ab40bdc027eb5bc49166726481" resname="ibexa_richtext.custom_tags.event_list.attributes.classes.label">
+        <source>ibexa_richtext.custom_tags.event_list.attributes.classes.label</source>
+        <target>Content classes</target>
+      </trans-unit>
       <trans-unit id="5c458705b2dd4cdc3c6541475823f7ef0275da8d" resname="ibexa_richtext.custom_tags.event_list.attributes.layout.choices.cards.label">
         <source>ibexa_richtext.custom_tags.event_list.attributes.layout.choices.cards.label</source>
         <target>Cards</target>
@@ -12938,6 +12946,10 @@
         <source>ibexa_richtext.custom_tags.image_mosaic.attributes.folder.label</source>
         <target>Image folder</target>
       </trans-unit>
+      <trans-unit id="ab052f6ad8a76332394943f97d001be10599d701" resname="ibexa_richtext.custom_tags.image_mosaic.attributes.limit.label">
+        <source>ibexa_richtext.custom_tags.image_mosaic.attributes.limit.label</source>
+        <target>Number of items</target>
+      </trans-unit>
       <trans-unit id="9a3f0d1655ea64aa832d8a774a43ed244241df17" resname="ibexa_richtext.custom_tags.image_mosaic.attributes.pattern.choices.one_three.label">
         <source>ibexa_richtext.custom_tags.image_mosaic.attributes.pattern.choices.one_three.label</source>
         <target>One three</target>
@@ -16281,6 +16293,10 @@
       <trans-unit id="62e18d3984d2da1b80c199b5a1594d099504cc36" resname="ibexa_richtext.custom_tags.megaphone_episode.label">
         <source>ibexa_richtext.custom_tags.megaphone_episode.label</source>
         <target>Megaphone episode</target>
+      </trans-unit>
+      <trans-unit id="71d214b3a9f9bdb525e1384aa4de392b45f35f2f" resname="ibexa_richtext.custom_tags.member_list.attributes.classes.label">
+        <source>ibexa_richtext.custom_tags.member_list.attributes.classes.label</source>
+        <target>Content classes</target>
       </trans-unit>
       <trans-unit id="523f00c2e61b3737ad841bdd3ab536f190edb5de" resname="ibexa_richtext.custom_tags.member_list.attributes.layout.choices.cards.label">
         <source>ibexa_richtext.custom_tags.member_list.attributes.layout.choices.cards.label</source>
@@ -24690,6 +24706,10 @@
         <source>ibexa_richtext.custom_tags.slideshow_deck.attributes.folder.label</source>
         <target>Image folder</target>
       </trans-unit>
+      <trans-unit id="95f728f93190f01f6dcf70ed3e7cfcaac0c64a9a" resname="ibexa_richtext.custom_tags.slideshow_deck.attributes.limit.label">
+        <source>ibexa_richtext.custom_tags.slideshow_deck.attributes.limit.label</source>
+        <target>Number of items</target>
+      </trans-unit>
       <trans-unit id="22c86ba618772bb785034e32d9cf60fc6ade4b3e" resname="ibexa_richtext.custom_tags.slideshow_deck.attributes.title.label">
         <source>ibexa_richtext.custom_tags.slideshow_deck.attributes.title.label</source>
         <target>Title</target>
@@ -29721,6 +29741,10 @@
       <trans-unit id="4f8e17a41d4e6827f12d14521faeddd349b91f4a" resname="ibexa_richtext.custom_tags.video_popup.label">
         <source>ibexa_richtext.custom_tags.video_popup.label</source>
         <target>Video pop-up</target>
+      </trans-unit>
+      <trans-unit id="ab67934113fe2c709ec58f6e008cbe0cc04c0d46" resname="ibexa_richtext.custom_tags.video_transcript.attributes.captions.label">
+        <source>ibexa_richtext.custom_tags.video_transcript.attributes.captions.label</source>
+        <target>Captions</target>
       </trans-unit>
       <trans-unit id="a6f88db007e3f6a4f12e8350a709bb56f965f26e" resname="ibexa_richtext.custom_tags.video_transcript.attributes.file.label">
         <source>ibexa_richtext.custom_tags.video_transcript.attributes.file.label</source>
