@@ -1,12 +1,6 @@
-{#- Library tag scrollytelling (media family): Scrollytelling: A story where an image stays in view and changes as the reader scrolls through the text steps.
-    Drafted from the kernel library: every value is escaped, addresses pass exp_custom_tag_url(), the inner
-    content is the rendered rich text. Override per design: templates/themes/<theme>/custom_tags/scrollytelling.html.twig -#}
-{%- set p = exp_custom_tag_params(name, params|default({})) -%}
-{%- set heading_id = p['title']|default('') is not empty ? exp_custom_tag_id('scrollytelling') : null -%}
-<section class="exp-tag exp-tag-scrollytelling exp-tag-family-media{% if p['side']|default('') in ['left', 'right'] %} exp-tag-scrollytelling--side-{{ p['side'] }}{% endif %}" data-exp-tag="scrollytelling"{% if heading_id %} aria-labelledby="{{ heading_id }}"{% endif %}>
-{%- if heading_id %}<p class="exp-tag__title" id="{{ heading_id }}">{{ p['title'] }}</p>{% endif -%}
-{%- if p['side']|default('') is not empty %}<dl class="exp-tag__fields">
-{%- if p['side']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--side"><dt>{{ exp_custom_tag_attribute_label(name, 'side') }}</dt><dd>{{ exp_custom_tag_choice_label(name, 'side', p['side']) }}</dd></div>{% endif %}
-</dl>{% endif -%}
-{%- if content|default('')|trim is not empty %}<div class="exp-tag__body">{{ content|raw }}</div>{% endif -%}
-</section>{{ exp_custom_tag_assets('scrollytelling') }}
+{#- Library tag scrollytelling (content.ini [scrollytelling], family media): a story of steps (scrollytelling_step tags): javascript/customtags/exp-media-scrolly.js keeps the image of the current step in view while the text scrolls. Without JavaScript (and in print) each step shows its own image.
+    Ported from the kernel library template (content/datatype/view/ezxmltags/scrollytelling.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/scrollytelling.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+<section class="exp-tag exp-tag-scrollytelling exp-tag-scrollytelling--{{ ct.attr.side }}" data-exp-tag="scrollytelling"{{ exp_custom_tag_media_labels() }} data-exp-scrolly=""{% if (ct.attr.title != '') %} aria-labelledby="{{ ct.id }}"{% endif %}>{% if (ct.attr.title != '') %}<h3 class="exp-tag-scrollytelling__title" id="{{ ct.id }}">{{ ct.attr.title }}</h3>{% endif %}<div class="exp-tag-scrollytelling__steps">{{ content|raw }}</div></section>{{ exp_custom_tag_assets('scrollytelling') }}

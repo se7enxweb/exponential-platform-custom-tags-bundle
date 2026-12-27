@@ -11,6 +11,8 @@ tags:
         inline: true
         in_default_set: true
         contains: text
+        stylesheets:
+            - layout.css
         attributes:
             title:
                 type: text
@@ -25,6 +27,8 @@ tags:
         since: 6.0.15
         icon: file-earmark-text
         contains: block
+        stylesheets:
+            - layout.css
         attributes:
             title:
                 type: text
@@ -40,6 +44,10 @@ tags:
         contains: block
         allowed_children:
             - accordion_item
+        javascript:
+            - accordion.js
+        stylesheets:
+            - layout.css
         attributes:
             exclusive:
                 type: boolean
@@ -52,6 +60,8 @@ tags:
         since: 6.0.15
         icon: menu-button
         contains: block
+        stylesheets:
+            - layout.css
         attributes:
             title:
                 type: text
@@ -70,6 +80,10 @@ tags:
         icon: alphabet
         contains: none
         interactive: true
+        javascript:
+            - alphabet_nav.js
+        stylesheets:
+            - layout.css
         attributes:
             letters:
                 type: text
@@ -84,6 +98,8 @@ tags:
         icon: chat-left-text
         inline: true
         contains: inline
+        stylesheets:
+            - layout.css
         attributes:
             note:
                 type: text
@@ -98,6 +114,8 @@ tags:
         since: 6.0.15
         icon: layout-sidebar-reverse
         contains: block
+        stylesheets:
+            - layout.css
         attributes:
             title:
                 type: text
@@ -118,6 +136,8 @@ tags:
         since: 6.0.15
         icon: aspect-ratio
         contains: block
+        stylesheets:
+            - layout.css
         attributes:
             ratio:
                 type: select
@@ -136,6 +156,8 @@ tags:
         icon: people
         inline: true
         contains: none
+        stylesheets:
+            - layout.css
         attributes:
             audience:
                 type: text
@@ -150,6 +172,8 @@ tags:
         since: 6.0.15
         icon: arrow-up
         contains: none
+        stylesheets:
+            - layout.css
         attributes:
             label:
                 type: text
@@ -162,6 +186,8 @@ tags:
         since: 6.0.15
         icon: clock-history
         contains: block
+        stylesheets:
+            - layout.css
         attributes:
             title:
                 type: text
@@ -176,6 +202,8 @@ tags:
         inline: true
         in_default_set: true
         contains: text
+        stylesheets:
+            - layout.css
         attributes:
             color:
                 type: color
@@ -196,6 +224,8 @@ tags:
         since: 6.0.15
         icon: book
         contains: block
+        stylesheets:
+            - layout.css
         attributes:
             kind:
                 type: select
@@ -250,6 +280,8 @@ tags:
         icon: card-text
         in_default_set: true
         contains: block
+        stylesheets:
+            - layout.css
         attributes:
             title:
                 type: text
@@ -278,6 +310,8 @@ tags:
         since: 6.0.15
         icon: align-center
         contains: block
+        stylesheets:
+            - layout.css
         attributes:
             width:
                 type: select
@@ -298,6 +332,8 @@ tags:
         since: 6.0.15
         icon: border-left
         contains: block
+        stylesheets:
+            - layout.css
         attributes:
             version:
                 type: text
@@ -311,6 +347,8 @@ tags:
         since: 6.0.15
         icon: clock-history
         contains: block
+        stylesheets:
+            - layout.css
         attributes:
             kind:
                 type: select
@@ -337,6 +375,8 @@ tags:
         contains: block
         allowed_children:
             - change_entry
+        stylesheets:
+            - layout.css
         attributes:
             version:
                 type: text
@@ -353,6 +393,8 @@ tags:
         since: 6.0.15
         icon: bookmark
         contains: none
+        stylesheets:
+            - layout.css
         attributes:
             number:
                 type: text
@@ -377,6 +419,8 @@ tags:
         contains: block
         allowed_children:
             - checklist_item
+        stylesheets:
+            - layout.css
         attributes:
             title:
                 type: text
@@ -389,6 +433,8 @@ tags:
         since: 6.0.15
         icon: check
         contains: inline
+        stylesheets:
+            - layout.css
         attributes:
             checked:
                 type: boolean
@@ -401,6 +447,8 @@ tags:
         since: 6.0.15
         icon: music-note
         contains: text
+        stylesheets:
+            - layout.css
         attributes:
             title:
                 type: text
@@ -414,6 +462,8 @@ tags:
         icon: quote
         inline: true
         contains: text
+        stylesheets:
+            - layout.css
         attributes:
             key:
                 type: text
@@ -430,6 +480,8 @@ tags:
         icon: book
         inline: true
         contains: inline
+        stylesheets:
+            - layout.css
     classification_label:
         label: 'Classification label'
         description: 'The information security class of a document, such as public, internal or confidential.'
@@ -437,6 +489,8 @@ tags:
         since: 6.0.15
         icon: lock
         contains: none
+        stylesheets:
+            - layout.css
         attributes:
             level:
                 type: select
@@ -454,6 +508,8 @@ tags:
         since: 6.0.15
         icon: file-earmark-text
         contains: block
+        stylesheets:
+            - layout.css
         attributes:
             number:
                 type: text
@@ -473,6 +529,8 @@ tags:
         aliases:
             - Umfliessen_beenden
         contains: none
+        stylesheets:
+            - layout.css
     cloze_gap:
         label: 'Gap word'
         description: 'A word of a gap text that the learner reveals by clicking, to test themselves.'
@@ -481,6 +539,10 @@ tags:
         icon: input-cursor-text
         inline: true
         contains: text
+        javascript:
+            - cloze_gap.js
+        stylesheets:
+            - layout.css
     cluster:
         label: Cluster
         description: 'Small items in a row that wrap onto the next line when space runs out.'
@@ -488,6 +550,8 @@ tags:
         since: 6.0.15
         icon: boxes
         contains: block
+        stylesheets:
+            - layout.css
         attributes:
             justify:
                 type: select
@@ -515,6 +579,10 @@ tags:
         icon: code
         in_default_set: true
         contains: text
+        javascript:
+            - code_block.js
+        stylesheets:
+            - layout.css
         attributes:
             language:
                 type: select
@@ -574,6 +642,10 @@ tags:
         contains: block
         allowed_children:
             - code_block
+        javascript:
+            - code_group.js
+        stylesheets:
+            - layout.css
         attributes:
             label:
                 type: text
@@ -586,6 +658,8 @@ tags:
         since: 6.0.15
         icon: terminal
         contains: text
+        stylesheets:
+            - layout.css
         attributes:
             title:
                 type: text
@@ -598,6 +672,8 @@ tags:
         since: 6.0.15
         icon: code-square
         contains: block
+        stylesheets:
+            - layout.css
     collapsible_section:
         label: 'Collapsible section'
         description: 'A section with a visible summary that the reader opens and closes.'
@@ -627,6 +703,8 @@ tags:
         since: 6.0.15
         icon: layout-split
         contains: block
+        stylesheets:
+            - layout.css
         attributes:
             alignment:
                 type: select
@@ -644,6 +722,8 @@ tags:
         since: 6.0.15
         icon: layout-three-columns
         contains: none
+        stylesheets:
+            - layout.css
     column_span:
         label: 'Span all columns'
         description: 'A block inside text columns that runs across all of them, such as an intermediate heading.'
@@ -651,6 +731,8 @@ tags:
         since: 6.0.15
         icon: layout-three-columns
         contains: block
+        stylesheets:
+            - layout.css
     columns:
         label: Columns
         description: 'Content side by side in two to six columns that stack on small screens.'
@@ -661,6 +743,8 @@ tags:
         contains: block
         allowed_children:
             - column
+        stylesheets:
+            - layout.css
         attributes:
             count:
                 type: select
@@ -696,6 +780,8 @@ tags:
         since: 6.0.15
         icon: terminal
         contains: text
+        stylesheets:
+            - layout.css
         attributes:
             command:
                 type: text
@@ -710,6 +796,8 @@ tags:
         since: 6.0.15
         icon: toggle-on
         contains: block
+        stylesheets:
+            - layout.css
         attributes:
             title:
                 type: text
@@ -723,6 +811,8 @@ tags:
         since: 6.0.15
         icon: geo-alt
         contains: block
+        stylesheets:
+            - layout.css
         attributes:
             origin:
                 type: select
@@ -739,6 +829,8 @@ tags:
         since: 6.0.15
         icon: layout-text-window
         contains: block
+        stylesheets:
+            - layout.css
         attributes:
             title:
                 type: text
@@ -763,6 +855,10 @@ tags:
         contains: block
         allowed_children:
             - content_option
+        javascript:
+            - content_switch.js
+        stylesheets:
+            - layout.css
         attributes:
             label:
                 type: text
@@ -777,6 +873,8 @@ tags:
         since: 6.0.15
         icon: eye-slash
         contains: block
+        stylesheets:
+            - layout.css
         attributes:
             topic:
                 type: text
@@ -790,6 +888,8 @@ tags:
         since: 6.0.15
         icon: arrows
         contains: block
+        stylesheets:
+            - layout.css
         attributes:
             width:
                 type: select
@@ -806,6 +906,8 @@ tags:
         since: 6.0.15
         icon: arrow-right-circle
         contains: none
+        stylesheets:
+            - layout.css
         attributes:
             direction:
                 type: select
@@ -833,6 +935,10 @@ tags:
         icon: copy
         inline: true
         contains: text
+        javascript:
+            - copy_snippet.js
+        stylesheets:
+            - layout.css
     cover_block:
         label: 'Cover block'
         description: 'A tall block whose content is centered vertically, for an opening statement.'
@@ -840,6 +946,8 @@ tags:
         since: 6.0.15
         icon: image
         contains: block
+        stylesheets:
+            - layout.css
         attributes:
             height:
                 type: select
@@ -857,6 +965,8 @@ tags:
         since: 6.0.15
         icon: people
         contains: block
+        stylesheets:
+            - layout.css
         attributes:
             title:
                 type: text
@@ -870,6 +980,8 @@ tags:
         icon: link-45deg
         inline: true
         contains: text
+        stylesheets:
+            - layout.css
         attributes:
             target:
                 type: text
@@ -886,6 +998,8 @@ tags:
         icon: calendar
         inline: true
         contains: text
+        stylesheets:
+            - layout.css
         attributes:
             date:
                 type: date
@@ -900,6 +1014,8 @@ tags:
         icon: calendar-event
         inline: true
         contains: none
+        stylesheets:
+            - layout.css
         attributes:
             place:
                 type: text
@@ -917,6 +1033,8 @@ tags:
         since: 6.0.15
         icon: journal-text
         contains: block
+        stylesheets:
+            - layout.css
         attributes:
             term:
                 type: text
@@ -932,6 +1050,8 @@ tags:
         contains: block
         allowed_children:
             - definition_item
+        stylesheets:
+            - layout.css
         attributes:
             layout:
                 type: select
@@ -947,6 +1067,10 @@ tags:
         since: 6.0.15
         icon: window
         contains: block
+        javascript:
+            - dialog_box.js
+        stylesheets:
+            - layout.css
         attributes:
             title:
                 type: text
@@ -967,6 +1091,8 @@ tags:
         allowed_children:
             - speaker_line
             - scene_heading
+        stylesheets:
+            - layout.css
         attributes:
             title:
                 type: text
@@ -979,6 +1105,8 @@ tags:
         since: 6.0.15
         icon: lightbulb
         contains: block
+        stylesheets:
+            - layout.css
         attributes:
             title:
                 type: text
@@ -991,6 +1119,10 @@ tags:
         since: 6.0.15
         icon: file-diff
         contains: text
+        javascript:
+            - diff_block.js
+        stylesheets:
+            - layout.css
         attributes:
             filename:
                 type: text
@@ -1003,6 +1135,8 @@ tags:
         since: 6.0.15
         icon: info-circle
         contains: block
+        stylesheets:
+            - layout.css
         attributes:
             title:
                 type: text
@@ -1015,6 +1149,8 @@ tags:
         since: 6.0.15
         icon: display
         contains: inline
+        stylesheets:
+            - layout.css
         attributes:
             size:
                 type: select
@@ -1034,6 +1170,8 @@ tags:
         aliases:
             - trennlinie
         contains: none
+        stylesheets:
+            - layout.css
         attributes:
             variant:
                 type: select
@@ -1066,6 +1204,8 @@ tags:
         contains: block
         allowed_children:
             - guideline
+        stylesheets:
+            - layout.css
     document_excerpt:
         label: 'Document excerpt'
         description: 'An excerpt reproduced from a document, letter or record, with its source.'
@@ -1073,6 +1213,8 @@ tags:
         since: 6.0.15
         icon: file-earmark-text
         contains: block
+        stylesheets:
+            - layout.css
         attributes:
             source:
                 type: text
@@ -1088,6 +1230,8 @@ tags:
         since: 6.0.15
         icon: file-earmark-check
         contains: none
+        stylesheets:
+            - layout.css
         attributes:
             status:
                 type: select
@@ -1112,6 +1256,8 @@ tags:
         since: 6.0.15
         icon: fonts
         contains: block
+        stylesheets:
+            - layout.css
         attributes:
             lines:
                 type: select
@@ -1129,6 +1275,8 @@ tags:
         icon: eye-slash
         inline: true
         contains: inline
+        stylesheets:
+            - layout.css
     editor_note:
         label: "Editor's note"
         description: 'A note from the editors about the text, its context or how it was made.'
@@ -1136,6 +1284,8 @@ tags:
         since: 6.0.15
         icon: pencil-square
         contains: block
+        stylesheets:
+            - layout.css
         attributes:
             author:
                 type: text
@@ -1152,6 +1302,8 @@ tags:
         icon: plus-square
         inline: true
         contains: inline
+        stylesheets:
+            - layout.css
     emoji:
         label: Emoji
         description: 'An emoji or symbol with a text alternative that screen readers announce instead of the character.'
@@ -1160,6 +1312,8 @@ tags:
         icon: emoji-smile
         inline: true
         contains: text
+        stylesheets:
+            - layout.css
         attributes:
             label:
                 type: text
@@ -1174,6 +1328,8 @@ tags:
         icon: stop-circle
         inline: true
         contains: none
+        stylesheets:
+            - layout.css
         attributes:
             symbol:
                 type: select
@@ -1191,6 +1347,11 @@ tags:
         icon: chat-square-quote
         contains: block
         schema_type: Quotation
+        schema_properties:
+            creator: author
+            text: '@content'
+        stylesheets:
+            - layout.css
         attributes:
             author:
                 type: text
@@ -1207,6 +1368,8 @@ tags:
         since: 6.0.15
         icon: lightbulb
         contains: block
+        stylesheets:
+            - layout.css
         attributes:
             title:
                 type: text
@@ -1219,6 +1382,8 @@ tags:
         since: 6.0.15
         icon: crop
         contains: block
+        stylesheets:
+            - layout.css
     exercise:
         label: Exercise
         description: 'A task for the reader to practise what was explained.'
@@ -1226,6 +1391,8 @@ tags:
         since: 6.0.15
         icon: pencil
         contains: block
+        stylesheets:
+            - layout.css
         attributes:
             number:
                 type: text
@@ -1243,6 +1410,8 @@ tags:
         since: 6.0.15
         icon: check-circle
         contains: block
+        stylesheets:
+            - layout.css
         attributes:
             title:
                 type: text
@@ -1255,6 +1424,8 @@ tags:
         since: 6.0.15
         icon: check-circle
         contains: block
+        stylesheets:
+            - layout.css
         attributes:
             title:
                 type: text
@@ -1267,6 +1438,8 @@ tags:
         since: 6.0.15
         icon: type
         contains: inline
+        stylesheets:
+            - layout.css
     fact_check:
         label: 'Fact check'
         description: 'Checks a claim and states the verdict, with schema.org ClaimReview data.'
@@ -1275,6 +1448,11 @@ tags:
         icon: patch-check
         contains: block
         schema_type: ClaimReview
+        schema_properties:
+            claimReviewed: claim
+            reviewBody: '@content'
+        stylesheets:
+            - layout.css
         attributes:
             claim:
                 type: text
@@ -1300,6 +1478,8 @@ tags:
         icon: file
         inline: true
         contains: text
+        stylesheets:
+            - layout.css
     filterable_list:
         label: 'Filterable list'
         description: 'A long list with a search field that shows only the items that match what the reader types.'
@@ -1307,6 +1487,10 @@ tags:
         since: 6.0.15
         icon: filter
         contains: block
+        javascript:
+            - filterable_list.js
+        stylesheets:
+            - layout.css
         attributes:
             label:
                 type: text
@@ -1319,6 +1503,8 @@ tags:
         since: 6.0.15
         icon: card-heading
         contains: block
+        stylesheets:
+            - layout.css
         attributes:
             front:
                 type: text
@@ -1332,6 +1518,8 @@ tags:
         since: 6.0.15
         icon: layout-text-sidebar
         contains: block
+        stylesheets:
+            - layout.css
         attributes:
             side:
                 type: select
@@ -1357,6 +1545,10 @@ tags:
         inline: true
         in_default_set: true
         contains: inline
+        javascript:
+            - footnote.js
+        stylesheets:
+            - layout.css
     footnote_list:
         label: 'Footnote list'
         description: 'The place where the footnotes of the text are listed.'
@@ -1365,6 +1557,8 @@ tags:
         icon: list-ol
         contains: none
         interactive: true
+        stylesheets:
+            - layout.css
         attributes:
             title:
                 type: text
@@ -1379,6 +1573,8 @@ tags:
         inline: true
         in_default_set: true
         contains: inline
+        stylesheets:
+            - layout.css
         attributes:
             lang:
                 type: text
@@ -1399,6 +1595,8 @@ tags:
         icon: percent
         inline: true
         contains: none
+        stylesheets:
+            - layout.css
         attributes:
             numerator:
                 type: text
@@ -1421,6 +1619,8 @@ tags:
         since: 6.0.15
         icon: arrows-fullscreen
         contains: block
+        stylesheets:
+            - layout.css
         attributes:
             background:
                 type: select
@@ -1438,6 +1638,10 @@ tags:
         since: 6.0.15
         icon: fullscreen
         contains: block
+        javascript:
+            - fullscreen_section.js
+        stylesheets:
+            - layout.css
         attributes:
             label:
                 type: text
@@ -1451,6 +1655,8 @@ tags:
         icon: chat-left-text
         inline: true
         contains: inline
+        stylesheets:
+            - layout.css
         attributes:
             meaning:
                 type: text
@@ -1467,6 +1673,12 @@ tags:
         inline: true
         contains: text
         schema_type: DefinedTerm
+        schema_properties:
+            description: definition
+            name: '@content'
+            url: url
+        stylesheets:
+            - layout.css
         attributes:
             definition:
                 type: text
@@ -1483,6 +1695,8 @@ tags:
         icon: grid
         in_default_set: true
         contains: block
+        stylesheets:
+            - layout.css
         attributes:
             min_width:
                 type: select
@@ -1508,6 +1722,8 @@ tags:
         since: 6.0.15
         icon: grid-1x2
         contains: block
+        stylesheets:
+            - layout.css
         attributes:
             span:
                 type: select
@@ -1533,6 +1749,8 @@ tags:
         since: 6.0.15
         icon: collection
         contains: block
+        stylesheets:
+            - layout.css
         attributes:
             label:
                 type: text
@@ -1546,6 +1764,8 @@ tags:
         icon: tag
         inline: true
         contains: text
+        stylesheets:
+            - layout.css
     guideline:
         label: Guideline
         description: "One recommendation marked as do, don't or caution."
@@ -1553,6 +1773,8 @@ tags:
         since: 6.0.15
         icon: signpost
         contains: block
+        stylesheets:
+            - layout.css
         attributes:
             kind:
                 type: select
@@ -1569,6 +1791,8 @@ tags:
         since: 6.0.15
         icon: type-h1
         contains: none
+        stylesheets:
+            - layout.css
         attributes:
             title:
                 type: text
@@ -1596,6 +1820,8 @@ tags:
         since: 6.0.15
         icon: type-h2
         contains: inline
+        stylesheets:
+            - layout.css
         attributes:
             level:
                 type: select
@@ -1614,6 +1840,8 @@ tags:
         inline: true
         in_default_set: true
         contains: inline
+        stylesheets:
+            - layout.css
         attributes:
             color:
                 type: color
@@ -1626,6 +1854,8 @@ tags:
         since: 6.0.15
         icon: info-square
         contains: block
+        stylesheets:
+            - layout.css
         attributes:
             title:
                 type: text
@@ -1660,6 +1890,8 @@ tags:
         inline: true
         in_default_set: true
         contains: text
+        stylesheets:
+            - layout.css
     inline_quote:
         label: 'Inline quotation'
         description: 'A short quotation inside a sentence, with the quotation marks of the language.'
@@ -1668,6 +1900,8 @@ tags:
         icon: quote
         inline: true
         contains: inline
+        stylesheets:
+            - layout.css
         attributes:
             cite:
                 type: url
@@ -1685,6 +1919,8 @@ tags:
         icon: dot
         inline: true
         contains: none
+        stylesheets:
+            - layout.css
         attributes:
             symbol:
                 type: select
@@ -1704,6 +1940,8 @@ tags:
         icon: cursor
         inline: true
         contains: none
+        stylesheets:
+            - layout.css
         attributes:
             action:
                 type: select
@@ -1725,6 +1963,8 @@ tags:
         since: 6.0.15
         icon: indent
         contains: block
+        stylesheets:
+            - layout.css
         attributes:
             size:
                 type: select
@@ -1741,6 +1981,8 @@ tags:
         since: 6.0.15
         icon: translate
         contains: none
+        stylesheets:
+            - layout.css
         attributes:
             original:
                 type: text
@@ -1770,6 +2012,8 @@ tags:
         since: 6.0.15
         icon: chat-dots
         contains: block
+        stylesheets:
+            - layout.css
         attributes:
             question:
                 type: text
@@ -1791,6 +2035,8 @@ tags:
         since: 6.0.15
         icon: box-arrow-in-down
         contains: block
+        stylesheets:
+            - layout.css
         attributes:
             title:
                 type: text
@@ -1803,6 +2049,8 @@ tags:
         since: 6.0.15
         icon: link
         contains: block
+        stylesheets:
+            - layout.css
     keep_words_together:
         label: 'Keep words together'
         description: 'Keeps words on one line, such as a name, a number with its unit or a date.'
@@ -1811,6 +2059,8 @@ tags:
         icon: text-wrap
         inline: true
         contains: text
+        stylesheets:
+            - layout.css
     key_takeaway:
         label: 'Key takeaway'
         description: 'The one point the reader should remember, set apart from the text.'
@@ -1819,6 +2069,8 @@ tags:
         icon: key
         in_default_set: true
         contains: block
+        stylesheets:
+            - layout.css
         attributes:
             title:
                 type: text
@@ -1832,6 +2084,8 @@ tags:
         icon: key
         inline: true
         contains: text
+        stylesheets:
+            - layout.css
         attributes:
             label:
                 type: text
@@ -1848,6 +2102,8 @@ tags:
         inline: true
         in_default_set: true
         contains: text
+        stylesheets:
+            - layout.css
     language_block:
         label: 'Language passage'
         description: 'A passage in another language than the page, with its direction, so it is read out correctly.'
@@ -1855,6 +2111,8 @@ tags:
         since: 6.0.15
         icon: globe
         contains: block
+        stylesheets:
+            - layout.css
         attributes:
             lang:
                 type: text
@@ -1878,6 +2136,8 @@ tags:
         since: 6.0.15
         icon: translate
         contains: block
+        stylesheets:
+            - layout.css
         attributes:
             kind:
                 type: select
@@ -1898,6 +2158,8 @@ tags:
         icon: bank
         inline: true
         contains: text
+        stylesheets:
+            - layout.css
         attributes:
             url:
                 type: text
@@ -1910,6 +2172,8 @@ tags:
         icon: text-left
         inline: true
         contains: inline
+        stylesheets:
+            - layout.css
     lead_paragraph:
         label: 'Lead paragraph'
         description: 'The opening paragraph of an article, set larger than the body text.'
@@ -1918,6 +2182,8 @@ tags:
         icon: text-paragraph
         in_default_set: true
         contains: block
+        stylesheets:
+            - layout.css
     letter_address:
         label: 'Letter address'
         description: 'The address of the recipient at the top of a letter, one line per part.'
@@ -1925,6 +2191,8 @@ tags:
         since: 6.0.15
         icon: envelope
         contains: none
+        stylesheets:
+            - layout.css
         attributes:
             recipient:
                 type: text
@@ -1961,6 +2229,8 @@ tags:
         aliases:
             - Zeilenumbruch_erzwingen
         contains: none
+        stylesheets:
+            - layout.css
     locale_content:
         label: 'Language-specific content'
         description: 'A passage shown only in the siteaccesses of one locale, such as a note for German readers.'
@@ -1968,6 +2238,8 @@ tags:
         since: 6.0.15
         icon: globe
         contains: block
+        stylesheets:
+            - layout.css
         attributes:
             locale:
                 type: text
@@ -1983,6 +2255,8 @@ tags:
         since: 6.0.15
         icon: file-earmark-text
         contains: block
+        stylesheets:
+            - layout.css
         attributes:
             title:
                 type: text
@@ -1995,6 +2269,8 @@ tags:
         since: 6.0.15
         icon: layout-sidebar
         contains: block
+        stylesheets:
+            - layout.css
         attributes:
             title:
                 type: text
@@ -2009,6 +2285,8 @@ tags:
         icon: layout-sidebar
         inline: true
         contains: none
+        stylesheets:
+            - layout.css
         attributes:
             number:
                 type: text
@@ -2024,6 +2302,8 @@ tags:
         since: 6.0.15
         icon: dot
         contains: inline
+        stylesheets:
+            - layout.css
     marker_legend:
         label: 'Marker legend'
         description: 'Explains the numbered markers of a picture or code example, one line per number.'
@@ -2031,6 +2311,8 @@ tags:
         since: 6.0.15
         icon: palette
         contains: block
+        stylesheets:
+            - layout.css
     marker_list:
         label: 'Marker list'
         description: 'A bulleted list with a chosen marker, such as check marks, arrows or stars.'
@@ -2040,6 +2322,8 @@ tags:
         contains: block
         allowed_children:
             - marker_item
+        stylesheets:
+            - layout.css
         attributes:
             marker:
                 type: select
@@ -2064,6 +2348,8 @@ tags:
         since: 6.0.15
         icon: columns-gap
         contains: block
+        stylesheets:
+            - layout.css
         attributes:
             columns:
                 type: select
@@ -2080,6 +2366,8 @@ tags:
         since: 6.0.15
         icon: image
         contains: block
+        stylesheets:
+            - layout.css
         attributes:
             position:
                 type: select
@@ -2102,6 +2390,8 @@ tags:
         since: 6.0.15
         icon: people
         contains: block
+        stylesheets:
+            - layout.css
         attributes:
             title:
                 type: text
@@ -2124,6 +2414,8 @@ tags:
         since: 6.0.15
         icon: sticky
         contains: none
+        stylesheets:
+            - layout.css
         attributes:
             to:
                 type: text
@@ -2149,6 +2441,8 @@ tags:
         icon: list
         inline: true
         contains: text
+        stylesheets:
+            - layout.css
     myth_fact:
         label: 'Myth and fact'
         description: 'States a common mistaken belief and corrects it with the facts.'
@@ -2156,6 +2450,8 @@ tags:
         since: 6.0.15
         icon: question-diamond
         contains: block
+        stylesheets:
+            - layout.css
         attributes:
             myth:
                 type: text
@@ -2169,6 +2465,8 @@ tags:
         since: 6.0.15
         icon: arrow-right-circle
         contains: block
+        stylesheets:
+            - layout.css
         attributes:
             title:
                 type: text
@@ -2181,6 +2479,8 @@ tags:
         since: 6.0.15
         icon: slash-circle
         contains: block
+        stylesheets:
+            - layout.css
     no_translate:
         label: 'Do not translate'
         description: 'Keeps names and terms unchanged when the page is machine-translated.'
@@ -2189,6 +2489,8 @@ tags:
         icon: translate
         inline: true
         contains: inline
+        stylesheets:
+            - layout.css
     number_marker:
         label: 'Number marker'
         description: 'A circled number that points to a matching place in a picture, a code example or a legend.'
@@ -2197,6 +2499,8 @@ tags:
         icon: '123'
         inline: true
         contains: none
+        stylesheets:
+            - layout.css
         attributes:
             number:
                 type: number
@@ -2212,6 +2516,8 @@ tags:
         since: 6.0.15
         icon: list-ol
         contains: block
+        stylesheets:
+            - layout.css
         attributes:
             number:
                 type: text
@@ -2227,6 +2533,8 @@ tags:
         since: 6.0.15
         icon: calculator
         contains: inline
+        stylesheets:
+            - layout.css
         attributes:
             number:
                 type: text
@@ -2241,6 +2549,8 @@ tags:
         since: 6.0.15
         icon: list-nested
         contains: block
+        stylesheets:
+            - layout.css
         attributes:
             style:
                 type: select
@@ -2256,6 +2566,8 @@ tags:
         since: 6.0.15
         icon: bullseye
         contains: block
+        stylesheets:
+            - layout.css
         attributes:
             title:
                 type: text
@@ -2269,6 +2581,8 @@ tags:
         icon: three-dots
         inline: true
         contains: none
+        stylesheets:
+            - layout.css
     outdated_notice:
         label: 'Outdated notice'
         description: 'Tells readers that a text is older than a set number of years, worked out when the page is shown.'
@@ -2276,6 +2590,8 @@ tags:
         since: 6.0.15
         icon: calendar-x
         contains: block
+        stylesheets:
+            - layout.css
         attributes:
             date:
                 type: date
@@ -2295,6 +2611,8 @@ tags:
         since: 6.0.15
         icon: eye
         contains: block
+        stylesheets:
+            - layout.css
         attributes:
             show:
                 type: select
@@ -2314,6 +2632,8 @@ tags:
         icon: window
         in_default_set: true
         contains: block
+        stylesheets:
+            - layout.css
         attributes:
             title:
                 type: text
@@ -2335,6 +2655,8 @@ tags:
         since: 6.0.15
         icon: text-indent-left
         contains: block
+        stylesheets:
+            - layout.css
         attributes:
             style:
                 type: select
@@ -2352,6 +2674,8 @@ tags:
         contains: block
         allowed_children:
             - language_block
+        stylesheets:
+            - layout.css
         attributes:
             label:
                 type: text
@@ -2364,6 +2688,8 @@ tags:
         since: 6.0.15
         icon: sliders
         contains: block
+        stylesheets:
+            - layout.css
         attributes:
             name:
                 type: text
@@ -2391,6 +2717,8 @@ tags:
         icon: textarea
         inline: true
         contains: text
+        stylesheets:
+            - layout.css
     plain_language_summary:
         label: 'Plain language summary'
         description: 'A summary of the text in plain, easy words for readers who need it.'
@@ -2398,6 +2726,8 @@ tags:
         since: 6.0.15
         icon: emoji-smile
         contains: block
+        stylesheets:
+            - layout.css
         attributes:
             title:
                 type: text
@@ -2416,6 +2746,8 @@ tags:
         icon: laptop
         inline: true
         contains: none
+        stylesheets:
+            - layout.css
         attributes:
             platform:
                 type: text
@@ -2430,6 +2762,8 @@ tags:
         since: 6.0.15
         icon: pen
         contains: block
+        stylesheets:
+            - layout.css
         attributes:
             label:
                 type: text
@@ -2442,6 +2776,8 @@ tags:
         since: 6.0.15
         icon: textarea-t
         contains: text
+        stylesheets:
+            - layout.css
         attributes:
             description:
                 type: text
@@ -2454,6 +2790,8 @@ tags:
         since: 6.0.15
         icon: list-check
         contains: block
+        stylesheets:
+            - layout.css
         attributes:
             title:
                 type: text
@@ -2467,6 +2805,10 @@ tags:
         icon: printer
         contains: none
         interactive: true
+        javascript:
+            - print_link.js
+        stylesheets:
+            - layout.css
         attributes:
             label:
                 type: text
@@ -2480,6 +2822,8 @@ tags:
         icon: file-earmark
         inline: true
         contains: none
+        stylesheets:
+            - layout.css
         attributes:
             page:
                 type: text
@@ -2495,6 +2839,10 @@ tags:
         since: 6.0.15
         icon: printer
         contains: block
+        javascript:
+            - printable_section.js
+        stylesheets:
+            - layout.css
         attributes:
             label:
                 type: text
@@ -2507,6 +2855,8 @@ tags:
         since: 6.0.15
         icon: list-check
         contains: block
+        stylesheets:
+            - layout.css
         attributes:
             kind:
                 type: select
@@ -2526,6 +2876,8 @@ tags:
         since: 6.0.15
         icon: wrench
         contains: block
+        stylesheets:
+            - layout.css
         attributes:
             problem:
                 type: text
@@ -2545,6 +2897,8 @@ tags:
         contains: block
         allowed_children:
             - process_stage
+        stylesheets:
+            - layout.css
         attributes:
             label:
                 type: text
@@ -2557,6 +2911,8 @@ tags:
         since: 6.0.15
         icon: diagram-2
         contains: block
+        stylesheets:
+            - layout.css
         attributes:
             title:
                 type: text
@@ -2570,6 +2926,8 @@ tags:
         since: 6.0.15
         icon: bar-chart-steps
         contains: none
+        stylesheets:
+            - layout.css
         attributes:
             current:
                 type: number
@@ -2592,6 +2950,8 @@ tags:
         since: 6.0.15
         icon: stoplights
         contains: block
+        stylesheets:
+            - layout.css
         attributes:
             title:
                 type: text
@@ -2617,6 +2977,8 @@ tags:
         since: 6.0.15
         icon: check2-square
         contains: block
+        stylesheets:
+            - layout.css
     pros_cons:
         label: 'Pros and cons'
         description: 'Advantages and disadvantages side by side.'
@@ -2626,6 +2988,8 @@ tags:
         contains: block
         allowed_children:
             - pro_con_list
+        stylesheets:
+            - layout.css
         attributes:
             title:
                 type: text
@@ -2639,6 +3003,11 @@ tags:
         icon: chat-square-quote
         contains: block
         schema_type: Quotation
+        schema_properties:
+            creator: author
+            text: '@content'
+        stylesheets:
+            - layout.css
         attributes:
             author:
                 type: text
@@ -2659,6 +3028,8 @@ tags:
         since: 6.0.15
         icon: award
         contains: block
+        stylesheets:
+            - layout.css
         attributes:
             title:
                 type: text
@@ -2674,6 +3045,8 @@ tags:
         contains: block
         allowed_children:
             - ranked_item
+        stylesheets:
+            - layout.css
         attributes:
             title:
                 type: text
@@ -2693,6 +3066,10 @@ tags:
         since: 6.0.15
         icon: arrow-right-circle
         contains: block
+        javascript:
+            - read_more.js
+        stylesheets:
+            - layout.css
         attributes:
             lines:
                 type: select
@@ -2714,6 +3091,10 @@ tags:
         icon: bar-chart-steps
         contains: none
         interactive: true
+        javascript:
+            - reading_progress.js
+        stylesheets:
+            - layout.css
     reading_time:
         label: 'Reading time'
         description: 'An estimate of how long the text takes to read, counted in the browser.'
@@ -2722,6 +3103,10 @@ tags:
         icon: clock
         contains: none
         interactive: true
+        javascript:
+            - reading_time.js
+        stylesheets:
+            - layout.css
         attributes:
             words_per_minute:
                 type: number
@@ -2737,6 +3122,8 @@ tags:
         icon: eraser
         inline: true
         contains: none
+        stylesheets:
+            - layout.css
         attributes:
             length:
                 type: number
@@ -2755,6 +3142,8 @@ tags:
         since: 6.0.15
         icon: bookmark
         contains: inline
+        stylesheets:
+            - layout.css
         attributes:
             key:
                 type: text
@@ -2775,6 +3164,8 @@ tags:
         contains: block
         allowed_children:
             - reference_item
+        stylesheets:
+            - layout.css
         attributes:
             title:
                 type: text
@@ -2787,6 +3178,8 @@ tags:
         since: 6.0.15
         icon: question
         contains: block
+        stylesheets:
+            - layout.css
         attributes:
             title:
                 type: text
@@ -2799,6 +3192,8 @@ tags:
         since: 6.0.15
         icon: list-check
         contains: block
+        stylesheets:
+            - layout.css
         attributes:
             identifier:
                 type: text
@@ -2823,6 +3218,8 @@ tags:
         icon: exclamation-circle
         inline: true
         contains: text
+        stylesheets:
+            - layout.css
     responsive_collapsible:
         label: 'Collapsible on small screens'
         description: 'A section that is open on large screens and collapsed behind its summary on small ones.'
@@ -2834,6 +3231,10 @@ tags:
         attribute_aliases:
             Name: title
         contains: block
+        javascript:
+            - responsive_collapsible.js
+        stylesheets:
+            - layout.css
         attributes:
             title:
                 type: text
@@ -2854,6 +3255,8 @@ tags:
         since: 6.0.15
         icon: display
         contains: block
+        stylesheets:
+            - layout.css
         attributes:
             show:
                 type: select
@@ -2869,6 +3272,8 @@ tags:
         since: 6.0.15
         icon: type-h3
         contains: inline
+        stylesheets:
+            - layout.css
     ruby_annotation:
         label: 'Ruby annotation'
         description: 'A small reading aid above characters, such as furigana for Japanese kanji.'
@@ -2877,6 +3282,8 @@ tags:
         icon: translate
         inline: true
         contains: text
+        stylesheets:
+            - layout.css
         attributes:
             reading:
                 type: text
@@ -2891,6 +3298,8 @@ tags:
         since: 6.0.15
         icon: exclamation-triangle
         contains: block
+        stylesheets:
+            - layout.css
         attributes:
             signal:
                 type: select
@@ -2918,6 +3327,8 @@ tags:
         icon: terminal
         inline: true
         contains: text
+        stylesheets:
+            - layout.css
     scene_heading:
         label: 'Scene heading'
         description: 'The heading of a scene in a script, such as "INT. KITCHEN – DAY".'
@@ -2925,6 +3336,8 @@ tags:
         since: 6.0.15
         icon: film
         contains: inline
+        stylesheets:
+            - layout.css
     scheduled_content:
         label: 'Scheduled content'
         description: 'A passage shown only from a start date and until an end date.'
@@ -2932,6 +3345,8 @@ tags:
         since: 6.0.15
         icon: clock
         contains: block
+        stylesheets:
+            - layout.css
         attributes:
             start:
                 type: date
@@ -2946,6 +3361,8 @@ tags:
         since: 6.0.15
         icon: arrows-vertical
         contains: block
+        stylesheets:
+            - layout.css
         attributes:
             label:
                 type: text
@@ -2967,6 +3384,8 @@ tags:
         since: 6.0.15
         icon: eye
         contains: block
+        stylesheets:
+            - layout.css
         attributes:
             effect:
                 type: select
@@ -2983,6 +3402,8 @@ tags:
         since: 6.0.15
         icon: arrows-expand-vertical
         contains: block
+        stylesheets:
+            - layout.css
         attributes:
             label:
                 type: text
@@ -3001,6 +3422,8 @@ tags:
         icon: search
         inline: true
         contains: none
+        stylesheets:
+            - layout.css
         attributes:
             keywords:
                 type: text
@@ -3015,6 +3438,8 @@ tags:
         since: 6.0.15
         icon: asterisk
         contains: none
+        stylesheets:
+            - layout.css
         attributes:
             symbol:
                 type: select
@@ -3032,6 +3457,8 @@ tags:
         since: 6.0.15
         icon: signpost-split
         contains: block
+        stylesheets:
+            - layout.css
         attributes:
             title:
                 type: text
@@ -3044,6 +3471,8 @@ tags:
         since: 6.0.15
         icon: three-dots
         contains: block
+        stylesheets:
+            - layout.css
         attributes:
             separator:
                 type: select
@@ -3061,6 +3490,8 @@ tags:
         since: 6.0.15
         icon: collection
         contains: none
+        stylesheets:
+            - layout.css
         attributes:
             series:
                 type: text
@@ -3090,6 +3521,8 @@ tags:
         since: 6.0.15
         icon: water
         contains: none
+        stylesheets:
+            - layout.css
         attributes:
             shape:
                 type: select
@@ -3112,6 +3545,8 @@ tags:
         icon: spellcheck
         inline: true
         contains: inline
+        stylesheets:
+            - layout.css
     sidebar_layout:
         label: 'Sidebar layout'
         description: 'A narrow side part next to a wide main part; the first block inside is the side part.'
@@ -3119,6 +3554,8 @@ tags:
         since: 6.0.15
         icon: layout-sidebar
         contains: block
+        stylesheets:
+            - layout.css
         attributes:
             side:
                 type: select
@@ -3143,6 +3580,8 @@ tags:
         icon: layout-sidebar-reverse
         inline: true
         contains: inline
+        stylesheets:
+            - layout.css
     signature_block:
         label: Signature
         description: 'The closing of a letter or statement with name, role, place and date.'
@@ -3150,6 +3589,8 @@ tags:
         since: 6.0.15
         icon: pen
         contains: block
+        stylesheets:
+            - layout.css
         attributes:
             name:
                 type: text
@@ -3174,6 +3615,8 @@ tags:
         since: 6.0.15
         icon: vector-pen
         contains: none
+        stylesheets:
+            - layout.css
         attributes:
             caption:
                 type: text
@@ -3186,6 +3629,8 @@ tags:
         since: 6.0.15
         icon: skip-forward
         contains: block
+        stylesheets:
+            - layout.css
         attributes:
             label:
                 type: text
@@ -3199,6 +3644,8 @@ tags:
         icon: type
         inline: true
         contains: inline
+        stylesheets:
+            - layout.css
     spacer:
         label: Spacer
         description: 'Empty vertical space between two blocks.'
@@ -3206,6 +3653,8 @@ tags:
         since: 6.0.15
         icon: arrows-vertical
         contains: none
+        stylesheets:
+            - layout.css
         attributes:
             size:
                 type: select
@@ -3223,6 +3672,8 @@ tags:
         since: 6.0.15
         icon: speaker
         contains: block
+        stylesheets:
+            - layout.css
     speaker_line:
         label: 'Speaker line'
         description: 'What one speaker says in a dialogue.'
@@ -3230,6 +3681,8 @@ tags:
         since: 6.0.15
         icon: chat-left-quote
         contains: block
+        stylesheets:
+            - layout.css
         attributes:
             speaker:
                 type: text
@@ -3244,6 +3697,8 @@ tags:
         since: 6.0.15
         icon: type-h1
         contains: block
+        stylesheets:
+            - layout.css
         attributes:
             title:
                 type: text
@@ -3258,6 +3713,10 @@ tags:
         icon: eye-slash
         inline: true
         contains: inline
+        javascript:
+            - spoiler.js
+        stylesheets:
+            - layout.css
     stack:
         label: Stack
         description: 'Blocks one below the other with an even space between them.'
@@ -3265,6 +3724,8 @@ tags:
         since: 6.0.15
         icon: stack
         contains: block
+        stylesheets:
+            - layout.css
         attributes:
             gap:
                 type: select
@@ -3282,6 +3743,8 @@ tags:
         icon: easel
         inline: true
         contains: inline
+        stylesheets:
+            - layout.css
     status_indicator:
         label: 'Status indicator'
         description: 'A colored dot with a word for a state, such as online, busy or offline.'
@@ -3290,6 +3753,8 @@ tags:
         icon: circle-half
         inline: true
         contains: text
+        stylesheets:
+            - layout.css
         attributes:
             state:
                 type: select
@@ -3308,6 +3773,8 @@ tags:
         since: 6.0.15
         icon: 1-circle
         contains: block
+        stylesheets:
+            - layout.css
         attributes:
             title:
                 type: text
@@ -3324,6 +3791,11 @@ tags:
         allowed_children:
             - step
         schema_type: HowTo
+        schema_properties:
+            description: '@content'
+            name: title
+        stylesheets:
+            - layout.css
         attributes:
             title:
                 type: text
@@ -3336,6 +3808,8 @@ tags:
         since: 6.0.15
         icon: pin
         contains: block
+        stylesheets:
+            - layout.css
         attributes:
             position:
                 type: select
@@ -3352,6 +3826,10 @@ tags:
         icon: arrows-expand
         inline: true
         contains: inline
+        javascript:
+            - stretch_text.js
+        stylesheets:
+            - layout.css
         attributes:
             summary:
                 type: text
@@ -3366,6 +3844,8 @@ tags:
         since: 6.0.15
         icon: type-h2
         contains: inline
+        stylesheets:
+            - layout.css
     summary_box:
         label: Summary
         description: 'A short summary of a long text, placed at its start or end.'
@@ -3374,6 +3854,8 @@ tags:
         icon: card-text
         in_default_set: true
         contains: block
+        stylesheets:
+            - layout.css
         attributes:
             title:
                 type: text
@@ -3386,6 +3868,8 @@ tags:
         since: 6.0.15
         icon: toggles
         contains: block
+        stylesheets:
+            - layout.css
         attributes:
             threshold:
                 type: select
@@ -3402,6 +3886,8 @@ tags:
         since: 6.0.15
         icon: segmented-nav
         contains: block
+        stylesheets:
+            - layout.css
         attributes:
             title:
                 type: text
@@ -3416,6 +3902,8 @@ tags:
         icon: list-nested
         in_default_set: true
         contains: block
+        stylesheets:
+            - layout.css
         attributes:
             title:
                 type: text
@@ -3439,6 +3927,10 @@ tags:
         contains: block
         allowed_children:
             - tab_panel
+        javascript:
+            - tabs.js
+        stylesheets:
+            - layout.css
         attributes:
             label:
                 type: text
@@ -3451,6 +3943,8 @@ tags:
         since: 6.0.15
         icon: three-dots
         contains: none
+        stylesheets:
+            - layout.css
     terminal_session:
         label: 'Terminal session'
         description: 'Commands typed in a terminal and their output, with a prompt before each command.'
@@ -3458,6 +3952,8 @@ tags:
         since: 6.0.15
         icon: terminal
         contains: text
+        stylesheets:
+            - layout.css
         attributes:
             prompt:
                 type: text
@@ -3475,6 +3971,8 @@ tags:
         since: 6.0.15
         icon: text-center
         contains: block
+        stylesheets:
+            - layout.css
         attributes:
             alignment:
                 type: select
@@ -3493,6 +3991,8 @@ tags:
         icon: file-diff
         inline: true
         contains: inline
+        stylesheets:
+            - layout.css
         attributes:
             kind:
                 type: select
@@ -3516,6 +4016,8 @@ tags:
         icon: palette
         inline: true
         contains: inline
+        stylesheets:
+            - layout.css
         attributes:
             color:
                 type: color
@@ -3528,6 +4030,8 @@ tags:
         since: 6.0.15
         icon: columns
         contains: block
+        stylesheets:
+            - layout.css
         attributes:
             count:
                 type: select
@@ -3548,6 +4052,8 @@ tags:
         since: 6.0.15
         icon: layout-split
         contains: block
+        stylesheets:
+            - layout.css
         attributes:
             old_label:
                 type: text
@@ -3565,6 +4071,8 @@ tags:
         icon: arrow-left-right
         inline: true
         contains: inline
+        stylesheets:
+            - layout.css
         attributes:
             dir:
                 type: select
@@ -3582,6 +4090,10 @@ tags:
         icon: fonts
         contains: none
         interactive: true
+        javascript:
+            - text_size_control.js
+        stylesheets:
+            - layout.css
     text_style:
         label: 'Text style'
         description: 'A typographic style for a phrase: small capitals, upper case, lower case, fixed width, serif or tabular figures.'
@@ -3590,6 +4102,8 @@ tags:
         icon: type
         inline: true
         contains: inline
+        stylesheets:
+            - layout.css
         attributes:
             style:
                 type: select
@@ -3610,6 +4124,8 @@ tags:
         since: 6.0.15
         icon: infinity
         contains: block
+        stylesheets:
+            - layout.css
         attributes:
             kind:
                 type: select
@@ -3639,6 +4155,8 @@ tags:
         icon: clock
         inline: true
         contains: none
+        stylesheets:
+            - layout.css
         attributes:
             minutes:
                 type: number
@@ -3654,6 +4172,8 @@ tags:
         since: 6.0.15
         icon: paint-bucket
         contains: block
+        stylesheets:
+            - layout.css
         attributes:
             color:
                 type: color
@@ -3670,6 +4190,8 @@ tags:
         since: 6.0.15
         icon: book
         contains: none
+        stylesheets:
+            - layout.css
         attributes:
             title:
                 type: text
@@ -3699,6 +4221,8 @@ tags:
         icon: chat-square-dots
         inline: true
         contains: inline
+        stylesheets:
+            - layout.css
         attributes:
             tip:
                 type: text
@@ -3714,6 +4238,8 @@ tags:
         icon: badge-tm
         inline: true
         contains: text
+        stylesheets:
+            - layout.css
         attributes:
             sign:
                 type: select
@@ -3731,6 +4257,8 @@ tags:
         since: 6.0.15
         icon: translate
         contains: block
+        stylesheets:
+            - layout.css
         attributes:
             translator:
                 type: text
@@ -3744,6 +4272,8 @@ tags:
         icon: alphabet-uppercase
         inline: true
         contains: text
+        stylesheets:
+            - layout.css
         attributes:
             lang:
                 type: text
@@ -3759,6 +4289,8 @@ tags:
         since: 6.0.15
         icon: tree
         contains: block
+        stylesheets:
+            - layout.css
         attributes:
             label:
                 type: text
@@ -3771,6 +4303,8 @@ tags:
         since: 6.0.15
         icon: arrow-clockwise
         contains: block
+        stylesheets:
+            - layout.css
         attributes:
             date:
                 type: date
@@ -3785,6 +4319,8 @@ tags:
         icon: input-cursor-text
         inline: true
         contains: text
+        stylesheets:
+            - layout.css
     user_story:
         label: 'User story'
         description: "A requirement written from the user's view: who wants what, and why."
@@ -3792,6 +4328,8 @@ tags:
         since: 6.0.15
         icon: person
         contains: block
+        stylesheets:
+            - layout.css
         attributes:
             role:
                 type: text
@@ -3815,6 +4353,8 @@ tags:
         icon: braces
         inline: true
         contains: text
+        stylesheets:
+            - layout.css
     verse:
         label: Verse
         description: 'A poem or song lyrics with their line breaks and indents kept.'
@@ -3822,6 +4362,8 @@ tags:
         since: 6.0.15
         icon: text-left
         contains: block
+        stylesheets:
+            - layout.css
         attributes:
             title:
                 type: text
@@ -3839,6 +4381,8 @@ tags:
         icon: '123'
         inline: true
         contains: none
+        stylesheets:
+            - layout.css
         attributes:
             number:
                 type: text
@@ -3855,6 +4399,8 @@ tags:
         icon: git
         inline: true
         contains: none
+        stylesheets:
+            - layout.css
         attributes:
             version:
                 type: text
@@ -3879,6 +4425,8 @@ tags:
         since: 6.0.15
         icon: arrows-vertical
         contains: block
+        stylesheets:
+            - layout.css
         attributes:
             lang:
                 type: text
@@ -3894,6 +4442,8 @@ tags:
         inline: true
         in_default_set: true
         contains: inline
+        stylesheets:
+            - layout.css
     walkthrough:
         label: Walkthrough
         description: 'Steps shown one at a time with previous and next buttons, for guided tasks.'
@@ -3903,6 +4453,10 @@ tags:
         contains: block
         allowed_children:
             - step
+        javascript:
+            - walkthrough.js
+        stylesheets:
+            - layout.css
         attributes:
             title:
                 type: text
@@ -3915,6 +4469,8 @@ tags:
         since: 6.0.15
         icon: droplet-half
         contains: block
+        stylesheets:
+            - layout.css
         attributes:
             word:
                 type: select
@@ -3933,6 +4489,8 @@ tags:
         since: 6.0.15
         icon: arrows-expand-vertical
         contains: block
+        stylesheets:
+            - layout.css
     word_as_word:
         label: 'Word as a word'
         description: 'Marks a word that is talked about rather than used, such as the word in "the word and is short".'
@@ -3941,6 +4499,8 @@ tags:
         icon: quote
         inline: true
         contains: text
+        stylesheets:
+            - layout.css
     word_break:
         label: 'Word break opportunity'
         description: 'A place where a long word or address may break onto the next line, with or without a hyphen.'
@@ -3949,6 +4509,8 @@ tags:
         icon: dash
         inline: true
         contains: none
+        stylesheets:
+            - layout.css
         attributes:
             hyphen:
                 type: boolean
