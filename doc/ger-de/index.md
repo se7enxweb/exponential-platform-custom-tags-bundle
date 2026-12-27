@@ -42,7 +42,8 @@ Alle Einstellungen sind optional.
 | `library_paths` | `[]` | Weitere Bibliotheksdateien oder -verzeichnisse: Ihre eigenen Tags (siehe [Bibliothek](bibliothek.md)). |
 | `color_tokens` | die sechs Design-Tokens | Die Werte von `color`-Attributen. |
 | `validation` | `true` | Typisierte Werte und Verschachtelung beim Speichern prüfen. |
-| `assets` | `true` | Templates binden das gemeinsame Stylesheet und Skripte einmal pro Seite ein. |
+| `assets` | `true` | Templates binden die Stylesheets und Skripte der Tags einer Seite ein, jedes einmal. `false` bindet nichts ein: das Design bringt eigene mit. |
+| `stylesheets` | `true` | `false` behält die Skripte, lässt aber die Stylesheets des Bundles weg (das gemeinsame `customtags.css` und die Familien-Stylesheets), für ein Design, das die Tags selbst gestaltet. |
 
 ## Was gleich bleibt
 

@@ -32,7 +32,7 @@ jobs:
           cd "$RUNNER_TEMP/deps"
           composer init --no-interaction --name=local/deps
           composer config --no-interaction audit.block-insecure false
-          composer require --no-interaction --no-progress symfony/yaml:^3.4 symfony/console:^3.4 symfony/config:^3.4 symfony/dependency-injection:^3.4 symfony/http-kernel:^3.4 twig/twig:^2.12
+          composer require --no-interaction --no-progress symfony/yaml:^3.4 symfony/console:^3.4 symfony/config:^3.4 symfony/dependency-injection:^3.4 symfony/http-kernel:^3.4 symfony/translation:^3.4 twig/twig:^2.12
       - name: Tests
         run: CUSTOM_TAGS_AUTOLOAD="$RUNNER_TEMP/deps/vendor/autoload.php" php tests/run.php
       - name: Parity with the kernel manifest in this repository

@@ -14,8 +14,9 @@ use Exponential\Platform\CustomTags\Translation\XliffCatalogue;
 
 /**
  * Compares the kernel's manifest with the Platform library: same tag ids and aliases, same inline flag, same
- * attribute names, compatible types, same select options, same required flags, and every label present in every
- * shipped language. A tag may differ on purpose when the exceptions list names it with a reason.
+ * attribute names, compatible types, same select options, same required flags, every label present in every
+ * shipped language, and every script and family stylesheet of the kernel tag linked by the Platform tag and shipped
+ * in the bundle (Resources/public). A tag may differ on purpose when the exceptions list names it with a reason.
  *
  * The kernel runs the same rules (exp:customtag:parity), so CI on either side reports the same differences.
  */
@@ -29,15 +30,19 @@ final class ParityChecker
     private $exceptions;
     /** @var XliffCatalogue|null */
     private $catalogue;
+    /** @var string|null the bundle's Resources/public directory */
+    private $publicDir;
 
     /**
      * @param Manifest $manifest
      * @param Library $library
      * @param string[] $exceptions tag id => reason
      * @param XliffCatalogue|null $catalogue the library's translations, null to skip the label check
+     * @param string|null $publicDir the bundle's Resources/public, null to skip the check that the files are shipped
      */
-    public function __construct( Manifest $manifest, Library $library, array $exceptions = array(), ?XliffCatalogue $catalogue = null )
+    public function __construct( Manifest $manifest, Library $library, array $exceptions = array(), ?XliffCatalogue $catalogue = null, $publicDir = null )
     {
+        $this->publicDir = $publicDir === null ? null : rtrim( (string)$publicDir, '/' );
         $this->manifest = $manifest;
         $this->library = $library;
         $this->exceptions = $exceptions;
@@ -125,6 +130,23 @@ final class ParityChecker
         if ( $kernelAliases !== $platformAliases )
         {
             $problems[] = 'aliases differ (kernel: ' . implode( ',', $kernelAliases ) . '; Platform: ' . implode( ',', $platformAliases ) . ')';
+        }
+        foreach ( array( 'javascript' => 'js', 'stylesheets' => 'css' ) as $key => $directory )
+        {
+            $kernelFiles = array_unique( array_map( 'basename', isset( $kernel[$key] ) ? (array)$kernel[$key] : array() ) );
+            $platformFiles = isset( $platform[$key] ) ? (array)$platform[$key] : array();
+            $what = $key === 'javascript' ? 'script' : 'stylesheet';
+            foreach ( $kernelFiles as $file )
+            {
+                if ( !in_array( $file, $platformFiles, true ) )
+                {
+                    $problems[] = "kernel $what $file missing in the Platform library";
+                }
+                elseif ( $this->publicDir !== null && !is_file( $this->publicDir . '/' . $directory . '/' . $file ) )
+                {
+                    $problems[] = "kernel $what $file not shipped in Resources/public/$directory (run exponential:custom-tags:sync)";
+                }
+            }
         }
         $kernelAttributes = isset( $kernel['attributes'] ) ? (array)$kernel['attributes'] : array();
         $platformAttributes = $platform['attributes'];
