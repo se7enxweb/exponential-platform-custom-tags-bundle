@@ -243,7 +243,8 @@ $check( 'PY-01 the library matches the kernel manifest, labels in every language
 $tableLocales = LabelTableLoader::locales( $root . '/src/Resources/translations' );
 $check( 'PY-01 English keyed, the other languages as tables (the languages Platform converts to)', $catalogue->locales() === array( 'en' )
         && count( $tableLocales ) >= 38 && in_array( 'de', $tableLocales, true ) && in_array( 'pt_BR', $tableLocales, true )
-        && $tableLocales === LabelTableLoader::locales( $root . '/src/Resources/translations', 'custom_tags_texts' ), implode( ',', $tableLocales ) );
+        && $tableLocales === LabelTableLoader::locales( $root . '/src/Resources/translations', 'custom_tags_texts' )
+        && array_keys( \Symfony\Component\Yaml\Yaml::parseFile( $root . '/src/Resources/config/translation-locales.yaml' )['locales'] ) === $tableLocales, implode( ',', $tableLocales ) );
 $tags = $manifest->tags();
 $drift = $tags;
 $drift['callout']['attributes']['variant']['options'][] = 'loud';
