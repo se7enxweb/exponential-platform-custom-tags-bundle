@@ -69,7 +69,7 @@ final class ParityCommand extends Command
                 : XliffCatalogue::fromDirectory( $this->prefix, $translations !== '' ? $translations : $this->bundleDir . '/Resources/translations' );
             $checker = new ParityChecker( Manifest::fromFile( $manifestFile ), $this->library,
                                           Exceptions::fromFile( $exceptionsFile !== '' ? $exceptionsFile : $this->bundleDir . '/Resources/config/parity-exceptions.yaml' ),
-                                          $catalogue );
+                                          $catalogue, $this->bundleDir . '/Resources/public' );
             $results = $checker->check();
         }
         catch ( \InvalidArgumentException $e )
