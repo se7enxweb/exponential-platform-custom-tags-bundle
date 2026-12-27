@@ -1,0 +1,5 @@
+{#- Library tag footnote (layout family): Footnote: A note to a passage, gathered as a numbered list at the end of the text.
+    Drafted from the kernel library: every value is escaped, addresses pass exp_custom_tag_url(), the inner
+    content is the rendered rich text. Override per design: templates/themes/<theme>/custom_tags/footnote.html.twig -#}
+{%- set p = exp_custom_tag_params(name, params|default({})) -%}
+<span class="exp-tag exp-tag-footnote exp-tag-family-layout" data-exp-tag="footnote">{{ content|default('')|raw }}</span>{{ exp_custom_tag_assets('footnote') }}
