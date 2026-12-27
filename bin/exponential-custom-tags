@@ -8,6 +8,7 @@
  *   bin/exponential-custom-tags list
  *   bin/exponential-custom-tags exponential:custom-tags:parity --manifest=tests/fixtures/kernel-manifest.json
  *   bin/exponential-custom-tags exponential:custom-tags:draft --manifest=manifest.json --output=var/drafts
+ *   bin/exponential-custom-tags exponential:custom-tags:sync --kernel=../exponential
  *
  * Autoload: vendor/autoload.php of the bundle, or the file named by CUSTOM_TAGS_AUTOLOAD.
  *
@@ -33,6 +34,7 @@ spl_autoload_register( function ( $class ) use ( $root )
 use Exponential\Platform\CustomTags\Command\DraftCommand;
 use Exponential\Platform\CustomTags\Command\ListCommand;
 use Exponential\Platform\CustomTags\Command\ParityCommand;
+use Exponential\Platform\CustomTags\Command\SyncCommand;
 use Exponential\Platform\CustomTags\Generation;
 use Exponential\Platform\CustomTags\Library\LibraryLoader;
 use Symfony\Component\Console\Application;
@@ -53,4 +55,5 @@ $add = method_exists( $application, 'addCommand' ) ? 'addCommand' : 'add';
 $application->$add( new ListCommand( $library ) );
 $application->$add( new DraftCommand( $library, Generation::TRANSLATION_PREFIX, $root . '/src' ) );
 $application->$add( new ParityCommand( $library, Generation::TRANSLATION_PREFIX, $root . '/src' ) );
+$application->$add( new SyncCommand( $library, Generation::TRANSLATION_PREFIX, $root . '/src' ) );
 $application->run();
