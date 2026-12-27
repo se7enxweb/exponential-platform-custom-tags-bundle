@@ -133,6 +133,54 @@ html[data-theme="dark"], html[data-a4-theme="dark"] {
     color: var(--exp-tag-neutral);
 }
 
+/* the shared markup of the library's other tags (title, fields, body); a design styles a tag by its exp-tag-<name>
+   class and its modifiers (exp-tag-<name>--<attribute> and exp-tag-<name>--<attribute>-<value>) */
+span.exp-tag {
+    margin: 0;
+}
+section.exp-tag.exp-tag-family-layout,
+section.exp-tag.exp-tag-family-commerce,
+section.exp-tag.exp-tag-family-data,
+div.exp-tag.exp-tag-family-commerce,
+div.exp-tag.exp-tag-family-data {
+    border: 1px solid var(--exp-tag-border);
+    border-radius: var(--exp-tag-radius);
+    background: var(--exp-tag-surface);
+    padding: var(--exp-tag-space);
+}
+.exp-tag__title {
+    margin: 0 0 calc(var(--exp-tag-space) / 2);
+    font-weight: bold;
+}
+.exp-tag__fields {
+    display: grid;
+    grid-template-columns: minmax(8rem, max-content) 1fr;
+    gap: calc(var(--exp-tag-space) / 4) var(--exp-tag-space);
+    margin: 0 0 calc(var(--exp-tag-space) / 2);
+}
+.exp-tag__field {
+    display: contents;
+}
+.exp-tag__field dt {
+    color: var(--exp-tag-neutral);
+}
+.exp-tag__field dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+.exp-tag__field a:focus-visible,
+.exp-tag__value a:focus-visible {
+    outline: 2px solid var(--exp-tag-accent);
+    outline-offset: 2px;
+}
+.exp-tag__body > :last-child {
+    margin-bottom: 0;
+}
+.exp-tag__value {
+    margin-left: 0.25em;
+    color: var(--exp-tag-neutral);
+}
+
 @media (prefers-reduced-motion: reduce) {
     .exp-tag,
     .exp-tag * {

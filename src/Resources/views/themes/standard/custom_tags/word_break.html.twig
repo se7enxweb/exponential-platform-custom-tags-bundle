@@ -1,0 +1,5 @@
+{#- Library tag word_break (layout family): Word break opportunity: A place where a long word or address may break onto the next line, with or without a hyphen.
+    Drafted from the kernel library: every value is escaped, addresses pass exp_custom_tag_url(), the inner
+    content is the rendered rich text. Override per design: templates/themes/<theme>/custom_tags/word_break.html.twig -#}
+{%- set p = exp_custom_tag_params(name, params|default({})) -%}
+<span class="exp-tag exp-tag-word-break exp-tag-family-layout{% if ((p['hyphen']|default('false')) ~ '')|lower in ['true', '1', 'yes', 'on'] %} exp-tag-word-break--hyphen{% endif %}" data-exp-tag="word_break"></span>{{ exp_custom_tag_assets('word_break') }}
