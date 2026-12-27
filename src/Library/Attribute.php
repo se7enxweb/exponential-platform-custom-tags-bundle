@@ -44,6 +44,8 @@ final class Attribute
     private $schemes;
     /** @var string */
     private $label;
+    /** @var string[] option value => English label (select and color) */
+    private $optionLabels = array();
 
     /**
      * @param string $name
@@ -76,6 +78,13 @@ final class Attribute
         }
         $this->schemes = array_values( array_filter( array_map( 'strtolower', array_map( 'strval', (array)$schemes ) ), 'strlen' ) );
         $this->label = isset( $spec['label'] ) && $spec['label'] !== '' ? (string)$spec['label'] : ucfirst( str_replace( '_', ' ', $this->name ) );
+        foreach ( isset( $spec['option_labels'] ) && is_array( $spec['option_labels'] ) ? $spec['option_labels'] : array() as $value => $text )
+        {
+            if ( (string)$text !== '' )
+            {
+                $this->optionLabels[(string)$value] = (string)$text;
+            }
+        }
         if ( $this->type === 'select' && !$this->options )
         {
             throw new \InvalidArgumentException( "Attribute '$name': a select needs options" );
@@ -131,6 +140,18 @@ final class Attribute
     }
 
     /** @return string[] the allowed URL schemes; the defaults when none are declared */
+    /**
+     * The English label of an option: option_labels in the library yaml, else the value in words.
+     *
+     * @param string $value
+     * @return string
+     */
+    public function optionLabel( $value )
+    {
+        $value = (string)$value;
+        return isset( $this->optionLabels[$value] ) ? $this->optionLabels[$value] : ucfirst( str_replace( '_', ' ', $value ) );
+    }
+
     public function schemes()
     {
         return $this->schemes ? $this->schemes : self::DEFAULT_SCHEMES;
