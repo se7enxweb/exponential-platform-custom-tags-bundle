@@ -9,7 +9,9 @@ namespace Exponential\Platform\CustomTags\Command;
 
 use DOMDocument;
 use Exponential\Platform\CustomTags\Library\Library;
+use Exponential\Platform\CustomTags\Translation\LabelTableLoader;
 use Exponential\Platform\CustomTags\Translation\XliffCatalogue;
+use Exponential\Platform\CustomTags\Twig\CustomTagsExtension;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
@@ -21,12 +23,21 @@ use Symfony\Component\Yaml\Yaml;
  * checkout of the Exponential kernel (no installation needed):
  *
  * - the translated labels of every library tag, its attributes and their options, for every language the bundle
- *   ships (and any --locales given): the kernel's catalogues share/translations-customtags/<locale>/translation.ts,
+ *   ships (and any --locales given), as compact tables (custom_tags.<locale>.exptable, LabelTableLoader; English
+ *   stays the keyed custom_tags.en.xliff): the kernel's catalogues share/translations-customtags/<locale>/translation.ts,
  *   share/translations/<locale>/translation.ts as their fallback, context content/customtags, finished messages
  *   only (the same lookup as ./console exp:customtag:export --labels). A label without a translation stays English.
+ * - the texts of the tag templates ported from the kernel (exp_custom_tag_text() in the bundle's templates and the
+ *   media scripts' button labels), from the contexts design/standard/content/datatype/customtag and
+ *   content/customtags of the same catalogues, written to Resources/translations/custom_tags_texts.<locale>.exptable
+ *   (the English list: custom_tags_texts.en.xliff).
  * - the consent providers: the kernel's provider table (kernel/classes/customtags/expcustomtagmediaproviders.php)
  *   and its allowed frame hosts (settings/content.ini [CustomTagSettings] ConsentFrameHosts[]), written to
  *   Resources/config/consent-providers.yaml.
+ * - the scripts and the family stylesheets of the kernel library, copied unchanged (design/standard/javascript/
+ *   customtags/*.js to Resources/public/js, design/standard/stylesheets/customtags/*.css to Resources/public/css),
+ *   so the ported templates and the kernel's behavior stay in step. A file the kernel no longer has is reported,
+ *   not removed.
  *
  * It writes into the bundle's own Resources. The output has no timestamp: the same kernel gives the same bytes.
  *
@@ -36,6 +47,12 @@ use Symfony\Component\Yaml\Yaml;
 final class SyncCommand extends Command
 {
     const LABEL_CONTEXT = 'content/customtags';
+
+    /** The contexts of the template texts: the kernel's tag templates, then the custom tag catalogue (media texts) */
+    const TEXT_CONTEXTS = array( 'design/standard/content/datatype/customtag', 'content/customtags' );
+
+    /** The kernel's asset directories => the bundle's */
+    const ASSETS = array( 'design/standard/javascript/customtags' => 'js', 'design/standard/stylesheets/customtags' => 'css' );
 
     /** @var Library */
     private $library;
@@ -62,7 +79,8 @@ final class SyncCommand extends Command
         $this->setDescription( 'Take over the translated labels and the consent providers of the kernel library' )
              ->addOption( 'kernel', null, InputOption::VALUE_REQUIRED, 'a checkout of the Exponential kernel' )
              ->addOption( 'locales', null, InputOption::VALUE_REQUIRED, 'more languages to add, comma separated (de, fr, pt_BR or de=ger-DE)', '' )
-             ->addOption( 'no-providers', null, InputOption::VALUE_NONE, 'only the translations' );
+             ->addOption( 'no-providers', null, InputOption::VALUE_NONE, 'leave the consent providers as they are' )
+             ->addOption( 'no-assets', null, InputOption::VALUE_NONE, 'leave the scripts and stylesheets as they are' );
     }
 
     protected function execute( InputInterface $input, OutputInterface $output ): int
@@ -78,8 +96,104 @@ final class SyncCommand extends Command
         {
             $failed = !$this->providers( $kernel, $output ) || $failed;
         }
+        if ( !$input->getOption( 'no-assets' ) )
+        {
+            $failed = !$this->assets( $kernel, $output ) || $failed;
+        }
         $failed = !$this->translations( $kernel, (string)$input->getOption( 'locales' ), $output ) || $failed;
         return $failed ? 1 : 0;
+    }
+
+    /**
+     * Copies the kernel library's scripts and family stylesheets unchanged.
+     *
+     * @param string $kernel
+     * @param OutputInterface $output
+     * @return bool
+     */
+    private function assets( $kernel, OutputInterface $output )
+    {
+        $ok = true;
+        foreach ( self::ASSETS as $source => $target )
+        {
+            $extension = $target === 'js' ? 'js' : 'css';
+            $files = glob( $kernel . '/' . $source . '/*.' . $extension ) ?: array();
+            if ( !$files )
+            {
+                $output->writeln( "FAIL no kernel files in $kernel/$source" );
+                $ok = false;
+                continue;
+            }
+            $directory = $this->bundleDir . '/Resources/public/' . $target;
+            if ( !is_dir( $directory ) && !mkdir( $directory, 0755, true ) )
+            {
+                $output->writeln( "FAIL $directory could not be created" );
+                $ok = false;
+                continue;
+            }
+            $names = array();
+            $changed = 0;
+            foreach ( $files as $file )
+            {
+                $name = basename( $file );
+                if ( !preg_match( '/^[a-z0-9][a-z0-9_\-]*\.' . $extension . '$/', $name ) || $name === 'customtags.css' )
+                {
+                    continue;
+                }
+                $names[] = $name;
+                $bytes = (string)file_get_contents( $file );
+                $destination = $directory . '/' . $name;
+                if ( is_file( $destination ) && (string)file_get_contents( $destination ) === $bytes )
+                {
+                    continue;
+                }
+                if ( file_put_contents( $destination, $bytes ) === false )
+                {
+                    $output->writeln( "FAIL $destination could not be written" );
+                    $ok = false;
+                    continue;
+                }
+                $changed++;
+            }
+            $stale = array();
+            foreach ( glob( $directory . '/*.' . $extension ) ?: array() as $file )
+            {
+                $name = basename( $file );
+                if ( $name !== 'customtags.css' && !in_array( $name, $names, true ) )
+                {
+                    $stale[] = $name;
+                }
+            }
+            $output->writeln( 'PASS ' . count( $names ) . " kernel $target files in $directory ($changed changed)"
+                              . ( $stale ? '; not in the kernel any more (remove by hand if unused): ' . implode( ', ', $stale ) : '' ) );
+        }
+        return $ok;
+    }
+
+    /**
+     * The English texts the bundle's templates write through exp_custom_tag_text() and the media scripts' labels.
+     *
+     * @return string[]
+     */
+    private function templateTexts()
+    {
+        $texts = array_values( CustomTagsExtension::MEDIA_LABELS );
+        $iterator = new \RecursiveIteratorIterator( new \RecursiveDirectoryIterator( $this->bundleDir . '/Resources/views', \FilesystemIterator::SKIP_DOTS ) );
+        foreach ( $iterator as $file )
+        {
+            if ( substr( (string)$file, -5 ) !== '.twig' )
+            {
+                continue;
+            }
+            preg_match_all( "/exp_custom_tag_text\(\s*'((?:[^'\\\\]|\\\\.)*)'/", (string)file_get_contents( (string)$file ), $matches );
+            foreach ( $matches[1] as $text )
+            {
+                $texts[] = stripcslashes( $text );
+            }
+        }
+        $texts = array_values( array_unique( $texts ) );
+        sort( $texts );
+        return $texts;
     }
 
     /**
@@ -142,23 +256,21 @@ final class SyncCommand extends Command
     private function translations( $kernel, $extra, OutputInterface $output )
     {
         $directory = $this->bundleDir . '/Resources/translations';
-        $existing = XliffCatalogue::fromDirectory( $this->prefix, $directory );
         $wanted = array();
-        foreach ( $existing->locales() as $locale )
+        foreach ( LabelTableLoader::locales( $directory ) as $locale )
         {
             $wanted[$locale] = '';
         }
         foreach ( array_filter( array_map( 'trim', explode( ',', $extra ) ), 'strlen' ) as $item )
         {
             $parts = explode( '=', $item, 2 );
-            if ( !preg_match( '/^[a-z]{2,3}(?:_[A-Z]{2})?$/', $parts[0] ) )
+            if ( !preg_match( '/^[a-z]{2,3}(?:_[A-Z]{2})?$/', $parts[0] ) || $parts[0] === 'en' )
             {
-                $output->writeln( "FAIL locale '{$parts[0]}' is not a Symfony locale (de, pt_BR)" );
+                $output->writeln( "FAIL locale '{$parts[0]}' is not a Symfony locale (de, pt_BR) other than en" );
                 return false;
             }
             $wanted[$parts[0]] = isset( $parts[1] ) ? $parts[1] : '';
         }
-        $wanted['en'] = '';
         ksort( $wanted );
         $catalogues = self::kernelCatalogues( $kernel );
         $english = array();
@@ -166,48 +278,64 @@ final class SyncCommand extends Command
         {
             $english += ( new XliffCatalogue( $this->prefix ) )->keys( $definition );
         }
+        $texts = $this->templateTexts();
         $ok = true;
+
+        // English: the keyed catalogue every other language falls back to, and the list of template texts
+        $file = $directory . '/custom_tags.en.xliff';
+        $messages = is_file( $file ) ? XliffCatalogue::read( $file ) : array();
+        $textFile = $directory . '/' . CustomTagsExtension::TEXT_DOMAIN . '.en.xliff';
+        if ( file_put_contents( $file, XliffCatalogue::write( 'en', $english + $messages ) ) === false
+             || file_put_contents( $textFile, XliffCatalogue::write( 'en', array_combine( $texts, $texts ), CustomTagsExtension::TEXT_DOMAIN ) ) === false )
+        {
+            $output->writeln( "FAIL $file or $textFile could not be written" );
+            return false;
+        }
+        $output->writeln( 'PASS en: ' . count( $english ) . ' library labels and ' . count( $texts ) . " template texts written to $file and $textFile" );
+
+        // Other languages: compact tables of English text => translation (LabelTableLoader)
+        $labelTexts = array_values( array_unique( $english ) );
         foreach ( $wanted as $locale => $kernelLocale )
         {
-            $file = $directory . '/custom_tags.' . $locale . '.xliff';
-            $messages = is_file( $file ) ? XliffCatalogue::read( $file ) : array();
-            $table = array();
-            if ( $locale !== 'en' )
+            if ( $kernelLocale === '' )
             {
-                if ( $kernelLocale === '' )
-                {
-                    $kernelLocale = self::kernelLocale( $locale, $catalogues );
-                }
-                if ( $kernelLocale === '' || !isset( $catalogues[$kernelLocale] ) )
-                {
-                    $output->writeln( "FAIL no kernel catalogue for $locale (name it: --locales=$locale=<kernel locale>)" );
-                    $ok = false;
-                    continue;
-                }
-                $table = self::labels( $kernel, $kernelLocale );
+                $kernelLocale = self::kernelLocale( $locale, $catalogues );
             }
-            $translated = 0;
-            foreach ( $english as $key => $text )
+            if ( $kernelLocale === '' || !isset( $catalogues[$kernelLocale] ) )
             {
-                if ( isset( $table[$text] ) )
-                {
-                    $messages[$key] = $table[$text];
-                    $translated++;
-                }
-                else
-                {
-                    $messages[$key] = $text;
-                }
-            }
-            if ( file_put_contents( $file, XliffCatalogue::write( $locale, $messages ) ) === false )
-            {
-                $output->writeln( "FAIL $file could not be written" );
+                $output->writeln( "FAIL no kernel catalogue for $locale (name it: --locales=$locale=<kernel locale>)" );
                 $ok = false;
                 continue;
             }
-            $output->writeln( $locale === 'en'
-                ? 'PASS en: ' . count( $english ) . " library labels written to $file"
-                : "PASS $locale (kernel $kernelLocale): $translated of " . count( $english ) . " library labels translated, written to $file" );
+            $labels = self::labels( $kernel, $kernelLocale );
+            $labelTable = array();
+            foreach ( $labelTexts as $text )
+            {
+                if ( isset( $labels[$text] ) )
+                {
+                    $labelTable[$text] = $labels[$text];
+                }
+            }
+            $textTranslations = self::labels( $kernel, $kernelLocale, self::TEXT_CONTEXTS );
+            $textTable = array();
+            foreach ( $texts as $text )
+            {
+                if ( isset( $textTranslations[$text] ) )
+                {
+                    $textTable[$text] = $textTranslations[$text];
+                }
+            }
+            $labelFile = $directory . '/custom_tags.' . $locale . '.' . LabelTableLoader::FORMAT;
+            $textFile = $directory . '/' . CustomTagsExtension::TEXT_DOMAIN . '.' . $locale . '.' . LabelTableLoader::FORMAT;
+            if ( file_put_contents( $labelFile, LabelTableLoader::write( $labelTable ) ) === false
+                 || file_put_contents( $textFile, LabelTableLoader::write( $textTable ) ) === false )
+            {
+                $output->writeln( "FAIL $labelFile or $textFile could not be written" );
+                $ok = false;
+                continue;
+            }
+            $output->writeln( "PASS $locale (kernel $kernelLocale): " . count( $labelTable ) . ' of ' . count( $labelTexts ) . ' label texts and '
+                              . count( $textTable ) . ' of ' . count( $texts ) . " template texts translated, written to $labelFile" );
         }
         return $ok;
     }
@@ -279,9 +407,10 @@ final class SyncCommand extends Command
      *
      * @param string $kernel
      * @param string $kernelLocale
+     * @param string[] $contexts the contexts to read; a later one replaces what an earlier one has
      * @return string[] English source => translation
      */
-    private static function labels( $kernel, $kernelLocale )
+    private static function labels( $kernel, $kernelLocale, array $contexts = array( self::LABEL_CONTEXT ) )
     {
         $table = array();
         foreach ( array( 'translations', 'translations-customtags' ) as $dir )
@@ -289,7 +418,7 @@ final class SyncCommand extends Command
             $file = $kernel . '/share/' . $dir . '/' . $kernelLocale . '/translation.ts';
             if ( is_file( $file ) )
             {
-                $table = array_replace( $table, self::parseTs( $file ) );
+                $table = array_replace( $table, self::parseTs( $file, $contexts ) );
             }
         }
         return $table;
@@ -297,10 +426,11 @@ final class SyncCommand extends Command
 
     /**
      * @param string $file a Qt Linguist catalogue
+     * @param string[] $contexts
      * @return string[] source => translation (no DTD, no entities, no network; a later message wins, as in the
      *                  kernel's exp:customtag:export --labels)
      */
-    private static function parseTs( $file )
+    private static function parseTs( $file, array $contexts )
     {
         $document = new DOMDocument();
         $previous = libxml_use_internal_errors( true );
@@ -312,13 +442,15 @@ final class SyncCommand extends Command
         {
             return $table;
         }
+        $byContext = array_fill_keys( $contexts, array() );
         foreach ( $document->getElementsByTagName( 'context' ) as $context )
         {
             $name = $context->getElementsByTagName( 'name' )->item( 0 );
-            if ( !$name || trim( $name->textContent ) !== self::LABEL_CONTEXT )
+            if ( !$name || !isset( $byContext[trim( $name->textContent )] ) )
             {
                 continue;
             }
+            $current = trim( $name->textContent );
             foreach ( $context->getElementsByTagName( 'message' ) as $message )
             {
                 $source = $message->getElementsByTagName( 'source' )->item( 0 );
@@ -328,8 +460,12 @@ final class SyncCommand extends Command
                 {
                     continue;
                 }
-                $table[$source->textContent] = $translation->textContent;
+                $byContext[$current][$source->textContent] = $translation->textContent;
             }
+        }
+        foreach ( $byContext as $messages )
+        {
+            $table = array_replace( $table, $messages );
         }
         return $table;
     }
