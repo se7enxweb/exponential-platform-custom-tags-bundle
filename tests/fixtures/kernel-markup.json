@@ -12,6 +12,24 @@
             "summary[class=exp-tag-accordion-item__summary]",
             "div[class=exp-tag-accordion-item__body]"
         ],
+        "album_track": [
+            "div[class=exp-tag exp-tag-album-track data-exp-tag=album_track]",
+            "p[class=exp-tag-album-track__line]",
+            "span[class=exp-tag-album-track__number]",
+            "span[class=exp-tag-album-track__title]",
+            "span[class=exp-tag-album-track__artist]",
+            "audio[class=exp-tag-album-track__player controls= preload=none]",
+            "source[src=/content/download/9/99/file/fixture.mp4 type=video/mp4]",
+            "a[href=/content/download/9/99/file/fixture.mp4]"
+        ],
+        "album_tracklist": [
+            "section[aria-labelledby=ID class=exp-tag exp-tag-album-tracklist data-exp-tag=album_tracklist]",
+            "img[alt= class=exp-tag-album-tracklist__cover decoding=async height=128 loading=lazy src=/design/standard/images/class_1.png width=128]",
+            "div[class=exp-tag-album-tracklist__body]",
+            "h3[class=exp-tag-album-tracklist__title id=ID]",
+            "p[class=exp-tag-album-tracklist__meta]",
+            "div[class=exp-tag-album-tracklist__tracks]"
+        ],
         "alphabet_nav": [
             "nav[aria-label=Alphabet class=exp-tag exp-tag-alphabet-nav data-exp-letters=ABCDEFGHIJKLMNOPQRSTUVWXYZ data-exp-tag=alphabet_nav hidden=]",
             "ul[class=exp-tag-alphabet-nav__list]"
@@ -61,6 +79,17 @@
             "td[]",
             "div[class=exp-tag-data__body]"
         ],
+        "artwork": [
+            "figure[aria-labelledby=ID class=exp-tag exp-tag-artwork data-exp-tag=artwork]",
+            "img[alt=Value class=exp-tag-artwork__image decoding=async height=128 loading=lazy src=/design/standard/images/class_1.png width=128]",
+            "figcaption[class=exp-tag-artwork__label]",
+            "span[class=exp-tag-artwork__artist]",
+            "cite[class=exp-tag-artwork__title id=ID]",
+            "span[class=exp-tag-artwork__year]",
+            "span[class=exp-tag-artwork__medium]",
+            "span[class=exp-tag-artwork__dimensions]",
+            "span[class=exp-tag-artwork__credit]"
+        ],
         "auction_lot": [
             "article[aria-labelledby=ID class=exp-tag exp-tag-auction-lot exp-cm exp-cm--block data-exp-tag=auction_lot]",
             "img[alt=Value class=exp-cm__image decoding=async loading=lazy src=https://www.youtube.com/watch?v=dQw4w9WgXcQ]",
@@ -79,6 +108,15 @@
             "div[class=exp-cm__body]",
             "p[class=exp-cm__actions]",
             "a[class=exp-cm__action href=https://www.youtube.com/watch?v=dQw4w9WgXcQ]"
+        ],
+        "audio": [
+            "figure[aria-labelledby=ID class=exp-tag exp-tag-audio data-exp-tag=audio]",
+            "figcaption[class=exp-tag-audio__title id=ID]",
+            "audio[class=exp-tag-audio__player controls= preload=none]",
+            "source[src=/content/download/9/99/file/fixture.mp4 type=video/mp4]",
+            "a[href=/content/download/9/99/file/fixture.mp4]",
+            "p[class=exp-tag-audio__transcript]",
+            "a[href=/content/download/9/99/file/fixture.mp4]"
         ],
         "audio_compare": [
             "figure[aria-labelledby=ID class=exp-tag exp-tag-audio-compare exp-tag-media-pair exp-tag-media-pair--audio data-exp-l-close=Close data-exp-l-left=Look left data-exp-l-next=Next data-exp-l-off=Sound off data-exp-l-on=Sound on data-exp-l-pause=Pause data-exp-l-play=Play data-exp-l-position=Position data-exp-l-prev=Previous data-exp-l-read=Read aloud data-exp-l-right=Look right data-exp-l-stop=Stop data-exp-l-swap=Show the other image data-exp-l-zoomin=Zoom in data-exp-l-zoomout=Zoom out data-exp-sync=switch data-exp-tag=audio_compare]",
@@ -119,6 +157,26 @@
             "a[class=exp-tag-playlist__link data-exp-playlist-item=video/mp4 href=/content/download/9/99/file/fixture.mp4]",
             "li[class=exp-tag-playlist__item]",
             "a[class=exp-tag-playlist__link data-exp-playlist-item=video/mp4 href=/content/download/9/99/file/fixture.mp4]"
+        ],
+        "audiobook": [
+            "article[aria-labelledby=ID class=exp-tag exp-tag-audiobook exp-tag-media-card data-exp-tag=audiobook]",
+            "img[alt= class=exp-tag-media-card__cover decoding=async height=128 loading=lazy src=/design/standard/images/class_1.png width=128]",
+            "div[class=exp-tag-media-card__body]",
+            "h3[class=exp-tag-media-card__title id=ID]",
+            "dl[class=exp-tag-media-card__facts]",
+            "dt[]",
+            "dd[]",
+            "dt[]",
+            "dd[]",
+            "p[class=exp-tag-audiobook__sample]",
+            "audio[class=exp-tag-audiobook__player controls= preload=none]",
+            "source[src=/content/download/9/99/file/fixture.mp4 type=video/mp4]",
+            "a[href=/content/download/9/99/file/fixture.mp4]",
+            "div[class=exp-tag-media-card__text]"
+        ],
+        "avatar": [
+            "span[class=exp-tag exp-tag-avatar exp-tag-avatar--medium data-exp-tag=avatar]",
+            "img[alt=Value class=exp-tag-avatar__image decoding=async height=128 loading=lazy src=/design/standard/images/class_1.png width=128]"
         ],
         "cashback_offer": [
             "aside[aria-labelledby=ID class=exp-tag exp-tag-cashback-offer exp-cm exp-cm--block data-exp-tag=cashback_offer role=note]",
@@ -253,6 +311,11 @@
             "td[]",
             "code[]",
             "td[]"
+        ],
+        "content_option": [
+            "div[class=exp-tag exp-tag-content-option data-exp-tag=content_option]",
+            "p[class=exp-tag-content-option__title]",
+            "div[class=exp-tag-content-option__body]"
         ],
         "content_switch": [
             "div[class=exp-tag exp-tag-content-switch data-exp-label=Version data-exp-tag=content_switch]"
@@ -546,6 +609,32 @@
             "div[class=exp-tag-data__body itemprop=acceptedAnswer itemscope= itemtype=https://schema.org/Answer]",
             "div[itemprop=text]"
         ],
+        "figure": [
+            "figure[class=exp-tag exp-tag-figure exp-tag-figure--center exp-tag-figure--size-large data-exp-tag=figure]",
+            "a[class=exp-tag-figure__link href=https://www.youtube.com/watch?v=dQw4w9WgXcQ]",
+            "img[alt=Value class=exp-tag-figure__image decoding=async height=128 loading=lazy src=/design/standard/images/class_1.png width=128]",
+            "figcaption[class=exp-tag-figure__caption]",
+            "small[class=exp-tag-figure__credit]"
+        ],
+        "file_attachment": [
+            "p[class=exp-tag exp-tag-file exp-tag-file-attachment data-exp-tag=file_attachment]",
+            "a[class=exp-tag-file__link download=fixture.mp4 href=/content/download/9/99/file/fixture.mp4]",
+            "span[class=exp-tag-file__meta]"
+        ],
+        "file_list": [
+            "section[aria-labelledby=ID class=exp-tag exp-tag-file-list data-exp-tag=file_list]",
+            "h3[class=exp-tag-file-list__title id=ID]",
+            "ul[class=exp-tag-file-list__list]",
+            "li[class=exp-tag-file]",
+            "a[class=exp-tag-file__link download=fixture.mp4 href=/content/download/9/99/file/fixture.mp4]",
+            "span[class=exp-tag-file__meta]",
+            "li[class=exp-tag-file]",
+            "a[class=exp-tag-file__link download=fixture.mp4 href=/content/download/9/99/file/fixture.mp4]",
+            "span[class=exp-tag-file__meta]",
+            "li[class=exp-tag-file]",
+            "a[class=exp-tag-file__link download=fixture.mp4 href=/content/download/9/99/file/fixture.mp4]",
+            "span[class=exp-tag-file__meta]"
+        ],
         "file_path": [
             "code[class=exp-tag exp-tag-file-path data-exp-tag=file_path]"
         ],
@@ -555,6 +644,26 @@
             "ul[class=exp-tag-data__tree exp-tag-data__files]",
             "li[]",
             "code[]"
+        ],
+        "film_screening": [
+            "article[aria-labelledby=ID class=exp-tag exp-tag-film-screening exp-tag-media-card data-exp-tag=film_screening]",
+            "img[alt= class=exp-tag-media-card__cover decoding=async height=128 loading=lazy src=/design/standard/images/class_1.png width=128]",
+            "div[class=exp-tag-media-card__body]",
+            "h3[class=exp-tag-media-card__title id=ID]",
+            "dl[class=exp-tag-media-card__facts]",
+            "dt[]",
+            "dd[]",
+            "time[datetime=2026-12-26]",
+            "dt[]",
+            "dd[]",
+            "dt[]",
+            "dd[]",
+            "dt[]",
+            "dd[]",
+            "dt[]",
+            "dd[]",
+            "a[href=https://www.youtube.com/watch?v=dQw4w9WgXcQ]",
+            "div[class=exp-tag-media-card__text]"
         ],
         "filterable_list": [
             "div[class=exp-tag exp-tag-filterable-list data-exp-label=Value data-exp-none=No matches data-exp-tag=filterable_list]"
@@ -632,6 +741,10 @@
         "highlight": [
             "mark[class=exp-tag exp-tag-highlight exp-tag-highlight--color-warning data-exp-tag=highlight]"
         ],
+        "icon_image": [
+            "span[class=exp-tag exp-tag-icon-image data-exp-tag=icon_image]",
+            "img[alt=Value class=exp-tag-icon-image__image decoding=async height=128 loading=lazy src=/design/standard/images/class_1.png width=128]"
+        ],
         "image_carousel": [
             "section[aria-labelledby=ID aria-roledescription=carousel class=exp-tag exp-tag-image-carousel exp-tag-slider exp-tag-slider--dots data-exp-autoplay=0 data-exp-l-close=Close data-exp-l-left=Look left data-exp-l-next=Next data-exp-l-off=Sound off data-exp-l-on=Sound on data-exp-l-pause=Pause data-exp-l-play=Play data-exp-l-position=Position data-exp-l-prev=Previous data-exp-l-read=Read aloud data-exp-l-right=Look right data-exp-l-stop=Stop data-exp-l-swap=Show the other image data-exp-l-zoomin=Zoom in data-exp-l-zoomout=Zoom out data-exp-slider= data-exp-tag=image_carousel]",
             "h3[class=exp-tag-slider__title id=ID]",
@@ -656,6 +769,17 @@
             "img[alt=Fixture photo class=exp-tag-image-compare__image decoding=async height=128 loading=lazy src=/design/standard/images/class_1.png width=128]",
             "span[class=exp-tag-image-compare__label]",
             "figcaption[class=exp-tag-image-compare__caption]"
+        ],
+        "image_download": [
+            "figure[class=exp-tag exp-tag-image-download data-exp-tag=image_download]",
+            "img[alt=Value class=exp-tag-image-download__image decoding=async height=128 loading=lazy src=/design/standard/images/class_1.png width=128]",
+            "ul[class=exp-tag-image-download__links]",
+            "li[]",
+            "a[download= href=/design/standard/images/class_1.png]",
+            "li[]",
+            "a[download= href=/design/standard/images/class_1.png]",
+            "figcaption[class=exp-tag-image-download__caption]",
+            "small[]"
         ],
         "image_gallery": [
             "section[aria-labelledby=ID class=exp-tag exp-tag-image-gallery ID exp-tag-image-gallery--grid exp-tag-image-gallery--crop data-exp-l-close=Close data-exp-l-left=Look left data-exp-l-next=Next data-exp-l-off=Sound off data-exp-l-on=Sound on data-exp-l-pause=Pause data-exp-l-play=Play data-exp-l-position=Position data-exp-l-prev=Previous data-exp-l-read=Read aloud data-exp-l-right=Look right data-exp-l-stop=Stop data-exp-l-swap=Show the other image data-exp-l-zoomin=Zoom in data-exp-l-zoomout=Zoom out data-exp-lightbox= data-exp-tag=image_gallery]",
@@ -694,6 +818,17 @@
             "img[alt=Value class=exp-tag-image-hover-swap__image exp-tag-image-hover-swap__image--first decoding=async height=128 loading=lazy src=/design/standard/images/class_1.png width=128]",
             "img[alt= class=exp-tag-image-hover-swap__image exp-tag-image-hover-swap__image--second decoding=async height=128 loading=lazy src=/design/standard/images/class_1.png width=128]",
             "figcaption[class=exp-tag-image-hover-swap__caption]"
+        ],
+        "image_mosaic": [
+            "section[aria-labelledby=ID class=exp-tag exp-tag-image-mosaic exp-tag-image-mosaic--one_two data-exp-tag=image_mosaic]",
+            "h3[class=exp-tag-image-mosaic__title id=ID]",
+            "ul[class=exp-tag-image-mosaic__list]",
+            "li[class=exp-tag-image-mosaic__tile]",
+            "img[alt=Fixture photo class=exp-tag-image-mosaic__image decoding=async height=128 loading=lazy src=/design/standard/images/class_1.png width=128]",
+            "li[class=exp-tag-image-mosaic__tile]",
+            "img[alt=Fixture photo class=exp-tag-image-mosaic__image decoding=async height=128 loading=lazy src=/design/standard/images/class_1.png width=128]",
+            "li[class=exp-tag-image-mosaic__tile]",
+            "img[alt=Fixture photo class=exp-tag-image-mosaic__image decoding=async height=128 loading=lazy src=/design/standard/images/class_1.png width=128]"
         ],
         "image_spin": [
             "figure[class=exp-tag exp-tag-image-spin exp-tag-scrub data-exp-l-close=Close data-exp-l-left=Look left data-exp-l-next=Next data-exp-l-off=Sound off data-exp-l-on=Sound on data-exp-l-pause=Pause data-exp-l-play=Play data-exp-l-position=Position data-exp-l-prev=Previous data-exp-l-read=Read aloud data-exp-l-right=Look right data-exp-l-stop=Stop data-exp-l-swap=Show the other image data-exp-l-zoomin=Zoom in data-exp-l-zoomout=Zoom out data-exp-scrub-label=Turn data-exp-scrub=spin data-exp-tag=image_spin]",
@@ -803,6 +938,11 @@
         "local_time": [
             "time[class=exp-tag exp-tag-local-time exp-tag-data exp-tag-data--inline data-exp-tag=local_time datetime=2026-12-26T:00Z]"
         ],
+        "logo": [
+            "figure[class=exp-tag exp-tag-logo exp-tag-logo--medium data-exp-tag=logo]",
+            "a[class=exp-tag-logo__link href=https://www.youtube.com/watch?v=dQw4w9WgXcQ]",
+            "img[alt=Value class=exp-tag-logo__image decoding=async height=128 loading=lazy src=/design/standard/images/class_1.png width=128]"
+        ],
         "logo_wall": [
             "section[aria-labelledby=ID class=exp-tag exp-tag-logo-wall ID data-exp-l-close=Close data-exp-l-left=Look left data-exp-l-next=Next data-exp-l-off=Sound off data-exp-l-on=Sound on data-exp-l-pause=Pause data-exp-l-play=Play data-exp-l-position=Position data-exp-l-prev=Previous data-exp-l-read=Read aloud data-exp-l-right=Look right data-exp-l-stop=Stop data-exp-l-swap=Show the other image data-exp-l-zoomin=Zoom in data-exp-l-zoomout=Zoom out data-exp-tag=logo_wall]",
             "h3[class=exp-tag-logo-wall__title id=ID]",
@@ -881,8 +1021,77 @@
             "code[]",
             "div[class=exp-tag-parameter-item__body]"
         ],
+        "pdf_viewer": [
+            "figure[aria-labelledby=ID class=exp-tag exp-tag-pdf-viewer exp-tag-pdf-viewer--medium data-exp-tag=pdf_viewer]",
+            "figcaption[class=exp-tag-pdf-viewer__title id=ID]",
+            "p[class=exp-tag-media__missing]"
+        ],
+        "photo_essay": [
+            "section[aria-labelledby=ID class=exp-tag exp-tag-photo-essay data-exp-tag=photo_essay]",
+            "h3[class=exp-tag-photo-essay__title id=ID]",
+            "figure[class=exp-tag-photo-essay__item]",
+            "img[alt=Fixture photo class=exp-tag-photo-essay__image decoding=async height=128 loading=lazy src=/design/standard/images/class_1.png width=128]",
+            "figcaption[class=exp-tag-photo-essay__caption]",
+            "figure[class=exp-tag-photo-essay__item]",
+            "img[alt=Fixture photo class=exp-tag-photo-essay__image decoding=async height=128 loading=lazy src=/design/standard/images/class_1.png width=128]",
+            "figcaption[class=exp-tag-photo-essay__caption]",
+            "figure[class=exp-tag-photo-essay__item]",
+            "img[alt=Fixture photo class=exp-tag-photo-essay__image decoding=async height=128 loading=lazy src=/design/standard/images/class_1.png width=128]",
+            "figcaption[class=exp-tag-photo-essay__caption]"
+        ],
         "placeholder_text": [
             "var[class=exp-tag exp-tag-placeholder-text data-exp-tag=placeholder_text]"
+        ],
+        "podcast_episode": [
+            "article[aria-labelledby=ID class=exp-tag exp-tag-podcast-episode data-exp-tag=podcast_episode]",
+            "img[alt= class=exp-tag-podcast-episode__cover decoding=async height=128 loading=lazy src=/design/standard/images/class_1.png width=128]",
+            "div[class=exp-tag-podcast-episode__body]",
+            "p[class=exp-tag-podcast-episode__show]",
+            "h3[class=exp-tag-podcast-episode__title id=ID]",
+            "p[class=exp-tag-podcast-episode__meta]",
+            "time[datetime=2026-12-26]",
+            "audio[class=exp-tag-podcast-episode__player controls= preload=none]",
+            "source[src=/content/download/9/99/file/fixture.mp4 type=video/mp4]",
+            "a[href=/content/download/9/99/file/fixture.mp4]",
+            "div[class=exp-tag-podcast-episode__notes]",
+            "p[]",
+            "a[href=/content/download/9/99/file/fixture.mp4]"
+        ],
+        "podcast_episode_list": [
+            "section[aria-labelledby=ID class=exp-tag exp-tag-podcast-episode-list data-exp-tag=podcast_episode_list]",
+            "h3[class=exp-tag-podcast-episode-list__title id=ID]",
+            "ol[class=exp-tag-podcast-episode-list__list]",
+            "li[class=exp-tag-podcast-episode-list__item]",
+            "p[class=exp-tag-podcast-episode-list__name]",
+            "a[href=/media/fixture-file]",
+            "audio[class=exp-tag-podcast-episode-list__player controls= preload=none]",
+            "source[src=/content/download/9/99/file/fixture.mp4 type=video/mp4]",
+            "a[href=/content/download/9/99/file/fixture.mp4]",
+            "li[class=exp-tag-podcast-episode-list__item]",
+            "p[class=exp-tag-podcast-episode-list__name]",
+            "a[href=/media/fixture-file]",
+            "audio[class=exp-tag-podcast-episode-list__player controls= preload=none]",
+            "source[src=/content/download/9/99/file/fixture.mp4 type=video/mp4]",
+            "a[href=/content/download/9/99/file/fixture.mp4]",
+            "li[class=exp-tag-podcast-episode-list__item]",
+            "p[class=exp-tag-podcast-episode-list__name]",
+            "a[href=/media/fixture-file]",
+            "audio[class=exp-tag-podcast-episode-list__player controls= preload=none]",
+            "source[src=/content/download/9/99/file/fixture.mp4 type=video/mp4]",
+            "a[href=/content/download/9/99/file/fixture.mp4]"
+        ],
+        "podcast_series": [
+            "article[aria-labelledby=ID class=exp-tag exp-tag-podcast-series exp-tag-media-card data-exp-tag=podcast_series]",
+            "img[alt= class=exp-tag-media-card__cover decoding=async height=128 loading=lazy src=/design/standard/images/class_1.png width=128]",
+            "div[class=exp-tag-media-card__body]",
+            "h3[class=exp-tag-media-card__title id=ID]",
+            "dl[class=exp-tag-media-card__facts]",
+            "dt[]",
+            "dd[]",
+            "dt[]",
+            "dd[]",
+            "a[href=https://www.youtube.com/watch?v=dQw4w9WgXcQ type=application/rss+xml]",
+            "div[class=exp-tag-media-card__text]"
         ],
         "pre_sale_access": [
             "aside[aria-labelledby=ID class=exp-tag exp-tag-pre-sale-access exp-cm exp-cm--block data-exp-tag=pre_sale_access role=note]",
@@ -976,6 +1185,23 @@
             "audio[class=exp-tag-radio-player__player controls= data-exp-audio-stream= preload=none src=https://www.youtube.com/watch?v=dQw4w9WgXcQ]",
             "a[href=https://www.youtube.com/watch?v=dQw4w9WgXcQ]"
         ],
+        "radio_show": [
+            "article[aria-labelledby=ID class=exp-tag exp-tag-radio-show exp-tag-media-card data-exp-tag=radio_show]",
+            "img[alt= class=exp-tag-media-card__cover decoding=async height=128 loading=lazy src=/design/standard/images/class_1.png width=128]",
+            "div[class=exp-tag-media-card__body]",
+            "h3[class=exp-tag-media-card__title id=ID]",
+            "dl[class=exp-tag-media-card__facts]",
+            "dt[]",
+            "dd[]",
+            "dt[]",
+            "dd[]",
+            "dt[]",
+            "dd[]",
+            "dt[]",
+            "dd[]",
+            "a[href=https://www.youtube.com/watch?v=dQw4w9WgXcQ]",
+            "div[class=exp-tag-media-card__text]"
+        ],
         "rate_counter": [
             "figure[class=exp-tag exp-tag-rate-counter exp-tag-data exp-tag-data--card data-exp-base=0 data-exp-rate=1 data-exp-start=1798243200 data-exp-tag=rate_counter]",
             "span[aria-live=off class=exp-tag-data__figure exp-tag-rate-counter__number]",
@@ -1040,6 +1266,13 @@
             "summary[class=exp-tag-responsive-collapsible__summary]",
             "div[class=exp-tag-responsive-collapsible__body]"
         ],
+        "responsive_picture": [
+            "figure[class=exp-tag exp-tag-responsive-picture exp-tag-responsive-picture--center data-exp-tag=responsive_picture]",
+            "picture[]",
+            "source[media=(max-width: 40em) srcset=/design/standard/images/class_1.png]",
+            "img[alt=Value class=exp-tag-responsive-picture__image decoding=async height=128 loading=lazy src=/design/standard/images/class_1.png width=128]",
+            "figcaption[class=exp-tag-responsive-picture__caption]"
+        ],
         "roi_calculator": [
             "section[aria-labelledby=ID class=exp-tag exp-tag-roi-calculator exp-cm exp-cm--block data-exp-tag=roi_calculator]",
             "h3[class=exp-cm__title exp-tag-roi-calculator__title id=ID]",
@@ -1099,10 +1332,23 @@
             "p[]",
             "div[class=exp-cm__body]"
         ],
+        "screenshot_frame": [
+            "figure[class=exp-tag exp-tag-screenshot-frame exp-tag-screenshot-frame--browser data-exp-tag=screenshot_frame]",
+            "div[class=exp-tag-screenshot-frame__device]",
+            "div[aria-hidden=true class=exp-tag-screenshot-frame__bar]",
+            "img[alt=Value class=exp-tag-screenshot-frame__image decoding=async height=128 loading=lazy src=/design/standard/images/class_1.png width=128]",
+            "figcaption[class=exp-tag-screenshot-frame__caption]"
+        ],
         "scrollytelling": [
             "section[aria-labelledby=ID class=exp-tag exp-tag-scrollytelling exp-tag-scrollytelling--left data-exp-l-close=Close data-exp-l-left=Look left data-exp-l-next=Next data-exp-l-off=Sound off data-exp-l-on=Sound on data-exp-l-pause=Pause data-exp-l-play=Play data-exp-l-position=Position data-exp-l-prev=Previous data-exp-l-read=Read aloud data-exp-l-right=Look right data-exp-l-stop=Stop data-exp-l-swap=Show the other image data-exp-l-zoomin=Zoom in data-exp-l-zoomout=Zoom out data-exp-scrolly= data-exp-tag=scrollytelling]",
             "h3[class=exp-tag-scrollytelling__title id=ID]",
             "div[class=exp-tag-scrollytelling__steps]"
+        ],
+        "scrollytelling_step": [
+            "div[class=exp-tag exp-tag-scrollytelling-step data-exp-scrolly-step= data-exp-tag=scrollytelling_step]",
+            "figure[class=exp-tag-scrollytelling-step__media]",
+            "img[alt=Value class=exp-tag-scrollytelling-step__image decoding=async height=128 loading=lazy src=/design/standard/images/class_1.png width=128]",
+            "div[class=exp-tag-scrollytelling-step__text]"
         ],
         "seasonal_calendar": [
             "figure[aria-labelledby=ID class=exp-tag exp-tag-seasonal-calendar exp-tag-data exp-tag-data--table data-exp-tag=seasonal_calendar]",
@@ -1156,6 +1402,13 @@
             "summary[class=exp-tag-sensitive-media__warning]",
             "span[class=exp-tag-sensitive-media__action]",
             "div[class=exp-tag-sensitive-media__content]"
+        ],
+        "sheet_music": [
+            "figure[aria-labelledby=ID class=exp-tag exp-tag-sheet-music data-exp-tag=sheet_music]",
+            "img[alt=Value class=exp-tag-sheet-music__image decoding=async height=128 loading=lazy src=/design/standard/images/class_1.png width=128]",
+            "figcaption[class=exp-tag-sheet-music__caption]",
+            "span[class=exp-tag-sheet-music__title id=ID]",
+            "a[download=fixture.mp4 href=/content/download/9/99/file/fixture.mp4]"
         ],
         "shortcut_list": [
             "figure[aria-labelledby=ID class=exp-tag exp-tag-shortcut-list exp-tag-data exp-tag-data--table data-exp-tag=shortcut_list]",
@@ -1247,6 +1500,18 @@
         "spoiler": [
             "span[class=exp-tag exp-tag-spoiler data-exp-reveal=Show spoiler data-exp-tag=spoiler]"
         ],
+        "static_map": [
+            "figure[aria-labelledby=ID class=exp-tag exp-tag-static-map data-exp-tag=static_map]",
+            "a[class=exp-tag-static-map__link href=https://www.openstreetmap.org/?mlat=0&mlon=0#map=14/0/0]",
+            "img[alt=Value class=exp-tag-static-map__image decoding=async height=128 loading=lazy src=/design/standard/images/class_1.png width=128]",
+            "figcaption[class=exp-tag-static-map__caption]",
+            "a[href=https://www.openstreetmap.org/?mlat=0&mlon=0#map=14/0/0 id=ID]"
+        ],
+        "step": [
+            "li[class=exp-tag exp-tag-step data-exp-tag=step]",
+            "p[class=exp-tag-step__title]",
+            "div[class=exp-tag-step__body]"
+        ],
         "sticky_cta_bar": [
             "aside[class=exp-tag exp-tag-sticky-cta-bar exp-cm exp-cm--block exp-tag-sticky-cta-bar--bottom exp-cm--bottom exp-tag-sticky-cta-bar--accent exp-cm--accent exp-cm--dismissible data-exp-tag=sticky_cta_bar role=note]",
             "button[aria-label=Close class=exp-cm__dismiss data-exp-dismiss= hidden= type=button]",
@@ -1274,6 +1539,16 @@
             "span[class=exp-tag-stretch-text__summary]",
             "span[class=exp-tag-stretch-text__detail]"
         ],
+        "svg_image": [
+            "figure[class=exp-tag exp-tag-svg-image exp-tag-svg-image--center exp-tag-svg-image--size-large data-exp-tag=svg_image]",
+            "p[class=exp-tag-media__missing]",
+            "figcaption[class=exp-tag-svg-image__caption]"
+        ],
+        "tab_panel": [
+            "section[aria-labelledby=ID-title class=exp-tag exp-tag-tab-panel data-exp-tag=tab_panel id=ID]",
+            "h3[class=exp-tag-tab-panel__title id=ID-title]",
+            "div[class=exp-tag-tab-panel__body]"
+        ],
         "tabs": [
             "div[aria-label=Value class=exp-tag exp-tag-tabs data-exp-tag=tabs]"
         ],
@@ -1294,6 +1569,13 @@
             "button[class=exp-tag-text-size-control__button data-exp-step=-1 type=button]",
             "button[class=exp-tag-text-size-control__button data-exp-step=0 type=button]",
             "button[class=exp-tag-text-size-control__button data-exp-step=1 type=button]"
+        ],
+        "theme_image": [
+            "figure[class=exp-tag exp-tag-theme-image exp-tag-theme-image--center exp-tag-theme-image--size-large data-exp-tag=theme_image]",
+            "picture[]",
+            "source[media=(prefers-color-scheme: dark) srcset=/design/standard/images/class_1.png]",
+            "img[alt=Value class=exp-tag-theme-image__image decoding=async height=128 loading=lazy src=/design/standard/images/class_1.png width=128]",
+            "figcaption[class=exp-tag-theme-image__caption]"
         ],
         "tide_table": [
             "figure[aria-labelledby=ID class=exp-tag exp-tag-tide-table exp-tag-data exp-tag-data--table data-exp-tag=tide_table]",
@@ -1376,6 +1658,15 @@
             "video[class=exp-tag-media-pair__player controls= data-exp-sync-item= playsinline= preload=metadata]",
             "source[src=/content/download/9/99/file/fixture.mp4 type=video/mp4]"
         ],
+        "video_file": [
+            "figure[aria-labelledby=ID class=exp-tag exp-tag-video-file data-exp-tag=video_file]",
+            "video[class=exp-tag-video-file__player controls= poster=/design/standard/images/class_1.png preload=metadata]",
+            "source[src=/content/download/9/99/file/fixture.mp4 type=video/mp4]",
+            "track[default= kind=captions label=Captions src=/content/download/9/99/file/fixture.mp4]",
+            "a[href=/content/download/9/99/file/fixture.mp4]",
+            "figcaption[class=exp-tag-video-file__caption]",
+            "span[class=exp-tag-video-file__title id=ID]"
+        ],
         "video_grid": [
             "section[aria-labelledby=ID class=exp-tag exp-tag-video-grid ID data-exp-l-close=Close data-exp-l-left=Look left data-exp-l-next=Next data-exp-l-off=Sound off data-exp-l-on=Sound on data-exp-l-pause=Pause data-exp-l-play=Play data-exp-l-position=Position data-exp-l-prev=Previous data-exp-l-read=Read aloud data-exp-l-right=Look right data-exp-l-stop=Stop data-exp-l-swap=Show the other image data-exp-l-zoomin=Zoom in data-exp-l-zoomout=Zoom out data-exp-lightbox= data-exp-tag=video_grid]",
             "h3[class=exp-tag-video-grid__title id=ID]",
@@ -1427,6 +1718,26 @@
             "section[aria-label=Transcript class=exp-tag-video-transcript__text data-exp-seek-target=ID-player data-exp-transcript=/content/download/9/99/file/fixture.mp4]",
             "p[]",
             "a[href=/content/download/9/99/file/fixture.mp4]"
+        ],
+        "vinyl_record": [
+            "article[aria-labelledby=ID class=exp-tag exp-tag-vinyl-record exp-tag-media-card data-exp-tag=vinyl_record]",
+            "img[alt= class=exp-tag-media-card__cover decoding=async height=128 loading=lazy src=/design/standard/images/class_1.png width=128]",
+            "div[class=exp-tag-media-card__body]",
+            "h3[class=exp-tag-media-card__title id=ID]",
+            "dl[class=exp-tag-media-card__facts]",
+            "dt[]",
+            "dd[]",
+            "dt[]",
+            "dd[]",
+            "dt[]",
+            "dd[]",
+            "dt[]",
+            "dd[]",
+            "dt[]",
+            "dd[]",
+            "dt[]",
+            "dd[]",
+            "div[class=exp-tag-media-card__text]"
         ],
         "voice_message": [
             "figure[aria-labelledby=ID class=exp-tag exp-tag-voice-message data-exp-tag=voice_message]",

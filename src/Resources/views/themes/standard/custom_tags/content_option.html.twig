@@ -1,9 +1,6 @@
-{#- Library tag content_option (layout family): Content option: One version of the content in a content switch.
-    Drafted from the kernel library: every value is escaped, addresses pass exp_custom_tag_url(), the inner
-    content is the rendered rich text. Override per design: templates/themes/<theme>/custom_tags/content_option.html.twig -#}
-{%- set p = exp_custom_tag_params(name, params|default({})) -%}
-{%- set heading_id = p['title']|default('') is not empty ? exp_custom_tag_id('content_option') : null -%}
-<section class="exp-tag exp-tag-content-option exp-tag-family-layout" data-exp-tag="content_option"{% if heading_id %} aria-labelledby="{{ heading_id }}"{% endif %}>
-{%- if heading_id %}<p class="exp-tag__title" id="{{ heading_id }}">{{ p['title'] }}</p>{% endif -%}
-{%- if content|default('')|trim is not empty %}<div class="exp-tag__body">{{ content|raw }}</div>{% endif -%}
-</section>{{ exp_custom_tag_assets('content_option') }}
+{#- Library tag content_option (content.ini [content_option], family layout): one version of the content in a content switch.
+    Ported from the kernel library template (content/datatype/view/ezxmltags/content_option.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/content_option.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+<div class="exp-tag exp-tag-content-option" data-exp-tag="content_option"><p class="exp-tag-content-option__title">{{ ct.attr.title }}</p><div class="exp-tag-content-option__body">{{ content|raw }}</div></div>{{ exp_custom_tag_assets('content_option') }}
