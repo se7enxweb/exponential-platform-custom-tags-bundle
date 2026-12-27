@@ -57,7 +57,8 @@ reads a checkout of the kernel (no installation needed) and rewrites, in the bun
   (`[CustomTagSettings] ConsentFrameHosts[]`); `--no-providers` leaves it alone.
 
 The languages shipped are those of the kernel's catalogues that Platform's locale conversion serves
-(see [the library](library.md#languages)); to add one, name it with `--locales` once, later runs keep it.
+(see [the library](library.md#languages)); to add one, name it with `--locales` once: the kernel locale of every
+table is kept in `config/translation-locales.yaml`, so later runs without `--locales` write the same languages.
 
 The output has no timestamp: the same kernel gives the same bytes, so run it again whenever the kernel's catalogues
 or providers change.
