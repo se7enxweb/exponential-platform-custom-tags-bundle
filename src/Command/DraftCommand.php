@@ -11,6 +11,7 @@ use Exponential\Platform\CustomTags\Draft\DraftGenerator;
 use Exponential\Platform\CustomTags\Library\Library;
 use Exponential\Platform\CustomTags\Manifest\Manifest;
 use Exponential\Platform\CustomTags\Parity\Exceptions;
+use Exponential\Platform\CustomTags\Translation\XliffCatalogue;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
@@ -49,7 +50,8 @@ final class DraftCommand extends Command
         $this->setDescription( 'Write draft Platform library entries for kernel custom tags the library does not have yet' )
              ->addOption( 'manifest', null, InputOption::VALUE_REQUIRED, 'the manifest written by ./console exp:customtag:export in Exponential' )
              ->addOption( 'output', null, InputOption::VALUE_REQUIRED, 'the review directory', 'var/custom-tags-drafts' )
-             ->addOption( 'exceptions', null, InputOption::VALUE_REQUIRED, 'the parity exceptions file', '' );
+             ->addOption( 'exceptions', null, InputOption::VALUE_REQUIRED, 'the parity exceptions file', '' )
+             ->addOption( 'locales', null, InputOption::VALUE_REQUIRED, 'bundle locale = manifest locale pairs, comma separated (de=ger-DE); default: the shipped languages', '' );
     }
 
     protected function execute( InputInterface $input, OutputInterface $output ): int
@@ -67,7 +69,23 @@ final class DraftCommand extends Command
         }
         try
         {
-            $generator = new DraftGenerator( Manifest::fromFile( $manifestFile ), $this->library, Exceptions::fromFile( $exceptionsFile ), $this->prefix );
+            $manifest = Manifest::fromFile( $manifestFile );
+            $locales = array();
+            foreach ( array_filter( array_map( 'trim', explode( ',', (string)$input->getOption( 'locales' ) ) ), 'strlen' ) as $pair )
+            {
+                $parts = explode( '=', $pair, 2 );
+                if ( count( $parts ) === 2 )
+                {
+                    $locales[$parts[0]] = $parts[1];
+                }
+            }
+            if ( !$locales )
+            {
+                $shipped = XliffCatalogue::fromDirectory( $this->prefix, $this->bundleDir . '/Resources/translations' )->locales();
+                $locales = DraftGenerator::localeMap( $shipped, array_keys( $manifest->labels() ) );
+            }
+            $scripts = array_map( 'basename', glob( $this->bundleDir . '/Resources/public/js/*.js' ) ?: array() );
+            $generator = new DraftGenerator( $manifest, $this->library, Exceptions::fromFile( $exceptionsFile ), $this->prefix, $scripts, $locales );
             $files = $generator->files();
         }
         catch ( \InvalidArgumentException $e )
