@@ -12,7 +12,7 @@ namespace Exponential\Platform\CustomTags\Library;
  */
 final class Definition
 {
-    const CONTAINS = array( 'any', 'inline', 'block', 'none' );
+    const CONTAINS = array( 'any', 'inline', 'block', 'text', 'none' );
 
     const ID_PATTERN = '/^[A-Za-z][A-Za-z0-9_\-]*$/';
 
@@ -174,7 +174,8 @@ final class Definition
     }
 
     /**
-     * Whether a child tag may be placed inside this one.
+     * Whether a child tag may be placed inside this one. contains text (plain text only, as the kernel's
+     * Contains=text) and none take no child tag.
      *
      * @param string $childId
      * @param bool $childIsInline
@@ -182,7 +183,7 @@ final class Definition
      */
     public function mayContain( $childId, $childIsInline )
     {
-        if ( $this->data['contains'] === 'none' )
+        if ( $this->data['contains'] === 'none' || $this->data['contains'] === 'text' )
         {
             return false;
         }
