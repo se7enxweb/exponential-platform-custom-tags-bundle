@@ -53,7 +53,8 @@ liest einen Checkout des Kernels (keine Installation nötig) und schreibt in die
   (`[CustomTagSettings] ConsentFrameHosts[]`); `--no-providers` lässt sie unberührt.
 
 Mitgeliefert werden die Sprachen der Kernel-Kataloge, die die Locale-Umsetzung der Plattform bedient (siehe
-[Bibliothek](bibliothek.md#sprachen)); eine weitere Sprache einmal mit `--locales` nennen, spätere Läufe behalten sie.
+[Bibliothek](bibliothek.md#sprachen)); eine weitere Sprache einmal mit `--locales` nennen: die Kernel-Locale jeder
+Tabelle steht in `config/translation-locales.yaml`, spätere Läufe ohne `--locales` schreiben dieselben Sprachen.
 Die Ausgabe hat keinen Zeitstempel: derselbe Kernel ergibt dieselben Bytes.
 
 ## 4. Parität (beide Seiten, in der CI)
