@@ -78,7 +78,7 @@ final class SyncCommand extends Command
     {
         $this->setDescription( 'Take over the translated labels and the consent providers of the kernel library' )
              ->addOption( 'kernel', null, InputOption::VALUE_REQUIRED, 'a checkout of the Exponential kernel' )
-             ->addOption( 'locales', null, InputOption::VALUE_REQUIRED, 'more languages to add, comma separated (de, fr, pt_BR or de=ger-DE)', '' )
+             ->addOption( 'locales', null, InputOption::VALUE_REQUIRED, 'more languages to add, comma separated (de, fr, pt_BR or de=ger-DE; remembered in Resources/config/translation-locales.yaml)', '' )
              ->addOption( 'no-providers', null, InputOption::VALUE_NONE, 'leave the consent providers as they are' )
              ->addOption( 'no-assets', null, InputOption::VALUE_NONE, 'leave the scripts and stylesheets as they are' );
     }
@@ -256,10 +256,13 @@ final class SyncCommand extends Command
     private function translations( $kernel, $extra, OutputInterface $output )
     {
         $directory = $this->bundleDir . '/Resources/translations';
+        $localeFile = $this->bundleDir . '/Resources/config/translation-locales.yaml';
+        $remembered = is_file( $localeFile ) ? Yaml::parse( (string)file_get_contents( $localeFile ) ) : array();
+        $remembered = isset( $remembered['locales'] ) && is_array( $remembered['locales'] ) ? $remembered['locales'] : array();
         $wanted = array();
         foreach ( LabelTableLoader::locales( $directory ) as $locale )
         {
-            $wanted[$locale] = '';
+            $wanted[$locale] = isset( $remembered[$locale] ) ? (string)$remembered[$locale] : '';
         }
         foreach ( array_filter( array_map( 'trim', explode( ',', $extra ) ), 'strlen' ) as $item )
         {
@@ -334,8 +337,17 @@ final class SyncCommand extends Command
                 $ok = false;
                 continue;
             }
+            $remembered[$locale] = $kernelLocale;
             $output->writeln( "PASS $locale (kernel $kernelLocale): " . count( $labelTable ) . ' of ' . count( $labelTexts ) . ' label texts and '
                               . count( $textTable ) . ' of ' . count( $texts ) . " template texts translated, written to $labelFile" );
+        }
+        ksort( $remembered );
+        $yaml = "# Bundle locale => kernel locale of each translation table (written by exponential:custom-tags:sync)\n"
+              . Yaml::dump( array( 'locales' => $remembered ), 2, 4 );
+        if ( file_put_contents( $localeFile, $yaml ) === false )
+        {
+            $output->writeln( "FAIL $localeFile could not be written" );
+            $ok = false;
         }
         return $ok;
     }
