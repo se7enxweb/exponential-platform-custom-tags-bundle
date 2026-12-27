@@ -1,0 +1,14 @@
+{#- Library tag audio_compare (media family): Audio comparison: Two recordings, such as before and after, switched at the same moment to hear the difference.
+    Drafted from the kernel library: every value is escaped, addresses pass exp_custom_tag_url(), the inner
+    content is the rendered rich text. Override per design: templates/themes/<theme>/custom_tags/audio_compare.html.twig -#}
+{%- set p = exp_custom_tag_params(name, params|default({})) -%}
+{%- set heading_id = p['title']|default('') is not empty ? exp_custom_tag_id('audio_compare') : null -%}
+<section class="exp-tag exp-tag-audio-compare exp-tag-family-media" data-exp-tag="audio_compare"{% if heading_id %} aria-labelledby="{{ heading_id }}"{% endif %}>
+{%- if heading_id %}<p class="exp-tag__title" id="{{ heading_id }}">{{ p['title'] }}</p>{% endif -%}
+{%- if p['a']|default('') is not empty or p['b']|default('') is not empty or p['label_a']|default('') is not empty or p['label_b']|default('') is not empty %}<dl class="exp-tag__fields">
+{%- if p['a']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--a"><dt>{{ exp_custom_tag_attribute_label(name, 'a') }}</dt><dd>{% set href = exp_custom_tag_url(p['a']) %}{% if href %}<a href="{{ href }}">{{ exp_custom_tag_attribute_label(name, 'a') }}</a>{% else %}{{ exp_custom_tag_attribute_label(name, 'a') }}{% endif %}</dd></div>{% endif %}
+{%- if p['b']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--b"><dt>{{ exp_custom_tag_attribute_label(name, 'b') }}</dt><dd>{% set href = exp_custom_tag_url(p['b']) %}{% if href %}<a href="{{ href }}">{{ exp_custom_tag_attribute_label(name, 'b') }}</a>{% else %}{{ exp_custom_tag_attribute_label(name, 'b') }}{% endif %}</dd></div>{% endif %}
+{%- if p['label_a']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--label-a"><dt>{{ exp_custom_tag_attribute_label(name, 'label_a') }}</dt><dd>{{ p['label_a'] }}</dd></div>{% endif %}
+{%- if p['label_b']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--label-b"><dt>{{ exp_custom_tag_attribute_label(name, 'label_b') }}</dt><dd>{{ p['label_b'] }}</dd></div>{% endif %}
+</dl>{% endif -%}
+</section>{{ exp_custom_tag_assets('audio_compare') }}

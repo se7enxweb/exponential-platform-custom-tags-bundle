@@ -1,0 +1,12 @@
+{#- Library tag date_calendar (data family): Month calendar: A calendar of one month with marked days, such as opening days, deadlines or school holidays.
+    Drafted from the kernel library: every value is escaped, addresses pass exp_custom_tag_url(), the inner
+    content is the rendered rich text. Override per design: templates/themes/<theme>/custom_tags/date_calendar.html.twig -#}
+{%- set p = exp_custom_tag_params(name, params|default({})) -%}
+<div class="exp-tag exp-tag-date-calendar exp-tag-family-data{% if p['first_day']|default('') in ['monday', 'sunday'] %} exp-tag-date-calendar--first-day-{{ p['first_day'] }}{% endif %}" data-exp-tag="date_calendar">
+{%- if p['month']|default('') is not empty or p['days']|default('') is not empty or p['legend']|default('') is not empty or p['first_day']|default('') is not empty %}<dl class="exp-tag__fields">
+{%- if p['month']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--month"><dt>{{ exp_custom_tag_attribute_label(name, 'month') }}</dt><dd><time datetime="{{ p['month'] }}">{{ p['month'] }}</time></dd></div>{% endif %}
+{%- if p['days']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--days"><dt>{{ exp_custom_tag_attribute_label(name, 'days') }}</dt><dd>{{ p['days'] }}</dd></div>{% endif %}
+{%- if p['legend']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--legend"><dt>{{ exp_custom_tag_attribute_label(name, 'legend') }}</dt><dd>{{ p['legend'] }}</dd></div>{% endif %}
+{%- if p['first_day']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--first-day"><dt>{{ exp_custom_tag_attribute_label(name, 'first_day') }}</dt><dd>{{ exp_custom_tag_choice_label(name, 'first_day', p['first_day']) }}</dd></div>{% endif %}
+</dl>{% endif -%}
+</div>{{ exp_custom_tag_assets('date_calendar') }}
