@@ -1,0 +1,12 @@
+{#- Library tag press_quote (commerce family): Press quote: A quote from a newspaper, magazine or review site, with source and link.
+    Drafted from the kernel library: every value is escaped, addresses pass exp_custom_tag_url(), the inner
+    content is the rendered rich text. Override per design: templates/themes/<theme>/custom_tags/press_quote.html.twig -#}
+{%- set p = exp_custom_tag_params(name, params|default({})) -%}
+<div class="exp-tag exp-tag-press-quote exp-tag-family-commerce" data-exp-tag="press_quote">
+{%- if p['quote']|default('') is not empty or p['source']|default('') is not empty or p['date']|default('') is not empty or p['url']|default('') is not empty %}<dl class="exp-tag__fields">
+{%- if p['quote']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--quote"><dt>{{ exp_custom_tag_attribute_label(name, 'quote') }}</dt><dd>{{ p['quote']|nl2br }}</dd></div>{% endif %}
+{%- if p['source']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--source"><dt>{{ exp_custom_tag_attribute_label(name, 'source') }}</dt><dd>{{ p['source'] }}</dd></div>{% endif %}
+{%- if p['date']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--date"><dt>{{ exp_custom_tag_attribute_label(name, 'date') }}</dt><dd><time datetime="{{ p['date'] }}">{{ p['date'] }}</time></dd></div>{% endif %}
+{%- if p['url']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--url"><dt>{{ exp_custom_tag_attribute_label(name, 'url') }}</dt><dd>{% set href = exp_custom_tag_url(p['url']) %}{% if href %}<a href="{{ href }}">{{ p['url'] }}</a>{% else %}{{ p['url'] }}{% endif %}</dd></div>{% endif %}
+</dl>{% endif -%}
+</div>{{ exp_custom_tag_assets('press_quote') }}

@@ -1,0 +1,5 @@
+{#- Library tag keyboard_key (layout family): Keyboard key: A key or key combination the reader presses, such as Ctrl+C.
+    Drafted from the kernel library: every value is escaped, addresses pass exp_custom_tag_url(), the inner
+    content is the rendered rich text. Override per design: templates/themes/<theme>/custom_tags/keyboard_key.html.twig -#}
+{%- set p = exp_custom_tag_params(name, params|default({})) -%}
+<span class="exp-tag exp-tag-keyboard-key exp-tag-family-layout" data-exp-tag="keyboard_key">{{ content|default('')|raw }}</span>{{ exp_custom_tag_assets('keyboard_key') }}
