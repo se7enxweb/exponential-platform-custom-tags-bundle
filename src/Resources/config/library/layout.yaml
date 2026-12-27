@@ -1630,7 +1630,7 @@ tags:
                     - surface
                     - accent
                     - neutral
-                label: Background
+                label: Color
     fullscreen_section:
         label: 'Full screen view'
         description: 'A passage with a button that shows it full screen, for wide code, tables or diagrams.'
