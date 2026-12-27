@@ -87,6 +87,7 @@ The templates ported from the kernel (below) read the values the way the kernel'
 | `exp_custom_tag_date(timestamp, format)` | A date as the kernel writes it (`shortdate`, `date`, `shortdatetime`, `datetime`, `custom` with `%Y`-style letters). |
 | `exp_custom_tag_time(month, day, year)` | A timestamp (the kernel's `makedate`); without arguments the current time. |
 | `exp_custom_tag_media(kind, parameters)` | An `image`, `images`, a `file` or `files` of the repository by location id (below). |
+| `exp_custom_tag_size(bytes)` | A file size as the kernel writes it: `1.00 MB`, `512 B` (binary prefixes, two decimals in the current language). |
 | `exp_custom_tag_media_labels()` | The `data-exp-l-*` attributes with the translated button labels the media scripts use. |
 | `exp_custom_tag_jsonld(name, tag, content)` | The schema.org JSON-LD element of a tag that declares a schema type (data, not a script). |
 
@@ -111,10 +112,13 @@ exponential_platform_custom_tags:
 
 ## Tags with the kernel's look and behavior
 
-168 tags render with the kernel's own markup, ported from its templates to Twig: the 98 tags that have a script in
+200 tags render with the kernel's own markup, ported from its templates to Twig: the 98 tags that have a script in
 the kernel (accordion, tabs, countdowns, calculators, carousels, galleries, players, data tables, copy buttons and the
-rest) and 70 tags whose meaning lies in their elements (`<wbr>` and the soft hyphen of `word_break`, `<abbr>`,
-`<kbd>`, `<mark>`, `<q>`, `<del>`/`<ins>`, `<ruby>`, `<details>`, `<dfn>`, `<sub>`/`<sup>` and so on). The markup,
+rest), the item tags those use (`tab_panel`, `content_option`, `step`, `scrollytelling_step`), 70 tags whose meaning
+lies in their elements (`<wbr>` and the soft hyphen of `word_break`, `<abbr>`, `<kbd>`, `<mark>`, `<q>`,
+`<del>`/`<ins>`, `<ruby>`, `<details>`, `<dfn>`, `<sub>`/`<sup>` and so on) and 28 tags that show images and files
+of the repository (`figure`, `file_attachment` and `file_list` with a download link, type and size, `pdf_viewer`,
+`responsive_picture`, `image_mosaic`, the podcast and audio tags and the rest). The markup,
 classes, ids and data and aria attributes are the kernel's, so its scripts and style sheets work unchanged; the
 tests compare every one of them with the kernel's rendering.
 
@@ -143,7 +147,7 @@ The library has the 1,003 tags of the Exponential kernel library (layout 252, me
 with the same ids, aliases, attributes, options and English, German labels; `bin/console exponential:custom-tags:list`
 lists them, and the kernel's reference (`doc/eng-us/reference/custom-tags/<family>/<id>.md`) describes each one.
 
-`callout`, `collapsible_section` and `video_player` have templates written for the Platform, and 168 tags the
+`callout`, `collapsible_section` and `video_player` have templates written for the Platform, and 200 tags the
 kernel's (above). The others use the templates the draft generator writes: the shared root markup, a heading, the values as a description list with
 translated labels, select and boolean values as classes (`exp-tag-<id>--<attribute>-<value>`), the inner content,
 and for the 162 third-party tags the consent facade. They follow the same rules (escaped values, safe addresses,

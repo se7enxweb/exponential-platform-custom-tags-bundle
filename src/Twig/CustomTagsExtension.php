@@ -39,6 +39,7 @@ use Twig\TwigFunction;
  * exp_custom_tag_date(timestamp, format, custom): a date as the kernel's l10n / datetime operators write it.
  * exp_custom_tag_time(month, day, year): a timestamp (the kernel's makedate); without arguments the current time.
  * exp_custom_tag_int(value): the integer part of a number.
+ * exp_custom_tag_size(bytes): a file size as the kernel's si( 'byte', 'auto' ) writes it (1.00 MB; under 1 kB in bytes).
  * exp_custom_tag_media(kind, parameters): an image, images, a file or files of the repository (MediaResolver).
  * exp_custom_tag_media_labels(): the data-exp-l-* attributes with the button labels the media scripts use.
  * exp_custom_tag_jsonld(name, tag, content): the schema.org JSON-LD element of a tag that declares a schema type.
@@ -123,6 +124,7 @@ final class CustomTagsExtension extends AbstractExtension
             new TwigFunction( 'exp_custom_tag_date', array( $this, 'date' ) ),
             new TwigFunction( 'exp_custom_tag_time', array( $this, 'time' ) ),
             new TwigFunction( 'exp_custom_tag_int', array( $this, 'integer' ) ),
+            new TwigFunction( 'exp_custom_tag_size', array( $this, 'size' ) ),
             new TwigFunction( 'exp_custom_tag_media', array( $this, 'media' ) ),
             new TwigFunction( 'exp_custom_tag_media_labels', array( $this, 'mediaLabels' ), array( 'is_safe' => array( 'html' ) ) ),
             new TwigFunction( 'exp_custom_tag_jsonld', array( $this, 'jsonLd' ), array( 'is_safe' => array( 'html' ) ) ),
@@ -531,6 +533,40 @@ final class CustomTagsExtension extends AbstractExtension
     public function integer( $value )
     {
         return is_numeric( $value ) ? (int)$value : 0;
+    }
+
+    /**
+     * A file size with a binary prefix and two decimals in the current language, as the kernel's
+     * si( 'byte', 'auto' ) writes it: 1.00 MB, 512.00 kB; a size under one kilobyte is the plain number of bytes.
+     *
+     * @param mixed $bytes
+     * @return string
+     */
+    public function size( $bytes )
+    {
+        $bytes = is_numeric( $bytes ) ? (float)$bytes : 0.0;
+        $prefixes = array( 60 => 'E', 50 => 'P', 40 => 'T', 30 => 'G', 20 => 'M', 10 => 'k' );
+        foreach ( $prefixes as $power => $prefix )
+        {
+            $factor = pow( 2, $power );
+            if ( abs( $bytes ) >= $factor )
+            {
+                $value = $bytes / $factor;
+                if ( class_exists( 'NumberFormatter' ) )
+                {
+                    $formatter = new \NumberFormatter( $this->locale(), \NumberFormatter::DECIMAL );
+                    $formatter->setAttribute( \NumberFormatter::MIN_FRACTION_DIGITS, 2 );
+                    $formatter->setAttribute( \NumberFormatter::MAX_FRACTION_DIGITS, 2 );
+                    $number = $formatter->format( $value );
+                }
+                else
+                {
+                    $number = number_format( $value, 2, '.', ',' );
+                }
+                return $number . ' ' . $prefix . 'B';
+            }
+        }
+        return ( $bytes == (int)$bytes ? (string)(int)$bytes : (string)$bytes ) . ' B';
     }
 
     /**

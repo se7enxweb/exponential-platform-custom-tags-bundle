@@ -26,6 +26,18 @@
         <source>Action</source>
         <target>Action</target>
       </trans-unit>
+      <trans-unit id="64a37eb1e3fbff1cb9d9f249b19f9f67c3684cf0" resname="Admission">
+        <source>Admission</source>
+        <target>Admission</target>
+      </trans-unit>
+      <trans-unit id="8e19bc8098d34aeeb4fd4cf23f9e432883464abc" resname="Airtime">
+        <source>Airtime</source>
+        <target>Airtime</target>
+      </trans-unit>
+      <trans-unit id="b57dd9805cd3e8a72937eacd6356f7959b2296e3" resname="All rights reserved">
+        <source>All rights reserved</source>
+        <target>All rights reserved</target>
+      </trans-unit>
       <trans-unit id="5e2bef99e7e793f247cab2adc4de057995753069" resname="Alphabet">
         <source>Alphabet</source>
         <target>Alphabet</target>
@@ -34,9 +46,17 @@
         <source>Amount</source>
         <target>Amount</target>
       </trans-unit>
+      <trans-unit id="6c3f3d3203630ce74ffd9609307833fc4f052892" resname="Artist">
+        <source>Artist</source>
+        <target>Artist</target>
+      </trans-unit>
       <trans-unit id="ee1acfa55eb1476c86c5c4a68f256a67b25289ab" resname="Authentication">
         <source>Authentication</source>
         <target>Authentication</target>
+      </trans-unit>
+      <trans-unit id="5fda23d62015b99fb2a9f86b38bcdf2bdf7609c8" resname="Author">
+        <source>Author</source>
+        <target>Author</target>
       </trans-unit>
       <trans-unit id="43136fbc06cbb206e3fbfa5a63dc370877e4bf65" resname="Bids">
         <source>Bids</source>
@@ -50,6 +70,14 @@
         <source>Book early</source>
         <target>Book early</target>
       </trans-unit>
+      <trans-unit id="77ca3fc6500edac54d325df1bbb7ac8e363c54b5" resname="Broadcast">
+        <source>Broadcast</source>
+        <target>Broadcast</target>
+      </trans-unit>
+      <trans-unit id="029ab12666a182956479088f6538889f725b0cc1" resname="Buy tickets">
+        <source>Buy tickets</source>
+        <target>Buy tickets</target>
+      </trans-unit>
       <trans-unit id="a938c670f6de1b1f460ec4ea747cc64ad8f1acdd" resname="Capo %n">
         <source>Capo %n</source>
         <target>Capo %n</target>
@@ -57,6 +85,10 @@
       <trans-unit id="1201f5be65e0b58542aaf0a90394b6f142fa1fdc" resname="Captions">
         <source>Captions</source>
         <target>Captions</target>
+      </trans-unit>
+      <trans-unit id="a29cf735b6ff27b3fa9ba73c272367e1cdac26cf" resname="Catalog number">
+        <source>Catalog number</source>
+        <target>Catalog number</target>
       </trans-unit>
       <trans-unit id="034e27330489dbd79dd52ada1f349e61e54dee04" resname="Chapters">
         <source>Chapters</source>
@@ -146,6 +178,10 @@
         <source>Double my donation</source>
         <target>Double my donation</target>
       </trans-unit>
+      <trans-unit id="b7d273368f54e7520b3ab1a18af98725f3024860" resname="Download the PDF (%size)">
+        <source>Download the PDF (%size)</source>
+        <target>Download the PDF (%size)</target>
+      </trans-unit>
       <trans-unit id="df6e31eee23d5edbc030102be2420a277e080902" resname="Download the audio file">
         <source>Download the audio file</source>
         <target>Download the audio file</target>
@@ -154,6 +190,10 @@
         <source>Download the publication</source>
         <target>Download the publication</target>
       </trans-unit>
+      <trans-unit id="f13c2d7ae065e24b33637d189a0ddb0536b85a51" resname="Download the score">
+        <source>Download the score</source>
+        <target>Download the score</target>
+      </trans-unit>
       <trans-unit id="74dc94c45704a36cd78a055a18ecc0f6dfd5e16b" resname="Download the slides">
         <source>Download the slides</source>
         <target>Download the slides</target>
@@ -161,6 +201,10 @@
       <trans-unit id="67f7e73741b9dcd1a19f4f0177d24f45c7185c0f" resname="Download the video">
         <source>Download the video</source>
         <target>Download the video</target>
+      </trans-unit>
+      <trans-unit id="1370004da76fa4f3b7a5180fd5436065ef4c7d5b" resname="Duration">
+        <source>Duration</source>
+        <target>Duration</target>
       </trans-unit>
       <trans-unit id="0d01e2e86669e98441ab4dce5520696c318b7098" resname="E-mail">
         <source>E-mail</source>
@@ -178,6 +222,10 @@
         <source>Enter now</source>
         <target>Enter now</target>
       </trans-unit>
+      <trans-unit id="037a422b8db55ccf8e889e564e2394bf7bd427c4" resname="Episode %n">
+        <source>Episode %n</source>
+        <target>Episode %n</target>
+      </trans-unit>
       <trans-unit id="82da67b211249624f24f3c7db5642a5112c9446f" resname="Facebook">
         <source>Facebook</source>
         <target>Facebook</target>
@@ -185,6 +233,10 @@
       <trans-unit id="97cdbdc7feff827efb082a6b6dd2727237cd49fd" resname="False">
         <source>False</source>
         <target>False</target>
+      </trans-unit>
+      <trans-unit id="ff1928e5d29bcefda7faa6ad45f1108995dd13a3" resname="Feed">
+        <source>Feed</source>
+        <target>Feed</target>
       </trans-unit>
       <trans-unit id="c326a4660b674d2f6ea82687a1e1abae2337541f" resname="Field">
         <source>Field</source>
@@ -205,6 +257,10 @@
       <trans-unit id="9a5dec516d57fa4bc7599956dedb6c89cf836a79" resname="Get %1 back">
         <source>Get %1 back</source>
         <target>Get %1 back</target>
+      </trans-unit>
+      <trans-unit id="3960ec4ca5fb5e5d8cdb2cc1c5121c003e426517" resname="Host">
+        <source>Host</source>
+        <target>Host</target>
       </trans-unit>
       <trans-unit id="fa16e8da25fa7178f0acfa55db5c1c871c3155ac" resname="Image description">
         <source>Image description</source>
@@ -238,6 +294,14 @@
         <source>Label</source>
         <target>Label</target>
       </trans-unit>
+      <trans-unit id="90204f78b48637aababc21f7396d27d51eab7fa3" resname="Language version">
+        <source>Language version</source>
+        <target>Language version</target>
+      </trans-unit>
+      <trans-unit id="98f85c316af6202bdfa6ea38d90d57896d7e572a" resname="Large (%w x %h pixels)">
+        <source>Large (%w x %h pixels)</source>
+        <target>Large (%w x %h pixels)</target>
+      </trans-unit>
       <trans-unit id="824d76b124e6289f372e2ff6bcba91e8939343bd" resname="Learn more">
         <source>Learn more</source>
         <target>Learn more</target>
@@ -249,6 +313,14 @@
       <trans-unit id="6b6390a4416131f82b6ffb509f6e779e5dd9630f" resname="LinkedIn">
         <source>LinkedIn</source>
         <target>LinkedIn</target>
+      </trans-unit>
+      <trans-unit id="c518fb067439705f3ff5fa5b4a62b9be3afa31ae" resname="Listen">
+        <source>Listen</source>
+        <target>Listen</target>
+      </trans-unit>
+      <trans-unit id="a2ab4399954a2d4ff69991f8b9fbc1986c2ea38d" resname="Listen to a sample">
+        <source>Listen to a sample</source>
+        <target>Listen to a sample</target>
       </trans-unit>
       <trans-unit id="9432d1e2d7087f45c81f35b405ae1640ec658b3d" resname="Listen to the pronunciation">
         <source>Listen to the pronunciation</source>
@@ -294,6 +366,10 @@
         <source>Mostly true</source>
         <target>Mostly true</target>
       </trans-unit>
+      <trans-unit id="7de19cb6ad0e1a2732909bd52b248847e4e43545" resname="Narrator">
+        <source>Narrator</source>
+        <target>Narrator</target>
+      </trans-unit>
       <trans-unit id="bc981983e7f547dc62e19a1e383acfe00782a6d5" resname="Next">
         <source>Next</source>
         <target>Next</target>
@@ -333,6 +409,10 @@
       <trans-unit id="00069efa2ba1cad01fe3015b7c389c4a06b4a87d" resname="Order by %1 for delivery in time">
         <source>Order by %1 for delivery in time</source>
         <target>Order by %1 for delivery in time</target>
+      </trans-unit>
+      <trans-unit id="983bb44096e6f1f6205b0fe8afae720de429d027" resname="Original size">
+        <source>Original size</source>
+        <target>Original size</target>
       </trans-unit>
       <trans-unit id="4bed336194a9a5c86b6a734f03b3570d2aae1a68" resname="Output">
         <source>Output</source>
@@ -434,6 +514,10 @@
         <source>Read the article</source>
         <target>Read the article</target>
       </trans-unit>
+      <trans-unit id="fe38b096c59cea659516e2e7b0e1e7d67402806b" resname="Record label">
+        <source>Record label</source>
+        <target>Record label</target>
+      </trans-unit>
       <trans-unit id="4af26436ae9d5ae30cca7399e35ef0d8eacccbc8" resname="Reddit">
         <source>Reddit</source>
         <target>Reddit</target>
@@ -457,6 +541,10 @@
       <trans-unit id="612aa1c641eb0afa0ed920ca38f7eb9ec68fbd32" resname="Savings at the end:">
         <source>Savings at the end:</source>
         <target>Savings at the end:</target>
+      </trans-unit>
+      <trans-unit id="5b0657a3c783498ea58f804c575058c92ff30193" resname="Season %n">
+        <source>Season %n</source>
+        <target>Season %n</target>
       </trans-unit>
       <trans-unit id="e10a06ad4036097f0bd231d7209cb8f6a25b848a" resname="See the offers">
         <source>See the offers</source>
@@ -514,6 +602,10 @@
         <source>Since %date</source>
         <target>Since %date</target>
       </trans-unit>
+      <trans-unit id="87ea7f37216c94823afcbfd2d3e9a4fdb8896749" resname="Size (inches)">
+        <source>Size (inches)</source>
+        <target>Size (inches)</target>
+      </trans-unit>
       <trans-unit id="9e1df85e4213a7e7959948cf98dcb7e783a9d702" resname="Slide %n of %count">
         <source>Slide %n of %count</source>
         <target>Slide %n of %count</target>
@@ -530,9 +622,21 @@
         <source>Source</source>
         <target>Source</target>
       </trans-unit>
+      <trans-unit id="7c6ec54a889d394191ee788ece5ebebf0c1eaa9b" resname="Speed (rpm)">
+        <source>Speed (rpm)</source>
+        <target>Speed (rpm)</target>
+      </trans-unit>
       <trans-unit id="4da285123027aed8435f51729e25eddc885aed56" resname="Standard version">
         <source>Standard version</source>
         <target>Standard version</target>
+      </trans-unit>
+      <trans-unit id="88d8206d586abe4c8e35c8e9adcc649d07c99a1e" resname="Start time">
+        <source>Start time</source>
+        <target>Start time</target>
+      </trans-unit>
+      <trans-unit id="4cb8d8545ed6bf54e8370ad6d910c90fdb3d6473" resname="Station">
+        <source>Station</source>
+        <target>Station</target>
       </trans-unit>
       <trans-unit id="83f75a7151b3cec4f263e557222ce7fcf7fbfb14" resname="Step %current of %total">
         <source>Step %current of %total</source>
@@ -638,6 +742,10 @@
         <source>Value</source>
         <target>Value</target>
       </trans-unit>
+      <trans-unit id="67cd4061d5a84a7e058be3ef6e6184f562ca0b0f" resname="Venue">
+        <source>Venue</source>
+        <target>Venue</target>
+      </trans-unit>
       <trans-unit id="7f6e5a6efab184b5015887acb7bdc9c8685b44e4" resname="Verdict">
         <source>Verdict</source>
         <target>Verdict</target>
@@ -670,6 +778,10 @@
         <source>XING</source>
         <target>XING</target>
       </trans-unit>
+      <trans-unit id="879e32326c5217968ac8e3a14e4a8a5214957264" resname="Year">
+        <source>Year</source>
+        <target>Year</target>
+      </trans-unit>
       <trans-unit id="96f997bcecb36502ed4b296a795f72aff9d6bfe7" resname="Years">
         <source>Years</source>
         <target>Years</target>
@@ -677,6 +789,10 @@
       <trans-unit id="5397e0583f14f6c88de06b1ef28f460a1fb5b0ae" resname="Yes">
         <source>Yes</source>
         <target>Yes</target>
+      </trans-unit>
+      <trans-unit id="998016ac3200f9b870e001e60d6f506f2cde3a3f" resname="Your browser cannot show the PDF here.">
+        <source>Your browser cannot show the PDF here.</source>
+        <target>Your browser cannot show the PDF here.</target>
       </trans-unit>
       <trans-unit id="4fc05f2763ba31e2d3be5f08e7d0bab5d5dcbf78" resname="Zoom in">
         <source>Zoom in</source>
@@ -705,6 +821,10 @@
       <trans-unit id="6dcbfaa6ad40f25ade45d9f50df1bb210df26135" resname="in season">
         <source>in season</source>
         <target>in season</target>
+      </trans-unit>
+      <trans-unit id="33f4849ef9782623f6267dd413a43d0541f75b34" resname="map on OpenStreetMap">
+        <source>map on OpenStreetMap</source>
+        <target>map on OpenStreetMap</target>
       </trans-unit>
       <trans-unit id="be2e2bb698c7a42a8ff654d6025fa7c4c335bfc9" resname="minutes">
         <source>minutes</source>
