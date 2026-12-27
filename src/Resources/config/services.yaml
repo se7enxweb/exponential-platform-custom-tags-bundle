@@ -25,6 +25,10 @@ services:
             - '%exponential_platform_custom_tags.assets%'
             - '@?translator'
             - '%exponential_platform_custom_tags.translation_prefix%'
+            - ''
+            - '%exponential_platform_custom_tags.consent_frame_hosts%'
+            - '@?request_stack'
+            - '@?router'
         tags:
             - { name: twig.extension }
             - { name: kernel.reset, method: reset }
