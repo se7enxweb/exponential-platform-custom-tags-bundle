@@ -1,0 +1,13 @@
+{#- Library tag image_carousel (media family): Image carousel: A row of images from a folder that the reader moves through with buttons, swiping or the arrow keys.
+    Drafted from the kernel library: every value is escaped, addresses pass exp_custom_tag_url(), the inner
+    content is the rendered rich text. Override per design: templates/themes/<theme>/custom_tags/image_carousel.html.twig -#}
+{%- set p = exp_custom_tag_params(name, params|default({})) -%}
+{%- set heading_id = p['title']|default('') is not empty ? exp_custom_tag_id('image_carousel') : null -%}
+<section class="exp-tag exp-tag-image-carousel exp-tag-family-media{% if ((p['autoplay']|default('false')) ~ '')|lower in ['true', '1', 'yes', 'on'] %} exp-tag-image-carousel--autoplay{% endif %}{% if ((p['dots']|default('false')) ~ '')|lower in ['true', '1', 'yes', 'on'] %} exp-tag-image-carousel--dots{% endif %}" data-exp-tag="image_carousel"{% if heading_id %} aria-labelledby="{{ heading_id }}"{% endif %}>
+{%- if heading_id %}<p class="exp-tag__title" id="{{ heading_id }}">{{ p['title'] }}</p>{% endif -%}
+{%- if p['folder']|default('') is not empty or p['interval']|default('') is not empty or p['limit']|default('') is not empty %}<dl class="exp-tag__fields">
+{%- if p['folder']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--folder"><dt>{{ exp_custom_tag_attribute_label(name, 'folder') }}</dt><dd>{% set href = exp_custom_tag_url(p['folder']) %}{% if href %}<a href="{{ href }}">{{ exp_custom_tag_attribute_label(name, 'folder') }}</a>{% else %}{{ exp_custom_tag_attribute_label(name, 'folder') }}{% endif %}</dd></div>{% endif %}
+{%- if p['interval']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--interval"><dt>{{ exp_custom_tag_attribute_label(name, 'interval') }}</dt><dd>{{ p['interval'] }}</dd></div>{% endif %}
+{%- if p['limit']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--limit"><dt>{{ exp_custom_tag_attribute_label(name, 'limit') }}</dt><dd>{{ p['limit'] }}</dd></div>{% endif %}
+</dl>{% endif -%}
+</section>{{ exp_custom_tag_assets('image_carousel') }}

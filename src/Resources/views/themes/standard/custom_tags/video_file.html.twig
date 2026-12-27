@@ -1,0 +1,15 @@
+{#- Library tag video_file (media family): Video file: A video file from the media library with a poster image and captions, played in the browser.
+    Drafted from the kernel library: every value is escaped, addresses pass exp_custom_tag_url(), the inner
+    content is the rendered rich text. Override per design: templates/themes/<theme>/custom_tags/video_file.html.twig -#}
+{%- set p = exp_custom_tag_params(name, params|default({})) -%}
+{%- set heading_id = p['title']|default('') is not empty ? exp_custom_tag_id('video_file') : null -%}
+<section class="exp-tag exp-tag-video-file exp-tag-family-media{% if ((p['loop']|default('false')) ~ '')|lower in ['true', '1', 'yes', 'on'] %} exp-tag-video-file--loop{% endif %}{% if ((p['muted']|default('false')) ~ '')|lower in ['true', '1', 'yes', 'on'] %} exp-tag-video-file--muted{% endif %}" data-exp-tag="video_file"{% if heading_id %} aria-labelledby="{{ heading_id }}"{% endif %}>
+{%- if heading_id %}<p class="exp-tag__title" id="{{ heading_id }}">{{ p['title'] }}</p>{% endif -%}
+{%- if p['file']|default('') is not empty or p['poster']|default('') is not empty or p['captions']|default('') is not empty or p['start']|default('') is not empty %}<dl class="exp-tag__fields">
+{%- if p['file']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--file"><dt>{{ exp_custom_tag_attribute_label(name, 'file') }}</dt><dd>{% set href = exp_custom_tag_url(p['file']) %}{% if href %}<a href="{{ href }}">{{ exp_custom_tag_attribute_label(name, 'file') }}</a>{% else %}{{ exp_custom_tag_attribute_label(name, 'file') }}{% endif %}</dd></div>{% endif %}
+{%- if p['poster']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--poster"><dt>{{ exp_custom_tag_attribute_label(name, 'poster') }}</dt><dd>{% set href = exp_custom_tag_url(p['poster']) %}{% if href %}<a href="{{ href }}">{{ exp_custom_tag_attribute_label(name, 'poster') }}</a>{% endif %}</dd></div>{% endif %}
+{%- if p['captions']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--captions"><dt>{{ exp_custom_tag_attribute_label(name, 'captions') }}</dt><dd>{% set href = exp_custom_tag_url(p['captions']) %}{% if href %}<a href="{{ href }}">{{ exp_custom_tag_attribute_label(name, 'captions') }}</a>{% else %}{{ exp_custom_tag_attribute_label(name, 'captions') }}{% endif %}</dd></div>{% endif %}
+{%- if p['start']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--start"><dt>{{ exp_custom_tag_attribute_label(name, 'start') }}</dt><dd>{{ p['start'] }}</dd></div>{% endif %}
+</dl>{% endif -%}
+{%- if content|default('')|trim is not empty %}<div class="exp-tag__body">{{ content|raw }}</div>{% endif -%}
+</section>{{ exp_custom_tag_assets('video_file') }}
