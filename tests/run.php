@@ -27,6 +27,7 @@ spl_autoload_register( function ( $class ) use ( $root )
 } );
 
 use Exponential\Platform\CustomTags\Config\RichTextConfigBuilder;
+use Exponential\Platform\CustomTags\Consent\ConsentFacade;
 use Exponential\Platform\CustomTags\Consent\VideoFacade;
 use Exponential\Platform\CustomTags\DependencyInjection\ExponentialPlatformCustomTagsExtension;
 use Exponential\Platform\CustomTags\Draft\DraftGenerator;
@@ -233,7 +234,8 @@ $trusted['callout']['trusted'] = true;
 $check( 'PY-03 a trusted kernel tag fails unless it is an exception', !ParityChecker::passed( ( new ParityChecker( new Manifest( array( 'schema' => Manifest::SCHEMA, 'tags' => $trusted ) ), $library ) )->check() )
                                                                     && ParityChecker::passed( ( new ParityChecker( new Manifest( array( 'schema' => Manifest::SCHEMA, 'tags' => $trusted ) ), $library, array( 'callout' => 'raw HTML' ) ) )->check() ) );
 $check( 'PY-04 not a manifest is refused', $throws( function () { new Manifest( array( 'tags' => array() ) ); } ) !== null );
-$generator = new DraftGenerator( $manifest, new Library( array() ), array(), Generation::TRANSLATION_PREFIX );
+$scripts = array_map( 'basename', glob( $root . '/src/Resources/public/js/*.js' ) );
+$generator = new DraftGenerator( $manifest, new Library( array() ), array(), Generation::TRANSLATION_PREFIX, $scripts );
 $files = $generator->files();
 $check( 'DR-01 drafts for every kernel tag the library lacks', count( $generator->pending() ) === count( $tags ) && isset( $files['config/library/layout.yaml'], $files['translations/custom_tags.en.xliff'] ) );
 $drafted = array();
@@ -254,7 +256,7 @@ foreach ( LibraryLoader::files( array( $libraryDir ) ) as $file )
 ksort( $drafted );
 ksort( $shipped );
 $check( 'DR-02 the shipped library equals what the generator drafts from the kernel manifest', $drafted == $shipped );
-$check( 'DR-03 nothing pending against the shipped library', ( new DraftGenerator( $manifest, $library, $exceptions, Generation::TRANSLATION_PREFIX ) )->files() === array() );
+$check( 'DR-03 nothing pending against the shipped library', ( new DraftGenerator( $manifest, $library, $exceptions, Generation::TRANSLATION_PREFIX, $scripts ) )->files() === array() );
 $xliff = XliffCatalogue::write( 'de', array( 'b' => 'Zwei & <drei>', 'a' => 'Eins' ) );
 $tmp = sys_get_temp_dir() . '/exp-ct-' . getmypid() . '.xliff';
 file_put_contents( $tmp, $xliff );
@@ -302,6 +304,102 @@ foreach ( array_keys( $library->definitions() ) as $id )
 {
     $check( "TP-08 every library tag has a template: $id", is_file( $root . '/src/Resources/views/themes/standard/custom_tags/' . $id . '.html.twig' ) );
 }
+
+// --- Generated templates: every tag with hostile values ------------------------------------------------------
+$hostileUrl = 'javascript:alert(1)';
+$broken = array();
+$leaks = array();
+foreach ( $library->definitions() as $id => $definition )
+{
+    $values = array();
+    foreach ( $definition->attributes() as $attributeName => $attribute )
+    {
+        switch ( $attribute->type() )
+        {
+            case 'url':
+                $values[$attributeName] = $hostileUrl;
+                break;
+            case 'select':
+            case 'color':
+                $values[$attributeName] = 'x" onmouseover="alert(1)';
+                break;
+            case 'boolean':
+                $values[$attributeName] = 'true';
+                break;
+            default:
+                $values[$attributeName] = $hostile;
+        }
+    }
+    try
+    {
+        $out = $render( $id, $values, '<p>Inner</p>' );
+    }
+    catch ( \Throwable $e )
+    {
+        $broken[] = "$id: " . $e->getMessage();
+        continue;
+    }
+    if ( strpos( $out, '<script>alert' ) !== false || stripos( $out, 'href="javascript:' ) !== false || strpos( $out, '" onmouseover="' ) !== false
+         || stripos( $out, '<iframe' ) !== false || preg_match( '#\ssrc="(?:https?:)?//#i', $out ) )
+    {
+        $leaks[] = $id;
+    }
+}
+$check( 'TP-09 every library template renders with hostile values (strict variables)', !$broken, implode( ' | ', array_slice( $broken, 0, 5 ) ) );
+$check( 'TP-10 no template writes a hostile value, a javascript: link, a frame or an external source', !$leaks, implode( ', ', array_slice( $leaks, 0, 20 ) ) );
+$acast = $render( 'acast_episode', array( 'url' => 'https://shows.acast.com/show-1/episodes/episode-2', 'title' => $hostile ), '' );
+$check( 'TP-11 embed tag: facade with the provider frame as data, link to the provider page, no frame loaded',
+        strpos( $acast, 'data-exp-consent-frame="https://embed.acast.com/show-1/episode-2"' ) !== false
+        && strpos( $acast, 'href="https://shows.acast.com/show-1/episodes/episode-2"' ) !== false && stripos( $acast, '<iframe' ) === false, $acast );
+$check( 'TP-11 embed tag: an address of another site shows the unavailable notice',
+        strpos( $render( 'acast_episode', array( 'url' => 'https://evil.example/show/episodes/x', 'title' => 't' ), '' ), 'exp-tag-consent__unavailable' ) !== false );
+
+// --- Consent facade ------------------------------------------------------------------------------------------
+$consent = ConsentFacade::fromFile( $root . '/src/Resources/config/consent-providers.yaml' );
+$check( 'CF-01 the provider table and the frame hosts are shipped', count( $consent->providers() ) > 100 && count( $consent->frameHosts() ) > 100 );
+$hostless = array();
+foreach ( $consent->providers() as $providerId => $provider )
+{
+    foreach ( $provider['patterns'] as $pattern )
+    {
+        $host = parse_url( str_replace( array( '{', '}' ), array( 'x', 'x' ), $pattern[1] ), PHP_URL_HOST );
+        if ( strpos( $pattern[1], '{h}' ) === false && !preg_match( '#^https://\[#', $pattern[1] ) && preg_match( '#^https://[a-z0-9.-]+/#', $pattern[1] ) && !in_array( $host, $consent->frameHosts(), true ) )
+        {
+            $hostless[] = "$providerId ($host)";
+        }
+    }
+}
+$check( 'CF-02 every fixed frame host of the provider table is an allowed host', !$hostless, implode( ', ', $hostless ) );
+$check( 'CF-03 embed: unknown provider, other site or markup in the address give no facade',
+        $consent->facade( 'embed', array( 'provider' => 'nope', 'url' => 'https://shows.acast.com/a/episodes/b' ) ) === null
+        && $consent->facade( 'embed', array( 'provider' => 'acast', 'url' => 'https://evil.example/a/episodes/b' ) ) === null
+        && $consent->facade( 'embed', array( 'provider' => 'acast', 'url' => 'https://shows.acast.com/a/episodes/b"><x' ) ) === null );
+$check( 'CF-04 frame: only an https address on an allowed host',
+        $consent->facade( 'frame', array( 'url' => 'https://evil.example/' ) ) === null
+        && $consent->facade( 'frame', array( 'url' => 'http://www.openstreetmap.org/' ) ) === null
+        && ( new ConsentFacade( array(), array( 'intranet.example' ) ) )->facade( 'frame', array( 'url' => 'https://intranet.example/x' ) ) !== null );
+$map = $consent->facade( 'map', array( 'latitude' => '52.52', 'longitude' => '13.405', 'zoom' => '12' ) );
+$check( 'CF-05 map, route, street view and weather build an allowed frame', $map && $map['provider'] === 'openstreetmap'
+        && $consent->facade( 'route', array( 'from' => 'Berlin', 'to' => 'Hamburg', 'mode' => 'cycling' ) ) !== null
+        && $consent->facade( 'street_view', array( 'latitude' => '48.8584', 'longitude' => '2.2945' ) ) !== null
+        && $consent->facade( 'weather', array( 'latitude' => '47.0', 'longitude' => '8.0' ) ) !== null
+        && $consent->facade( 'map', array( 'latitude' => '91', 'longitude' => '0' ) ) === null );
+$check( 'CF-06 an unknown kind gives no facade', $consent->facade( 'nope', array( 'url' => 'https://www.youtube.com/watch?v=dQw4w9WgXcQ' ) ) === null );
+
+// --- Nesting and addresses -----------------------------------------------------------------------------------
+$textOnly = new Definition( 'x', array( 'contains' => 'text' ) );
+$check( 'CT-01 contains text takes no child tag', !$textOnly->mayContain( 'callout', false ) && !$textOnly->mayContain( 'abbreviation', true ) );
+$extension = new CustomTagsExtension( $library, true );
+$check( 'UR-01 exp_custom_tag_url keeps http, https, mailto, tel and site paths',
+        $extension->url( 'https://example.com/a?b=c' ) === 'https://example.com/a?b=c' && $extension->url( 'mailto:a@example.com' ) === 'mailto:a@example.com'
+        && $extension->url( 'tel:+49301234' ) === 'tel:+49301234' && $extension->url( '/path' ) === '/path' );
+$check( 'UR-02 exp_custom_tag_url refuses javascript:, data:, protocol-relative and markup',
+        $extension->url( 'javascript:alert(1)' ) === '' && $extension->url( 'data:text/html,x' ) === '' && $extension->url( '//evil.example/' ) === ''
+        && $extension->url( 'https://example.com/"><x' ) === '' && $extension->url( ' JaVaScRiPt:alert(1)' ) === '' );
+$check( 'UR-03 a location link without a router gives no address', $extension->url( 'ezlocation://42' ) === '' );
+$check( 'LB-01 option labels: the kernel\'s English label, else the value in words',
+        ( new Attribute( 'v', array( 'type' => 'select', 'options' => array( 'info', 'big_one' ), 'option_labels' => array( 'info' => 'Information' ) ) ) )->optionLabel( 'info' ) === 'Information'
+        && ( new Attribute( 'v', array( 'type' => 'select', 'options' => array( 'big_one' ) ) ) )->optionLabel( 'big_one' ) === 'Big one' );
 
 echo ( $failures ? 'FAIL' : 'PASS' ) . " $checks checks, $failures failed\n";
 exit( $failures ? 1 : 0 );
