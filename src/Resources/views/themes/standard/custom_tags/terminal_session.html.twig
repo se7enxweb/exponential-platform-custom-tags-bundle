@@ -1,12 +1,6 @@
-{#- Library tag terminal_session (layout family): Terminal session: Commands typed in a terminal and their output, with a prompt before each command.
-    Drafted from the kernel library: every value is escaped, addresses pass exp_custom_tag_url(), the inner
-    content is the rendered rich text. Override per design: templates/themes/<theme>/custom_tags/terminal_session.html.twig -#}
-{%- set p = exp_custom_tag_params(name, params|default({})) -%}
-{%- set heading_id = p['title']|default('') is not empty ? exp_custom_tag_id('terminal_session') : null -%}
-<section class="exp-tag exp-tag-terminal-session exp-tag-family-layout" data-exp-tag="terminal_session"{% if heading_id %} aria-labelledby="{{ heading_id }}"{% endif %}>
-{%- if heading_id %}<p class="exp-tag__title" id="{{ heading_id }}">{{ p['title'] }}</p>{% endif -%}
-{%- if p['prompt']|default('') is not empty %}<dl class="exp-tag__fields">
-{%- if p['prompt']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--prompt"><dt>{{ exp_custom_tag_attribute_label(name, 'prompt') }}</dt><dd>{{ p['prompt'] }}</dd></div>{% endif %}
-</dl>{% endif -%}
-{%- if content|default('')|trim is not empty %}<div class="exp-tag__body">{{ content|raw }}</div>{% endif -%}
-</section>{{ exp_custom_tag_assets('terminal_session') }}
+{#- Library tag terminal_session (content.ini [terminal_session], family layout): commands typed in a terminal and their output, with a prompt before each command.
+    Ported from the kernel library template (content/datatype/view/ezxmltags/terminal_session.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/terminal_session.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+<figure class="exp-tag exp-tag-terminal-session" data-exp-tag="terminal_session">{% if (ct.attr.title != '') %}<figcaption class="exp-tag-terminal-session__title">{{ ct.attr.title }}</figcaption>{% endif %}<pre class="exp-tag-terminal-session__pre" data-exp-prompt="{{ ct.attr.prompt }}"><samp>{{ content|raw }}</samp></pre></figure>{{ exp_custom_tag_assets('terminal_session') }}

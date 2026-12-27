@@ -1,12 +1,7 @@
-{#- Library tag logo_wall (media family): Logo wall: A grid or scrolling row of client or partner logos from a folder.
-    Drafted from the kernel library: every value is escaped, addresses pass exp_custom_tag_url(), the inner
-    content is the rendered rich text. Override per design: templates/themes/<theme>/custom_tags/logo_wall.html.twig -#}
-{%- set p = exp_custom_tag_params(name, params|default({})) -%}
-{%- set heading_id = p['title']|default('') is not empty ? exp_custom_tag_id('logo_wall') : null -%}
-<section class="exp-tag exp-tag-logo-wall exp-tag-family-media{% if p['columns']|default('') in ['3', '4', '5', '6', '8'] %} exp-tag-logo-wall--columns-{{ p['columns'] }}{% endif %}{% if ((p['grayscale']|default('false')) ~ '')|lower in ['true', '1', 'yes', 'on'] %} exp-tag-logo-wall--grayscale{% endif %}{% if ((p['scrolling']|default('false')) ~ '')|lower in ['true', '1', 'yes', 'on'] %} exp-tag-logo-wall--scrolling{% endif %}" data-exp-tag="logo_wall"{% if heading_id %} aria-labelledby="{{ heading_id }}"{% endif %}>
-{%- if heading_id %}<p class="exp-tag__title" id="{{ heading_id }}">{{ p['title'] }}</p>{% endif -%}
-{%- if p['folder']|default('') is not empty or p['limit']|default('') is not empty %}<dl class="exp-tag__fields">
-{%- if p['folder']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--folder"><dt>{{ exp_custom_tag_attribute_label(name, 'folder') }}</dt><dd>{% set href = exp_custom_tag_url(p['folder']) %}{% if href %}<a href="{{ href }}">{{ exp_custom_tag_attribute_label(name, 'folder') }}</a>{% else %}{{ exp_custom_tag_attribute_label(name, 'folder') }}{% endif %}</dd></div>{% endif %}
-{%- if p['limit']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--limit"><dt>{{ exp_custom_tag_attribute_label(name, 'limit') }}</dt><dd>{{ p['limit'] }}</dd></div>{% endif %}
-</dl>{% endif -%}
-</section>{{ exp_custom_tag_assets('logo_wall') }}
+{#- Library tag logo_wall (content.ini [logo_wall], family media): the logos of a folder in a grid or a scrolling row (the row stops for reduced motion, on hover and on focus).
+    Ported from the kernel library template (content/datatype/view/ezxmltags/logo_wall.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/logo_wall.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+{% set v_images = exp_custom_tag_media('images', {('parent_node_id'): ct.value.folder, ('alias'): 'medium', ('limit'): ct.value.limit}) %}
+<section class="exp-tag exp-tag-logo-wall exp-tag-logo-wall--cols-{{ ct.attr.columns }}{% if ct.value.grayscale %} exp-tag-logo-wall--gray{% endif %}{% if ct.value.scrolling %} exp-tag-logo-wall--scrolling{% endif %}" data-exp-tag="logo_wall"{{ exp_custom_tag_media_labels() }}{% if ct.value.scrolling %} data-exp-motion-pause=""{% endif %}{% if (ct.attr.title != '') %} aria-labelledby="{{ ct.id }}"{% else %} aria-label="{{ ct.label }}"{% endif %}>{% if (ct.attr.title != '') %}<h3 class="exp-tag-logo-wall__title" id="{{ ct.id }}">{{ ct.attr.title }}</h3>{% endif %}<ul class="exp-tag-logo-wall__list">{% for v_image in v_images %}<li class="exp-tag-logo-wall__item"><img class="exp-tag-logo-wall__image" src="{{ v_image.url }}"{% if v_image.width %} width="{{ v_image.width }}" height="{{ v_image.height }}"{% endif %} alt="{{ v_image.name }}" loading="lazy" decoding="async" /></li>{% endfor %}</ul></section>{{ exp_custom_tag_assets('logo_wall') }}

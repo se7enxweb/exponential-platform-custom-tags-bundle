@@ -2,6 +2,27 @@
 
 ## Unreleased
 
+- Added: 168 tags with the kernel's own markup, look and behavior, ported from the kernel templates to Twig: the 98
+  tags with a script (accordion, tabs, countdowns, calculators, carousels, galleries, players, data_table, copy
+  buttons ...) and 70 tags whose meaning lies in their elements (word_break gives <wbr> or a soft hyphen, abbr, kbd,
+  mark, q, del/ins, ruby, details ...). Every one is compared with the kernel's rendering in the tests.
+- Added: The kernel library's 54 scripts and its four family style sheets (layout, media, commerce, data), copied
+  unchanged by exponential:custom-tags:sync and linked per tag (stylesheets in the library yaml); the stylesheets
+  setting switches the bundle's style sheets off and keeps the scripts.
+- Added: The Twig helpers exp_custom_tag (the kernel's $customtag: attr, value, id, label), exp_custom_tag_text,
+  exp_custom_tag_date, exp_custom_tag_time, exp_custom_tag_int, exp_custom_tag_media, exp_custom_tag_media_labels
+  and exp_custom_tag_jsonld (schema_properties in the library yaml).
+- Added: Media\MediaResolver: the images and files of the media tags by location id, through the repository services
+  of whichever Platform generation runs (wired by MediaServicesPass); empty without a repository.
+- Added: Labels and template texts in 38 more languages, the kernel's catalogues Platform's locale conversion
+  serves, as compact tables (<domain>.<locale>.exptable, read by the LabelTableLoader translation loader); the
+  template texts in the custom_tags_texts domain.
+- Updated: The parity check reports a kernel script or family style sheet the Platform library does not link or the
+  bundle does not ship.
+- Updated: exponential:custom-tags:sync also copies the kernel's scripts and style sheets and writes the template
+  texts; languages other than English are written as tables.
+- Removed: custom_tags.de.xliff, replaced by custom_tags.de.exptable (the same translations, a tenth of the size).
+
 - Added: The Platform custom tag library: typed attributes (text, textarea, number, url, color, node, image,
   select, boolean, date), nesting rules, aliases with attribute aliases, curated default set, per-scope enabling.
 - Added: Generated rich text configuration: custom_tags for every tag and alias, the offered list per scope and the

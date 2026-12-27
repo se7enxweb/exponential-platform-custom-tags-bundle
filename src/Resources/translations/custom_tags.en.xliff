@@ -10912,7 +10912,7 @@
       </trans-unit>
       <trans-unit id="efb8ed13c9077d5ab5a1a10fa7c926e3e7148c04" resname="ezrichtext.custom_tags.full_bleed.attributes.background.label">
         <source>ezrichtext.custom_tags.full_bleed.attributes.background.label</source>
-        <target>Background</target>
+        <target>Color</target>
       </trans-unit>
       <trans-unit id="423b7f91f9ddb9bd71e096c771dbca57d9afbcc5" resname="ezrichtext.custom_tags.full_bleed.description">
         <source>ezrichtext.custom_tags.full_bleed.description</source>
