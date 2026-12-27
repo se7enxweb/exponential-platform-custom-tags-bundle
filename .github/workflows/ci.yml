@@ -31,7 +31,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/deps"
           cd "$RUNNER_TEMP/deps"
           composer init --no-interaction --name=local/deps
-          composer require --no-interaction --no-progress symfony/yaml:^8.1 symfony/console:^8.1 symfony/config:^8.1 symfony/dependency-injection:^8.1 symfony/http-kernel:^8.1 twig/twig:^3.0
+          composer require --no-interaction --no-progress symfony/yaml:^8.1 symfony/console:^8.1 symfony/config:^8.1 symfony/dependency-injection:^8.1 symfony/http-kernel:^8.1 symfony/translation:^8.1 twig/twig:^3.0
       - name: Tests
         run: CUSTOM_TAGS_AUTOLOAD="$RUNNER_TEMP/deps/vendor/autoload.php" php tests/run.php
       - name: Parity with the kernel manifest in this repository

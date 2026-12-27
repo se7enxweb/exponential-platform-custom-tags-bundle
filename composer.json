@@ -17,6 +17,7 @@
         "symfony/console": "^8.1",
         "symfony/dependency-injection": "^8.1",
         "symfony/http-kernel": "^8.1",
+        "symfony/translation": "^8.1",
         "symfony/yaml": "^8.1",
         "twig/twig": "^3.0"
     },
