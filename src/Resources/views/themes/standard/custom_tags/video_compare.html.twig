@@ -1,0 +1,14 @@
+{#- Library tag video_compare (media family): Video comparison: Two video files side by side that play, pause and seek together, for before and after.
+    Drafted from the kernel library: every value is escaped, addresses pass exp_custom_tag_url(), the inner
+    content is the rendered rich text. Override per design: templates/themes/<theme>/custom_tags/video_compare.html.twig -#}
+{%- set p = exp_custom_tag_params(name, params|default({})) -%}
+{%- set heading_id = p['title']|default('') is not empty ? exp_custom_tag_id('video_compare') : null -%}
+<section class="exp-tag exp-tag-video-compare exp-tag-family-media" data-exp-tag="video_compare"{% if heading_id %} aria-labelledby="{{ heading_id }}"{% endif %}>
+{%- if heading_id %}<p class="exp-tag__title" id="{{ heading_id }}">{{ p['title'] }}</p>{% endif -%}
+{%- if p['before']|default('') is not empty or p['after']|default('') is not empty or p['before_label']|default('') is not empty or p['after_label']|default('') is not empty %}<dl class="exp-tag__fields">
+{%- if p['before']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--before"><dt>{{ exp_custom_tag_attribute_label(name, 'before') }}</dt><dd>{% set href = exp_custom_tag_url(p['before']) %}{% if href %}<a href="{{ href }}">{{ exp_custom_tag_attribute_label(name, 'before') }}</a>{% else %}{{ exp_custom_tag_attribute_label(name, 'before') }}{% endif %}</dd></div>{% endif %}
+{%- if p['after']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--after"><dt>{{ exp_custom_tag_attribute_label(name, 'after') }}</dt><dd>{% set href = exp_custom_tag_url(p['after']) %}{% if href %}<a href="{{ href }}">{{ exp_custom_tag_attribute_label(name, 'after') }}</a>{% else %}{{ exp_custom_tag_attribute_label(name, 'after') }}{% endif %}</dd></div>{% endif %}
+{%- if p['before_label']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--before-label"><dt>{{ exp_custom_tag_attribute_label(name, 'before_label') }}</dt><dd>{{ p['before_label'] }}</dd></div>{% endif %}
+{%- if p['after_label']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--after-label"><dt>{{ exp_custom_tag_attribute_label(name, 'after_label') }}</dt><dd>{{ p['after_label'] }}</dd></div>{% endif %}
+</dl>{% endif -%}
+</section>{{ exp_custom_tag_assets('video_compare') }}

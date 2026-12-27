@@ -22,10 +22,38 @@ bin/console exponential:custom-tags:draft --manifest=manifest.json --output=var/
 ```
 
 writes, for every kernel tag the Platform library does not have yet, the library yaml (per family), a starting
-Twig template and the XLIFF labels of every language the manifest carries. These are drafts: review them, then move
-them into the library. Trusted tags (raw HTML) are never drafted.
+Twig template and the XLIFF labels in English and the languages named by `--locales` (`--locales=de=ger-DE`: bundle
+locale = kernel locale of the manifest; without it, a shipped language whose kernel locale is unambiguous). These
+are drafts: review them, then move them into the library. Trusted tags (raw HTML) are never drafted; a kernel script
+the bundle does not ship (`Resources/public/js`) is left out of the definition.
 
-## 3. Parity (both sides, in CI)
+The templates follow the content rules of the kernel library: values escaped, addresses through
+`exp_custom_tag_url()`, select values as classes only when they are one of the options, translated labels, and for
+a tag with `consent` the consent facade, which loads nothing from the provider before the reader chose to.
+
+## 3. Labels and consent providers (one command)
+
+```bash
+bin/exponential-custom-tags exponential:custom-tags:sync --kernel=../exponential
+bin/exponential-custom-tags exponential:custom-tags:sync --kernel=../exponential --locales=fr,it,pt_BR
+```
+
+reads a checkout of the kernel (no installation needed) and rewrites, in the bundle's own Resources:
+
+- `translations/custom_tags.<locale>.xliff` for English and every language the bundle ships (and those named by
+  `--locales`; `fr=fre-FR` names the kernel locale when it is not found by the catalogue's language): the label,
+  description, attribute and option labels of every library tag, from the kernel's
+  `share/translations-customtags/<locale>/translation.ts` with `share/translations/<locale>/translation.ts` as its
+  fallback, context `content/customtags`, finished messages only. The lookup is the one of
+  `./console exp:customtag:export --labels`; a label without a translation stays English. Other keys of the files
+  (the consent texts) are kept.
+- `config/consent-providers.yaml`: the kernel's consent provider table and its allowed frame hosts
+  (`[CustomTagSettings] ConsentFrameHosts[]`); `--no-providers` leaves it alone.
+
+The output has no timestamp: the same kernel gives the same bytes, so run it again whenever the kernel's catalogues
+or providers change.
+
+## 4. Parity (both sides, in CI)
 
 ```bash
 bin/console exponential:custom-tags:parity --manifest=manifest.json          # Platform

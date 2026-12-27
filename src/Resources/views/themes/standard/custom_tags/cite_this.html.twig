@@ -1,0 +1,14 @@
+{#- Library tag cite_this (data family): Citation suggestion: Gives readers a ready citation of the page in APA, MLA or Chicago style, with a button to copy it.
+    Drafted from the kernel library: every value is escaped, addresses pass exp_custom_tag_url(), the inner
+    content is the rendered rich text. Override per design: templates/themes/<theme>/custom_tags/cite_this.html.twig -#}
+{%- set p = exp_custom_tag_params(name, params|default({})) -%}
+{%- set heading_id = p['title']|default('') is not empty ? exp_custom_tag_id('cite_this') : null -%}
+<section class="exp-tag exp-tag-cite-this exp-tag-family-data{% if p['style']|default('') in ['apa', 'mla', 'chicago'] %} exp-tag-cite-this--style-{{ p['style'] }}{% endif %}" data-exp-tag="cite_this"{% if heading_id %} aria-labelledby="{{ heading_id }}"{% endif %}>
+{%- if heading_id %}<p class="exp-tag__title" id="{{ heading_id }}">{{ p['title'] }}</p>{% endif -%}
+{%- if p['author']|default('') is not empty or p['publisher']|default('') is not empty or p['date']|default('') is not empty or p['url']|default('') is not empty %}<dl class="exp-tag__fields">
+{%- if p['author']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--author"><dt>{{ exp_custom_tag_attribute_label(name, 'author') }}</dt><dd>{{ p['author'] }}</dd></div>{% endif %}
+{%- if p['publisher']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--publisher"><dt>{{ exp_custom_tag_attribute_label(name, 'publisher') }}</dt><dd>{{ p['publisher'] }}</dd></div>{% endif %}
+{%- if p['date']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--date"><dt>{{ exp_custom_tag_attribute_label(name, 'date') }}</dt><dd><time datetime="{{ p['date'] }}">{{ p['date'] }}</time></dd></div>{% endif %}
+{%- if p['url']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--url"><dt>{{ exp_custom_tag_attribute_label(name, 'url') }}</dt><dd>{% set href = exp_custom_tag_url(p['url']) %}{% if href %}<a href="{{ href }}">{{ p['url'] }}</a>{% else %}{{ p['url'] }}{% endif %}</dd></div>{% endif %}
+</dl>{% endif -%}
+</section>{{ exp_custom_tag_assets('cite_this') }}

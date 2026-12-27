@@ -35,10 +35,10 @@ tags:
 | `in_default_set` | Offered by `tag_set: default`. |
 | `aliases` | Other names stored content may use; exact and case-sensitive. |
 | `attribute_aliases` | Old attribute names, mapped to the attribute (`Name: title`). |
-| `contains` | `any`, `block`, `inline` or `none`: what may be inside. |
+| `contains` | `any`, `block`, `inline`, `text` (text only, no tags) or `none`: what may be inside. |
 | `allowed_children` | Only these tags may be inside. |
 | `interactive`, `javascript` | The tag needs a script from `Resources/public/js` (loaded once per page). |
-| `consent`, `schema_type` | Consent facade kind and schema.org type, for third-party tags. |
+| `consent`, `schema_type` | Consent facade kind (`video`, `embed`, `frame`, `map`, `route`, `street_view`, `weather`) and schema.org type, for third-party tags. |
 | `template` | Another template than `@ibexadesign/custom_tags/<id>.html.twig`. |
 
 `align` and `class` are reserved attribute names.
@@ -56,7 +56,8 @@ tags:
 | `node`, `image` | number | a location id |
 | `date` | string | `YYYY-MM-DD` (time optional) |
 
-Every attribute can be `required` and have a `default` and a `label`. Platform's own rich text only checks that a
+Every attribute can be `required` and have a `default` and a `label`; a select or color can name the English label
+of a value in `option_labels` (`info: Information`; without it the value in words). Platform's own rich text only checks that a
 required value is not empty; the bundle's validator checks the rest and names the tag and the line in its message.
 
 ## Templates
@@ -72,19 +73,42 @@ values) and `content` (the rendered inner content) and uses these helpers:
 | `exp_custom_tag_label(id)` | The tag's label in the current language. |
 | `exp_custom_tag_id(id)` | A page-unique element id (for `aria-labelledby`). |
 | `exp_custom_tag_video(url, start)` | The consent facade of a YouTube or Vimeo address, or null. |
+| `exp_custom_tag_consent(name, params)` | The consent facade of a third-party tag (`frame`, `link`, `provider_name`), or null when the content cannot be shown. |
+| `exp_custom_tag_attribute_label(name, attribute)` | An attribute's label in the current language. |
+| `exp_custom_tag_choice_label(name, attribute, value)` | The label of a select or color value in the current language. |
+| `exp_custom_tag_url(value)` | An address safe for `href`: http, https, mailto, tel, a site path, or a location link when the router can build it; `''` for anything else (`javascript:`, `data:`, protocol-relative). |
 
 Rules every template follows: the root element carries `class="exp-tag exp-tag-<id>" data-exp-tag="<id>"`; values
 are escaped by Twig, only `content` is written raw; no inline styles (colors, radius and spacing come from the
 `--exp-tag-*` tokens of `customtags.css`, in light and dark mode); third-party content loads nothing until the reader
 chooses to.
 
+### Third-party tags (consent)
+
+A tag with `consent` renders the consent facade: a notice, a button (shown by `exp-consent-facade.js`) and a link
+to the provider's page that works without JavaScript. The page loads nothing from the provider; the frame address
+is only in a `data-` attribute until the reader presses the button. `exp_custom_tag_consent()` builds the frame and
+the link from the tag's values (`embed`: the provider named by the `provider` attribute, from
+`Resources/config/consent-providers.yaml`) and gives null unless the frame is https and on an allowed host: the
+kernel library's hosts, shipped in the same file, and your own in `consent_frame_hosts`:
+
+```yaml
+exponential_platform_custom_tags:
+    consent_frame_hosts: [video.example.org]   # a self-hosted PeerTube, a frame tag's intranet page ...
+```
+
 ## The tags of this release
 
-| Tag | Family | What it is |
-| --- | --- | --- |
-| `callout` | layout | A highlighted note (info, tip, warning, danger, success) with an optional heading. |
-| `collapsible_section` | layout | A section the reader opens and closes (`<details>`); alias `Ausklappbarer_Textabschnitt`. |
-| `video_player` | media | A YouTube or Vimeo video behind the consent facade, with a link that works without JavaScript. |
+The library has the 1,003 tags of the Exponential kernel library (layout 252, media 251, commerce 250, data 250),
+with the same ids, aliases, attributes, options and English, German labels; `bin/console exponential:custom-tags:list`
+lists them, and the kernel's reference (`doc/eng-us/reference/custom-tags/<family>/<id>.md`) describes each one.
+
+`callout`, `collapsible_section` and `video_player` have templates written for the Platform. The others start from
+the templates the draft generator writes: the shared root markup, a heading, the values as a description list with
+translated labels, select and boolean values as classes (`exp-tag-<id>--<attribute>-<value>`), the inner content,
+and for the 162 third-party tags the consent facade. They follow the same rules (escaped values, safe addresses,
+nothing loaded before consent) but not the kernel's look and scripts for each tag: a design that wants those
+overrides the template.
 
 ## Your own tags
 
