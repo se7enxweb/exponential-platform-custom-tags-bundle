@@ -1521,6 +1521,11 @@ tags:
                 min: 1
                 max: 200
                 label: 'Number of items'
+            classes:
+                type: text
+                max: 300
+                pattern: '[A-Za-z0-9_, ]*'
+                label: 'Content classes'
     compatibility_matrix:
         label: 'Compatibility matrix'
         description: 'Shows which versions or products work together, with supported, partly supported and not supported marks.'
@@ -3114,6 +3119,11 @@ tags:
                 type: boolean
                 default: 'false'
                 label: 'Show the introduction'
+            classes:
+                type: text
+                max: 300
+                pattern: '[A-Za-z0-9_, ]*'
+                label: 'Content classes'
     event_series:
         label: 'Event series'
         description: 'A recurring series of events with its frequency, period and place; the single dates can be listed inside, marked up as a schema.org EventSeries.'
@@ -5067,6 +5077,11 @@ tags:
                 option_labels:
                     compact: 'Compact list'
                 label: Layout
+            classes:
+                type: text
+                max: 300
+                pattern: '[A-Za-z0-9_, ]*'
+                label: 'Content classes'
     methodology_note:
         label: 'Methodology note'
         description: 'Explains how data was gathered: the method, the period, the sample size and the margin of error.'
