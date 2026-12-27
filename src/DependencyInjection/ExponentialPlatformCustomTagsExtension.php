@@ -37,6 +37,7 @@ final class ExponentialPlatformCustomTagsExtension extends Extension implements 
         $container->setParameter( 'exponential_platform_custom_tags.color_tokens', $config['color_tokens'] );
         $container->setParameter( 'exponential_platform_custom_tags.validation', $config['validation'] );
         $container->setParameter( 'exponential_platform_custom_tags.assets', $config['assets'] );
+        $container->setParameter( 'exponential_platform_custom_tags.consent_frame_hosts', $config['consent_frame_hosts'] );
         $container->setParameter( 'exponential_platform_custom_tags.translation_prefix', Generation::TRANSLATION_PREFIX );
         $container->setParameter( 'exponential_platform_custom_tags.bundle_dir', dirname( __DIR__ ) );
         $loader = new YamlFileLoader( $container, new FileLocator( dirname( __DIR__ ) . '/Resources/config' ) );

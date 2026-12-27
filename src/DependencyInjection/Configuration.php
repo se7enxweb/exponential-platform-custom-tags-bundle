@@ -22,6 +22,7 @@ use Symfony\Component\Config\Definition\ConfigurationInterface;
  *     color_tokens: [...]     # the values of color attributes
  *     validation: true        # check typed values and nesting when content is saved
  *     assets: true            # templates add the shared stylesheet and scripts once per page
+ *     consent_frame_hosts: [] # more hosts third-party tags may load from after consent (the kernel's list is built in)
  */
 final class Configuration implements ConfigurationInterface
 {
@@ -49,6 +50,7 @@ final class Configuration implements ConfigurationInterface
                 ->arrayNode( 'color_tokens' )->scalarPrototype()->end()->defaultValue( Attribute::DEFAULT_COLOR_TOKENS )->end()
                 ->booleanNode( 'validation' )->defaultTrue()->end()
                 ->booleanNode( 'assets' )->defaultTrue()->end()
+                ->arrayNode( 'consent_frame_hosts' )->scalarPrototype()->end()->defaultValue( array() )->end()
             ->end();
         return $treeBuilder;
     }

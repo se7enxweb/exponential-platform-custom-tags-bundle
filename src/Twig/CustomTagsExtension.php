@@ -7,6 +7,7 @@
 
 namespace Exponential\Platform\CustomTags\Twig;
 
+use Exponential\Platform\CustomTags\Consent\ConsentFacade;
 use Exponential\Platform\CustomTags\Consent\VideoFacade;
 use Exponential\Platform\CustomTags\Library\Library;
 use Twig\Extension\AbstractExtension;
@@ -19,6 +20,12 @@ use Twig\TwigFunction;
  *     filled in), so one template serves a tag and every alias it is stored under.
  * exp_custom_tag_video(url, start): the consent facade of a video address, or null.
  * exp_custom_tag_id(name): a page-unique element id for a tag (aria-labelledby and the like).
+ * exp_custom_tag_consent(name, params): the consent facade of a third-party tag (its consent kind), or null when the
+ *     content cannot be shown. Nothing is loaded from the provider before the reader chose to.
+ * exp_custom_tag_attribute_label(name, attribute): the label of an attribute in the current language.
+ * exp_custom_tag_choice_label(name, attribute, value): the label of a select or color value in the current language.
+ * exp_custom_tag_url(value): an address safe for href (http, https, mailto, tel; a location link when a router can
+ *     generate it), or '' for anything else.
  */
 final class CustomTagsExtension extends AbstractExtension
 {
@@ -36,15 +43,33 @@ final class CustomTagsExtension extends AbstractExtension
     private $translator;
     /** @var string */
     private $prefix;
+    /** @var ConsentFacade|null */
+    private $consent;
+    /** @var string */
+    private $consentFile;
+    /** @var string[] */
+    private $consentHosts;
+    /** @var object|null a request stack (getCurrentRequest()) */
+    private $requestStack;
+    /** @var object|null a router (generate( route, parameters )) */
+    private $router;
 
     /**
      * @param Library $library
      * @param bool $enabled
      * @param object|null $translator
      * @param string $translationPrefix
+     * @param string $consentFile consent-providers.yaml ('' for the bundle's own)
+     * @param string[] $consentHosts the project's consent_frame_hosts
+     * @param object|null $requestStack
+     * @param object|null $router
      */
-    public function __construct( Library $library, $enabled = true, $translator = null, $translationPrefix = '' )
+    public function __construct( Library $library, $enabled = true, $translator = null, $translationPrefix = '', $consentFile = '', array $consentHosts = array(), $requestStack = null, $router = null )
     {
+        $this->consentFile = $consentFile !== '' ? (string)$consentFile : dirname( __DIR__ ) . '/Resources/config/consent-providers.yaml';
+        $this->consentHosts = $consentHosts;
+        $this->requestStack = is_object( $requestStack ) && method_exists( $requestStack, 'getCurrentRequest' ) ? $requestStack : null;
+        $this->router = is_object( $router ) && method_exists( $router, 'generate' ) ? $router : null;
         $this->library = $library;
         $this->enabled = (bool)$enabled;
         $this->translator = is_object( $translator ) && method_exists( $translator, 'trans' ) ? $translator : null;
@@ -60,6 +85,10 @@ final class CustomTagsExtension extends AbstractExtension
             new TwigFunction( 'exp_custom_tag_params', array( $this, 'params' ) ),
             new TwigFunction( 'exp_custom_tag_video', array( VideoFacade::class, 'video' ) ),
             new TwigFunction( 'exp_custom_tag_id', array( $this, 'elementId' ) ),
+            new TwigFunction( 'exp_custom_tag_consent', array( $this, 'consent' ) ),
+            new TwigFunction( 'exp_custom_tag_attribute_label', array( $this, 'attributeLabel' ) ),
+            new TwigFunction( 'exp_custom_tag_choice_label', array( $this, 'choiceLabel' ) ),
+            new TwigFunction( 'exp_custom_tag_url', array( $this, 'url' ) ),
         );
     }
 
@@ -162,6 +191,125 @@ final class CustomTagsExtension extends AbstractExtension
     {
         $this->counter++;
         return 'exp-tag-' . preg_replace( '/[^A-Za-z0-9_\-]/', '', (string)$name ) . '-' . $this->counter;
+    }
+
+    /**
+     * @param string $name a tag id or alias
+     * @param array|null $params the values (exp_custom_tag_params())
+     * @return array|null array( kind, provider, provider_name, frame, link )
+     */
+    public function consent( $name, $params )
+    {
+        $definition = $this->library->resolve( (string)$name );
+        if ( !$definition || (string)$definition->get( 'consent', '' ) === '' )
+        {
+            return null;
+        }
+        if ( $this->consent === null )
+        {
+            $this->consent = ConsentFacade::fromFile( $this->consentFile, $this->consentHosts );
+        }
+        $host = 'localhost';
+        $request = $this->requestStack ? $this->requestStack->getCurrentRequest() : null;
+        if ( is_object( $request ) && method_exists( $request, 'getHost' ) )
+        {
+            $host = (string)$request->getHost();
+        }
+        return $this->consent->facade( (string)$definition->get( 'consent' ), is_array( $params ) ? $params : array(), $host );
+    }
+
+    /**
+     * @param string $name
+     * @param string $attribute
+     * @return string
+     */
+    public function attributeLabel( $name, $attribute )
+    {
+        $definition = $this->library->resolve( (string)$name );
+        $spec = $definition ? $definition->attribute( (string)$attribute ) : null;
+        if ( !$spec )
+        {
+            return (string)$attribute;
+        }
+        return $this->translated( $definition->id() . '.attributes.' . $spec->name() . '.label', $spec->label() );
+    }
+
+    /**
+     * @param string $name
+     * @param string $attribute
+     * @param string $value
+     * @return string
+     */
+    public function choiceLabel( $name, $attribute, $value )
+    {
+        $definition = $this->library->resolve( (string)$name );
+        $spec = $definition ? $definition->attribute( (string)$attribute ) : null;
+        if ( !$spec )
+        {
+            return (string)$value;
+        }
+        return $this->translated( $definition->id() . '.attributes.' . $spec->name() . '.choices.' . $value . '.label', $spec->optionLabel( $value ) );
+    }
+
+    /**
+     * @param mixed $value an address or a location link (ezlocation://N, eznode://N)
+     * @return string
+     */
+    public function url( $value )
+    {
+        $value = is_scalar( $value ) ? trim( (string)$value ) : '';
+        if ( $value === '' || preg_match( '/[\x00-\x20\x7f"<>\\\\]/', $value ) )
+        {
+            return '';
+        }
+        if ( preg_match( '#^(?:ezlocation|eznode)://(\d+)$#', $value, $match ) || ctype_digit( $value ) )
+        {
+            $locationId = isset( $match[1] ) ? (int)$match[1] : (int)$value;
+            foreach ( array( 'ibexa.url.alias', 'ez_urlalias' ) as $route )
+            {
+                if ( !$this->router )
+                {
+                    break;
+                }
+                try
+                {
+                    return (string)$this->router->generate( $route, array( 'locationId' => $locationId ) );
+                }
+                catch ( \Throwable $e )
+                {
+                    continue;
+                }
+            }
+            return '';
+        }
+        if ( preg_match( '#^(https?)://[A-Za-z0-9.\-\[\]:]+(?:[/?\#]|$)#i', $value ) || preg_match( '#^(?:mailto|tel):[^/]#i', $value ) )
+        {
+            return $value;
+        }
+        if ( preg_match( '#^/(?!/)#', $value ) )
+        {
+            return $value;
+        }
+        return '';
+    }
+
+    /**
+     * @param string $key the key below the translation prefix
+     * @param string $english
+     * @return string
+     */
+    private function translated( $key, $english )
+    {
+        if ( $this->translator && $this->prefix !== '' )
+        {
+            $key = $this->prefix . '.' . $key;
+            $text = (string)$this->translator->trans( $key, array(), 'custom_tags' );
+            if ( $text !== '' && $text !== $key )
+            {
+                return $text;
+            }
+        }
+        return (string)$english;
     }
 
     /** Forget what was written (long-running workers: one page per request). */
