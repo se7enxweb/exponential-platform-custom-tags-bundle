@@ -42,7 +42,8 @@ All settings are optional.
 | `library_paths` | `[]` | More library files or directories: your own tags (see [the library](library.md)). |
 | `color_tokens` | the six design tokens | The values of `color` attributes. |
 | `validation` | `true` | Check typed values and nesting when content is saved. |
-| `assets` | `true` | Templates add the shared style sheet and scripts once per page. |
+| `assets` | `true` | Templates add the style sheets and scripts of the tags on a page, each once. `false` adds none: the design brings its own. |
+| `stylesheets` | `true` | `false` keeps the scripts but leaves out the bundle's style sheets (the shared `customtags.css` and the family style sheets), for a design that styles the tags itself. |
 
 Example:
 

@@ -1,11 +1,6 @@
-{#- Library tag document_excerpt (layout family): Document excerpt: An excerpt reproduced from a document, letter or record, with its source.
-    Drafted from the kernel library: every value is escaped, addresses pass exp_custom_tag_url(), the inner
-    content is the rendered rich text. Override per design: templates/themes/<theme>/custom_tags/document_excerpt.html.twig -#}
-{%- set p = exp_custom_tag_params(name, params|default({})) -%}
-<div class="exp-tag exp-tag-document-excerpt exp-tag-family-layout" data-exp-tag="document_excerpt">
-{%- if p['source']|default('') is not empty or p['url']|default('') is not empty %}<dl class="exp-tag__fields">
-{%- if p['source']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--source"><dt>{{ exp_custom_tag_attribute_label(name, 'source') }}</dt><dd>{{ p['source'] }}</dd></div>{% endif %}
-{%- if p['url']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--url"><dt>{{ exp_custom_tag_attribute_label(name, 'url') }}</dt><dd>{{ p['url'] }}</dd></div>{% endif %}
-</dl>{% endif -%}
-{%- if content|default('')|trim is not empty %}<div class="exp-tag__body">{{ content|raw }}</div>{% endif -%}
-</div>{{ exp_custom_tag_assets('document_excerpt') }}
+{#- Library tag document_excerpt (content.ini [document_excerpt], family layout): an excerpt reproduced from a document, letter or record, with its source.
+    Ported from the kernel library template (content/datatype/view/ezxmltags/document_excerpt.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/document_excerpt.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+<figure class="exp-tag exp-tag-document-excerpt" data-exp-tag="document_excerpt"><blockquote class="exp-tag-document-excerpt__text"{% if (ct.attr.url != '') %} cite="{{ ct.attr.url }}"{% endif %}>{{ content|raw }}</blockquote>{% if (ct.attr.source != '') %}<figcaption class="exp-tag-document-excerpt__source">{% if (ct.attr.url != '') %}<a href="{{ ct.attr.url }}">{{ ct.attr.source }}</a>{% else %}{{ ct.attr.source }}{% endif %}</figcaption>{% endif %}</figure>{{ exp_custom_tag_assets('document_excerpt') }}
