@@ -1,10 +1,9 @@
-{#- Library tag faq_item (data family): Question and answer: One question with its answer inside a list of frequently asked questions; the reader opens the answer.
-    Drafted from the kernel library: every value is escaped, addresses pass exp_custom_tag_url(), the inner
-    content is the rendered rich text. Override per design: templates/themes/<theme>/custom_tags/faq_item.html.twig -#}
-{%- set p = exp_custom_tag_params(name, params|default({})) -%}
-<div class="exp-tag exp-tag-faq-item exp-tag-family-data{% if ((p['open']|default('false')) ~ '')|lower in ['true', '1', 'yes', 'on'] %} exp-tag-faq-item--open{% endif %}" data-exp-tag="faq_item">
-{%- if p['question']|default('') is not empty %}<dl class="exp-tag__fields">
-{%- if p['question']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--question"><dt>{{ exp_custom_tag_attribute_label(name, 'question') }}</dt><dd>{{ p['question'] }}</dd></div>{% endif %}
-</dl>{% endif -%}
-{%- if content|default('')|trim is not empty %}<div class="exp-tag__body">{{ content|raw }}</div>{% endif -%}
-</div>{{ exp_custom_tag_assets('faq_item') }}
+{#- Library tag faq_item (content.ini [faq_item], data family): One question with its answer inside a list of frequently asked questions; the reader opens the answer.
+    Ported from the kernel library template (content/datatype/view/ezxmltags/faq_item.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/faq_item.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+<details class="exp-tag exp-tag-faq-item exp-tag-data exp-tag-data--entry" data-exp-tag="faq_item" itemprop="mainEntity" itemscope itemtype="https://schema.org/Question" {% if ct.value.open %}open{% endif %}>
+<summary class="exp-tag-data__title" itemprop="name">{{ ct.attr.question }}</summary>
+<div class="exp-tag-data__body" itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer"><div itemprop="text">{{ content|raw }}</div></div>
+</details>{{ exp_custom_tag_assets('faq_item') }}

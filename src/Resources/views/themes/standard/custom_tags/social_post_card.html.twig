@@ -1,14 +1,6 @@
-{#- Library tag social_post_card (media family): Social post card: A post from a social network shown as a static card with a link, with no third-party requests.
-    Drafted from the kernel library: every value is escaped, addresses pass exp_custom_tag_url(), the inner
-    content is the rendered rich text. Override per design: templates/themes/<theme>/custom_tags/social_post_card.html.twig -#}
-{%- set p = exp_custom_tag_params(name, params|default({})) -%}
-<div class="exp-tag exp-tag-social-post-card exp-tag-family-media" data-exp-tag="social_post_card">
-{%- if p['url']|default('') is not empty or p['author']|default('') is not empty or p['platform']|default('') is not empty or p['date']|default('') is not empty or p['image']|default('') is not empty %}<dl class="exp-tag__fields">
-{%- if p['url']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--url"><dt>{{ exp_custom_tag_attribute_label(name, 'url') }}</dt><dd>{% set href = exp_custom_tag_url(p['url']) %}{% if href %}<a href="{{ href }}">{{ p['url'] }}</a>{% else %}{{ p['url'] }}{% endif %}</dd></div>{% endif %}
-{%- if p['author']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--author"><dt>{{ exp_custom_tag_attribute_label(name, 'author') }}</dt><dd>{{ p['author'] }}</dd></div>{% endif %}
-{%- if p['platform']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--platform"><dt>{{ exp_custom_tag_attribute_label(name, 'platform') }}</dt><dd>{{ p['platform'] }}</dd></div>{% endif %}
-{%- if p['date']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--date"><dt>{{ exp_custom_tag_attribute_label(name, 'date') }}</dt><dd><time datetime="{{ p['date'] }}">{{ p['date'] }}</time></dd></div>{% endif %}
-{%- if p['image']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--image"><dt>{{ exp_custom_tag_attribute_label(name, 'image') }}</dt><dd>{% set href = exp_custom_tag_url(p['image']) %}{% if href %}<a href="{{ href }}">{{ exp_custom_tag_attribute_label(name, 'image') }}</a>{% endif %}</dd></div>{% endif %}
-</dl>{% endif -%}
-{%- if content|default('')|trim is not empty %}<div class="exp-tag__body">{{ content|raw }}</div>{% endif -%}
-</div>{{ exp_custom_tag_assets('social_post_card') }}
+{#- Library tag social_post_card (content.ini [social_post_card], family media): a social media post as a static card (author, platform, date, the text inside the tag, an optional image) with a link to the original; no third-party request.
+    Ported from the kernel library template (content/datatype/view/ezxmltags/social_post_card.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/social_post_card.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+{% set v_img = exp_custom_tag_media('image', {('node_id'): ct.value.image, ('alias'): 'medium'}) %}<article class="exp-tag exp-tag-social-post-card" data-exp-tag="social_post_card"><blockquote class="exp-tag-social-post-card__body" cite="{{ ct.attr.url }}">{{ content|raw }}{% if v_img %}<img class="exp-tag-social-post-card__image" src="{{ v_img.url }}"{% if v_img.width %} width="{{ v_img.width }}" height="{{ v_img.height }}"{% endif %} alt="{{ '' }}" loading="lazy" decoding="async" />{% endif %}</blockquote><p class="exp-tag-social-post-card__meta"><span class="exp-tag-social-post-card__author">{{ ct.attr.author }}</span>{% if (ct.attr.platform != '') %} · {{ ct.attr.platform }}{% endif %}{% if ct.value.date %} · <time datetime="{{ ct.attr.date }}">{{ exp_custom_tag_date((ct.value.date.timestamp|default(null)), 'shortdate') }}</time>{% endif %} · <a href="{{ ct.attr.url }}" rel="noopener noreferrer">{{ exp_custom_tag_text('View the original post') }}</a></p></article>{{ exp_custom_tag_jsonld(name, ct, content|default('')) }}{{ exp_custom_tag_assets('social_post_card') }}

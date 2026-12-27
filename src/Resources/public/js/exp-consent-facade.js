@@ -1,10 +1,11 @@
 /*
- * The consent facade of third-party library custom tags (Exponential Platform custom tag library: themes/standard/custom_tags/video_player.html.twig).
+ * The consent facade of third-party library custom tags (design:content/datatype/view/ezxmltags/customtag/consent.tpl).
  * Vanilla JavaScript, no library. Linked on demand as a module by the tags that need it, so it runs once per page
  * however many tags link it. Nothing is loaded from the provider until the reader presses the button; the link of
  * the placeholder keeps working without this script.
  *
- * Copyright (C) 1998 - 2026 Exponential Foundation and 7x; GNU General Public License v2.0 (or any later version)
+ * Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
+ * License: GNU General Public License v2.0 (or any later version)
  */
 (function () {
     'use strict';

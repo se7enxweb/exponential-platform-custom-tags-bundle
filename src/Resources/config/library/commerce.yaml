@@ -9,6 +9,8 @@ tags:
         icon: megaphone
         in_default_set: true
         contains: inline
+        stylesheets:
+            - commerce.css
         attributes:
             kind:
                 type: select
@@ -33,6 +35,8 @@ tags:
         icon: cart-plus
         in_default_set: true
         contains: none
+        stylesheets:
+            - commerce.css
         attributes:
             object:
                 type: number
@@ -57,6 +61,8 @@ tags:
         since: 6.0.15
         icon: heart
         contains: none
+        stylesheets:
+            - commerce.css
         attributes:
             object:
                 type: number
@@ -77,6 +83,8 @@ tags:
         inline: true
         in_default_set: true
         contains: inline
+        stylesheets:
+            - commerce.css
         attributes:
             url:
                 type: url
@@ -94,6 +102,12 @@ tags:
         icon: shop
         contains: block
         schema_type: Product
+        schema_properties:
+            description: '@content'
+            image: image
+            name: name
+        stylesheets:
+            - commerce.css
         attributes:
             name:
                 type: text
@@ -176,6 +190,8 @@ tags:
         since: 6.0.15
         icon: people
         contains: block
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -206,6 +222,8 @@ tags:
         since: 6.0.15
         icon: slash-circle
         contains: inline
+        stylesheets:
+            - commerce.css
         attributes:
             age:
                 type: number
@@ -222,6 +240,8 @@ tags:
         icon: cup-straw
         inline: true
         contains: none
+        stylesheets:
+            - commerce.css
         attributes:
             abv:
                 type: number
@@ -236,6 +256,8 @@ tags:
         since: 6.0.15
         icon: exclamation-triangle
         contains: block
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -253,6 +275,8 @@ tags:
         since: 6.0.15
         icon: water
         contains: block
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -265,6 +289,8 @@ tags:
         since: 6.0.15
         icon: stars
         contains: block
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -297,6 +323,8 @@ tags:
         since: 6.0.15
         icon: phone
         contains: block
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -333,6 +361,8 @@ tags:
         since: 6.0.15
         icon: calendar-check
         contains: block
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -362,6 +392,8 @@ tags:
         since: 6.0.15
         icon: newspaper
         contains: block
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -374,6 +406,10 @@ tags:
         since: 6.0.15
         icon: hammer
         contains: block
+        javascript:
+            - exp-countdown.js
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -454,6 +490,8 @@ tags:
         since: 6.0.15
         icon: award
         contains: none
+        stylesheets:
+            - commerce.css
         attributes:
             name:
                 type: text
@@ -479,6 +517,8 @@ tags:
         since: 6.0.15
         icon: building
         contains: inline
+        stylesheets:
+            - commerce.css
         attributes:
             info_url:
                 type: url
@@ -490,6 +530,8 @@ tags:
         since: 6.0.15
         icon: bell
         contains: block
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -513,6 +555,8 @@ tags:
         since: 6.0.15
         icon: battery-low
         contains: inline
+        stylesheets:
+            - commerce.css
         attributes:
             info_url:
                 type: url
@@ -524,6 +568,8 @@ tags:
         since: 6.0.15
         icon: list-check
         contains: block
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -536,6 +582,8 @@ tags:
         since: 6.0.15
         icon: calendar-event
         contains: none
+        stylesheets:
+            - commerce.css
         attributes:
             url:
                 type: url
@@ -594,6 +642,12 @@ tags:
         icon: book-half
         contains: block
         schema_type: Brand
+        schema_properties:
+            description: '@content'
+            image: image
+            name: name
+        stylesheets:
+            - commerce.css
         attributes:
             name:
                 type: text
@@ -621,6 +675,8 @@ tags:
         since: 6.0.15
         icon: box-seam
         contains: block
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -650,6 +706,8 @@ tags:
         since: 6.0.15
         icon: cart-check
         contains: none
+        stylesheets:
+            - commerce.css
         attributes:
             object:
                 type: number
@@ -674,6 +732,8 @@ tags:
         since: 6.0.15
         icon: gift
         contains: block
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -708,6 +768,8 @@ tags:
         since: 6.0.15
         icon: telephone-inbound
         contains: block
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -740,6 +802,8 @@ tags:
         since: 6.0.15
         icon: x-circle
         contains: none
+        stylesheets:
+            - commerce.css
         attributes:
             url:
                 type: url
@@ -756,6 +820,8 @@ tags:
         since: 6.0.15
         icon: calendar-x
         contains: block
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -818,6 +884,14 @@ tags:
         icon: car-front
         contains: block
         schema_type: Car
+        schema_properties:
+            brand: make
+            image: image
+            model: model
+            url: url
+            vehicleModelDate: year
+        stylesheets:
+            - commerce.css
         attributes:
             make:
                 type: text
@@ -923,6 +997,8 @@ tags:
         since: 6.0.15
         icon: leaf
         contains: inline
+        stylesheets:
+            - commerce.css
         attributes:
             info_url:
                 type: url
@@ -934,6 +1010,8 @@ tags:
         since: 6.0.15
         icon: droplet
         contains: block
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -946,6 +1024,10 @@ tags:
         since: 6.0.15
         icon: piggy-bank
         contains: block
+        javascript:
+            - exp-countdown.js
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -1013,6 +1095,8 @@ tags:
         since: 6.0.15
         icon: book
         contains: block
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -1051,6 +1135,8 @@ tags:
         since: 6.0.15
         icon: patch-check
         contains: block
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -1063,6 +1149,8 @@ tags:
         since: 6.0.15
         icon: award
         contains: none
+        stylesheets:
+            - commerce.css
         attributes:
             registration:
                 type: text
@@ -1084,6 +1172,8 @@ tags:
         icon: chat
         inline: true
         contains: inline
+        stylesheets:
+            - commerce.css
         attributes:
             service:
                 type: select
@@ -1112,6 +1202,8 @@ tags:
         since: 6.0.15
         icon: clock
         contains: inline
+        stylesheets:
+            - commerce.css
         attributes:
             check_in:
                 type: text
@@ -1130,6 +1222,8 @@ tags:
         since: 6.0.15
         icon: tag
         contains: block
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -1207,6 +1301,8 @@ tags:
         since: 6.0.15
         icon: shop
         contains: block
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -1236,6 +1332,8 @@ tags:
         inline: true
         in_default_set: true
         contains: inline
+        stylesheets:
+            - commerce.css
         attributes:
             phone:
                 type: text
@@ -1249,6 +1347,8 @@ tags:
         since: 6.0.15
         icon: percent
         contains: inline
+        stylesheets:
+            - commerce.css
         attributes:
             commission:
                 type: number
@@ -1263,6 +1363,8 @@ tags:
         since: 6.0.15
         icon: chat-square-text
         contains: block
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -1293,6 +1395,8 @@ tags:
         since: 6.0.15
         icon: building
         contains: block
+        stylesheets:
+            - commerce.css
         attributes:
             company:
                 type: text
@@ -1307,6 +1411,8 @@ tags:
         icon: trophy
         inline: true
         contains: none
+        stylesheets:
+            - commerce.css
         attributes:
             pick:
                 type: select
@@ -1328,6 +1434,8 @@ tags:
         icon: plug
         inline: true
         contains: none
+        stylesheets:
+            - commerce.css
         attributes:
             compatible_with:
                 type: text
@@ -1341,6 +1449,10 @@ tags:
         since: 6.0.15
         icon: trophy
         contains: block
+        javascript:
+            - exp-countdown.js
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -1373,6 +1485,8 @@ tags:
         since: 6.0.15
         icon: file-earmark-text
         contains: block
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -1459,6 +1573,15 @@ tags:
         icon: alarm
         contains: block
         schema_type: Offer
+        schema_properties:
+            name: title
+            price: price
+            url: url
+            validThrough: deadline
+        javascript:
+            - exp-countdown.js
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -1530,6 +1653,8 @@ tags:
         icon: globe
         inline: true
         contains: none
+        stylesheets:
+            - commerce.css
         attributes:
             country:
                 type: text
@@ -1544,6 +1669,10 @@ tags:
         icon: ticket-perforated
         in_default_set: true
         contains: block
+        javascript:
+            - exp-copy-text.js
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -1582,6 +1711,8 @@ tags:
         contains: block
         allowed_children:
             - coupon
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -1595,6 +1726,12 @@ tags:
         icon: mortarboard
         contains: block
         schema_type: Course
+        schema_properties:
+            description: '@content'
+            name: title
+            url: url
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -1683,6 +1820,8 @@ tags:
         allowed_children:
             - product_card
             - product_link
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -1695,6 +1834,8 @@ tags:
         since: 6.0.15
         icon: gift
         contains: block
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -1771,6 +1912,8 @@ tags:
         icon: hand-index
         in_default_set: true
         contains: block
+        stylesheets:
+            - commerce.css
         attributes:
             headline:
                 type: text
@@ -1815,6 +1958,8 @@ tags:
         icon: megaphone
         in_default_set: true
         contains: block
+        stylesheets:
+            - commerce.css
         attributes:
             headline:
                 type: text
@@ -1860,6 +2005,8 @@ tags:
         icon: menu-button
         in_default_set: true
         contains: none
+        stylesheets:
+            - commerce.css
         attributes:
             url:
                 type: url
@@ -1901,6 +2048,8 @@ tags:
         since: 6.0.15
         icon: currency-exchange
         contains: inline
+        stylesheets:
+            - commerce.css
         attributes:
             currency:
                 type: select
@@ -1945,6 +2094,8 @@ tags:
         since: 6.0.15
         icon: hand-thumbs-up
         contains: none
+        stylesheets:
+            - commerce.css
         attributes:
             question:
                 type: text
@@ -1966,6 +2117,8 @@ tags:
         since: 6.0.15
         icon: buildings
         contains: block
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -1980,6 +2133,12 @@ tags:
         in_default_set: true
         contains: block
         schema_type: Review
+        schema_properties:
+            author: author
+            name: title
+            reviewBody: '@content'
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -2010,6 +2169,8 @@ tags:
         since: 6.0.15
         icon: graph-up
         contains: block
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -2048,6 +2209,8 @@ tags:
         since: 6.0.15
         icon: fork-knife
         contains: block
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -2105,6 +2268,8 @@ tags:
         since: 6.0.15
         icon: exclamation-octagon
         contains: block
+        stylesheets:
+            - commerce.css
         attributes:
             signal_word:
                 type: select
@@ -2122,6 +2287,13 @@ tags:
         in_default_set: true
         contains: block
         schema_type: Offer
+        schema_properties:
+            description: '@content'
+            name: title
+            price: price
+            url: url
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -2194,6 +2366,8 @@ tags:
         since: 6.0.15
         icon: map
         contains: inline
+        stylesheets:
+            - commerce.css
         attributes:
             region:
                 type: text
@@ -2209,6 +2383,8 @@ tags:
         inline: true
         in_default_set: true
         contains: none
+        stylesheets:
+            - commerce.css
         attributes:
             min_days:
                 type: number
@@ -2229,6 +2405,8 @@ tags:
         since: 6.0.15
         icon: truck
         contains: block
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -2244,6 +2422,8 @@ tags:
         since: 6.0.15
         icon: easel
         contains: block
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -2270,6 +2450,8 @@ tags:
         icon: recycle
         inline: true
         contains: none
+        stylesheets:
+            - commerce.css
         attributes:
             amount:
                 type: number
@@ -2320,6 +2502,8 @@ tags:
         since: 6.0.15
         icon: download
         contains: block
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -2392,6 +2576,8 @@ tags:
         inline: true
         in_default_set: true
         contains: none
+        stylesheets:
+            - commerce.css
         attributes:
             percent:
                 type: number
@@ -2406,6 +2592,8 @@ tags:
         since: 6.0.15
         icon: heart
         contains: none
+        stylesheets:
+            - commerce.css
         attributes:
             url:
                 type: url
@@ -2422,6 +2610,8 @@ tags:
         since: 6.0.15
         icon: cash
         contains: block
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -2480,6 +2670,10 @@ tags:
         since: 6.0.15
         icon: heart
         contains: block
+        javascript:
+            - exp-countdown.js
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -2550,6 +2744,8 @@ tags:
         since: 6.0.15
         icon: globe
         contains: inline
+        stylesheets:
+            - commerce.css
         attributes:
             region:
                 type: text
@@ -2569,6 +2765,13 @@ tags:
             - rating_criteria
             - pros_and_cons
         schema_type: Review
+        schema_properties:
+            author: author
+            datePublished: date
+            itemReviewed: item
+            reviewBody: '@content'
+        stylesheets:
+            - commerce.css
         attributes:
             item:
                 type: text
@@ -2595,6 +2798,8 @@ tags:
         since: 6.0.15
         icon: text-left
         contains: none
+        stylesheets:
+            - commerce.css
         attributes:
             text:
                 type: textarea
@@ -2610,6 +2815,10 @@ tags:
         inline: true
         contains: inline
         interactive: true
+        javascript:
+            - exp-share.js
+        stylesheets:
+            - commerce.css
         attributes:
             url:
                 type: url
@@ -2625,6 +2834,8 @@ tags:
         since: 6.0.15
         icon: window
         contains: none
+        stylesheets:
+            - commerce.css
         attributes:
             url:
                 type: url
@@ -2641,6 +2852,8 @@ tags:
         since: 6.0.15
         icon: stopwatch
         contains: inline
+        stylesheets:
+            - commerce.css
         attributes:
             date:
                 type: date
@@ -2657,6 +2870,8 @@ tags:
         since: 6.0.15
         icon: hand-thumbs-up
         contains: none
+        stylesheets:
+            - commerce.css
         attributes:
             quote:
                 type: textarea
@@ -2688,6 +2903,8 @@ tags:
         since: 6.0.15
         icon: leaf
         contains: none
+        stylesheets:
+            - commerce.css
         attributes:
             building_class:
                 type: select
@@ -2723,6 +2940,8 @@ tags:
         since: 6.0.15
         icon: lightning-charge
         contains: none
+        stylesheets:
+            - commerce.css
         attributes:
             energy_class:
                 type: select
@@ -2748,6 +2967,14 @@ tags:
         icon: calendar-event
         contains: block
         schema_type: Event
+        schema_properties:
+            image: image
+            location: location
+            name: title
+            startDate: date
+            url: url
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -2786,6 +3013,13 @@ tags:
         icon: ticket-perforated
         contains: block
         schema_type: Event
+        schema_properties:
+            location: location
+            name: title
+            startDate: date
+            url: url
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -2871,6 +3105,8 @@ tags:
         since: 6.0.15
         icon: star
         contains: none
+        stylesheets:
+            - commerce.css
         attributes:
             platform:
                 type: text
@@ -2898,6 +3134,8 @@ tags:
         since: 6.0.15
         icon: arrow-left-right
         contains: block
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -2928,6 +3166,8 @@ tags:
         since: 6.0.15
         icon: star
         contains: block
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -2961,6 +3201,8 @@ tags:
         since: 6.0.15
         icon: bank
         contains: block
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -3034,6 +3276,10 @@ tags:
         since: 6.0.15
         icon: stopwatch
         contains: block
+        javascript:
+            - exp-countdown.js
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -3057,6 +3303,8 @@ tags:
         since: 6.0.15
         icon: building-gear
         contains: none
+        stylesheets:
+            - commerce.css
         attributes:
             operator:
                 type: text
@@ -3075,6 +3323,8 @@ tags:
         since: 6.0.15
         icon: forward
         contains: none
+        stylesheets:
+            - commerce.css
         attributes:
             url:
                 type: url
@@ -3091,6 +3341,8 @@ tags:
         since: 6.0.15
         icon: gift
         contains: block
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -3158,6 +3410,8 @@ tags:
         icon: truck
         in_default_set: true
         contains: inline
+        stylesheets:
+            - commerce.css
         attributes:
             free_from:
                 type: number
@@ -3215,6 +3469,8 @@ tags:
         since: 6.0.15
         icon: gift
         contains: block
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -3290,6 +3546,8 @@ tags:
         since: 6.0.15
         icon: gift
         contains: inline
+        stylesheets:
+            - commerce.css
         attributes:
             fee:
                 type: number
@@ -3340,6 +3598,8 @@ tags:
         icon: currency-exchange
         in_default_set: true
         contains: inline
+        stylesheets:
+            - commerce.css
         attributes:
             days:
                 type: number
@@ -3362,6 +3622,8 @@ tags:
         since: 6.0.15
         icon: cup-straw
         contains: block
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -3385,6 +3647,8 @@ tags:
         icon: tag
         inline: true
         contains: none
+        stylesheets:
+            - commerce.css
         attributes:
             hashtag:
                 type: text
@@ -3401,6 +3665,8 @@ tags:
         since: 6.0.15
         icon: calendar-x
         contains: inline
+        stylesheets:
+            - commerce.css
         attributes:
             start:
                 type: date
@@ -3417,6 +3683,8 @@ tags:
         since: 6.0.15
         icon: heart
         contains: block
+        stylesheets:
+            - commerce.css
         attributes:
             amount:
                 type: number
@@ -3479,6 +3747,8 @@ tags:
         since: 6.0.15
         icon: list-ul
         contains: block
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -3492,6 +3762,8 @@ tags:
         icon: calendar-month
         inline: true
         contains: none
+        stylesheets:
+            - commerce.css
         attributes:
             price:
                 type: number
@@ -3548,6 +3820,8 @@ tags:
         since: 6.0.15
         icon: shield-lock
         contains: block
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -3632,6 +3906,8 @@ tags:
         since: 6.0.15
         icon: puzzle
         contains: block
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -3656,6 +3932,10 @@ tags:
         since: 6.0.15
         icon: rocket-takeoff
         contains: block
+        javascript:
+            - exp-countdown.js
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -3680,6 +3960,8 @@ tags:
         since: 6.0.15
         icon: download
         contains: block
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -3722,6 +4004,10 @@ tags:
         since: 6.0.15
         icon: key
         contains: none
+        javascript:
+            - exp-copy-text.js
+        stylesheets:
+            - commerce.css
         attributes:
             name:
                 type: text
@@ -3744,6 +4030,8 @@ tags:
         since: 6.0.15
         icon: award
         contains: block
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -3775,6 +4063,8 @@ tags:
         icon: boxes
         inline: true
         contains: none
+        stylesheets:
+            - commerce.css
         attributes:
             stock:
                 type: number
@@ -3790,6 +4080,10 @@ tags:
         icon: calculator
         contains: block
         interactive: true
+        javascript:
+            - exp-calculator.js
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -3857,6 +4151,8 @@ tags:
         icon: graph-down-arrow
         inline: true
         contains: none
+        stylesheets:
+            - commerce.css
         attributes:
             price:
                 type: number
@@ -3914,6 +4210,8 @@ tags:
         icon: heart
         inline: true
         contains: none
+        stylesheets:
+            - commerce.css
         attributes:
             points:
                 type: number
@@ -3928,6 +4226,8 @@ tags:
         since: 6.0.15
         icon: heart
         contains: block
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -3952,6 +4252,8 @@ tags:
         since: 6.0.15
         icon: award
         contains: block
+        stylesheets:
+            - commerce.css
         attributes:
             tier:
                 type: select
@@ -3979,6 +4281,8 @@ tags:
         since: 6.0.15
         icon: shield-check
         contains: inline
+        stylesheets:
+            - commerce.css
         attributes:
             info_url:
                 type: url
@@ -3990,6 +4294,8 @@ tags:
         since: 6.0.15
         icon: shop
         contains: inline
+        stylesheets:
+            - commerce.css
         attributes:
             merchant:
                 type: text
@@ -4006,6 +4312,10 @@ tags:
         since: 6.0.15
         icon: plus-circle
         contains: block
+        javascript:
+            - exp-countdown.js
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -4069,6 +4379,8 @@ tags:
         since: 6.0.15
         icon: file-earmark-zip
         contains: block
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -4098,6 +4410,8 @@ tags:
         icon: person-vcard
         inline: true
         contains: none
+        stylesheets:
+            - commerce.css
         attributes:
             price:
                 type: number
@@ -4151,6 +4465,8 @@ tags:
         since: 6.0.15
         icon: person-vcard
         contains: block
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -4230,6 +4546,11 @@ tags:
         icon: fork-knife
         contains: none
         schema_type: MenuItem
+        schema_properties:
+            description: text
+            name: name
+        stylesheets:
+            - commerce.css
         attributes:
             name:
                 type: text
@@ -4293,6 +4614,8 @@ tags:
         icon: bag
         inline: true
         contains: none
+        stylesheets:
+            - commerce.css
         attributes:
             minimum:
                 type: number
@@ -4344,6 +4667,10 @@ tags:
         icon: calculator
         contains: block
         interactive: true
+        javascript:
+            - exp-calculator.js
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -4417,6 +4744,8 @@ tags:
         icon: envelope
         in_default_set: true
         contains: block
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -4446,6 +4775,8 @@ tags:
         since: 6.0.15
         icon: speedometer2
         contains: none
+        stylesheets:
+            - commerce.css
         attributes:
             score:
                 type: number
@@ -4469,6 +4800,10 @@ tags:
         icon: egg-fried
         contains: block
         schema_type: NutritionInformation
+        schema_properties:
+            servingSize: serving
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -4515,6 +4850,8 @@ tags:
         since: 6.0.15
         icon: door-open
         contains: block
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -4547,6 +4884,10 @@ tags:
         since: 6.0.15
         icon: calendar-event
         contains: inline
+        javascript:
+            - exp-countdown.js
+        stylesheets:
+            - commerce.css
         attributes:
             date:
                 type: date
@@ -4563,6 +4904,8 @@ tags:
         since: 6.0.15
         icon: truck
         contains: none
+        stylesheets:
+            - commerce.css
         attributes:
             url:
                 type: url
@@ -4579,6 +4922,8 @@ tags:
         since: 6.0.15
         icon: box-seam
         contains: block
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -4595,6 +4940,8 @@ tags:
         since: 6.0.15
         icon: people
         contains: none
+        stylesheets:
+            - commerce.css
         attributes:
             partner:
                 type: text
@@ -4620,6 +4967,8 @@ tags:
         since: 6.0.15
         icon: send
         contains: inline
+        stylesheets:
+            - commerce.css
         attributes:
             days:
                 type: number
@@ -4642,6 +4991,8 @@ tags:
         icon: credit-card
         in_default_set: true
         contains: none
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -4660,6 +5011,8 @@ tags:
         since: 6.0.15
         icon: lock
         contains: block
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -4692,6 +5045,8 @@ tags:
         since: 6.0.15
         icon: table
         contains: block
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -4712,6 +5067,8 @@ tags:
         icon: check
         in_default_set: true
         contains: inline
+        stylesheets:
+            - commerce.css
         attributes:
             included:
                 type: boolean
@@ -4724,6 +5081,8 @@ tags:
         since: 6.0.15
         icon: calendar-plus
         contains: block
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -4788,6 +5147,10 @@ tags:
         since: 6.0.15
         icon: unlock
         contains: block
+        javascript:
+            - exp-copy-text.js
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -4817,6 +5180,8 @@ tags:
         since: 6.0.15
         icon: envelope-at
         contains: none
+        stylesheets:
+            - commerce.css
         attributes:
             name:
                 type: text
@@ -4842,6 +5207,8 @@ tags:
         since: 6.0.15
         icon: chat-square-quote
         contains: none
+        stylesheets:
+            - commerce.css
         attributes:
             quote:
                 type: textarea
@@ -4866,6 +5233,8 @@ tags:
         since: 6.0.15
         icon: graph-up-arrow
         contains: inline
+        stylesheets:
+            - commerce.css
         attributes:
             date:
                 type: date
@@ -4881,6 +5250,8 @@ tags:
         since: 6.0.15
         icon: arrow-clockwise
         contains: inline
+        stylesheets:
+            - commerce.css
         attributes:
             date:
                 type: date
@@ -4893,6 +5264,8 @@ tags:
         since: 6.0.15
         icon: bell
         contains: block
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -4915,6 +5288,8 @@ tags:
         contains: block
         allowed_children:
             - price_list_item
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -4963,6 +5338,8 @@ tags:
         since: 6.0.15
         icon: tag
         contains: none
+        stylesheets:
+            - commerce.css
         attributes:
             name:
                 type: text
@@ -5021,6 +5398,8 @@ tags:
         since: 6.0.15
         icon: cash-coin
         contains: block
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -5037,6 +5416,8 @@ tags:
         icon: chat-left-dots
         inline: true
         contains: none
+        stylesheets:
+            - commerce.css
         attributes:
             url:
                 type: url
@@ -5049,6 +5430,8 @@ tags:
         icon: cash
         inline: true
         contains: none
+        stylesheets:
+            - commerce.css
         attributes:
             price_from:
                 type: number
@@ -5107,6 +5490,8 @@ tags:
         inline: true
         in_default_set: true
         contains: none
+        stylesheets:
+            - commerce.css
         attributes:
             price:
                 type: number
@@ -5175,6 +5560,13 @@ tags:
         in_default_set: true
         contains: block
         schema_type: Offer
+        schema_properties:
+            description: '@content'
+            name: name
+            price: price
+            url: url
+        stylesheets:
+            - commerce.css
         attributes:
             name:
                 type: text
@@ -5271,6 +5663,11 @@ tags:
             - plan_feature
             - vat_notice
         schema_type: OfferCatalog
+        schema_properties:
+            name: title
+            url: url
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -5296,6 +5693,10 @@ tags:
         inline: true
         contains: none
         interactive: true
+        javascript:
+            - exp-print.js
+        stylesheets:
+            - commerce.css
         attributes:
             label:
                 type: text
@@ -5310,6 +5711,8 @@ tags:
         inline: true
         in_default_set: true
         contains: none
+        stylesheets:
+            - commerce.css
         attributes:
             kind:
                 type: select
@@ -5334,6 +5737,13 @@ tags:
         icon: boxes
         contains: block
         schema_type: Offer
+        schema_properties:
+            description: '@content'
+            name: title
+            price: price
+            url: url
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -5411,6 +5821,15 @@ tags:
         in_default_set: true
         contains: block
         schema_type: Product
+        schema_properties:
+            brand: brand
+            description: '@content'
+            image: image
+            name: name
+            sku: sku
+            url: url
+        stylesheets:
+            - commerce.css
         attributes:
             name:
                 type: text
@@ -5515,6 +5934,8 @@ tags:
         icon: list-check
         in_default_set: true
         contains: block
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -5528,6 +5949,8 @@ tags:
         icon: qr-code
         inline: true
         contains: none
+        stylesheets:
+            - commerce.css
         attributes:
             sku:
                 type: text
@@ -5550,6 +5973,8 @@ tags:
         inline: true
         in_default_set: true
         contains: inline
+        stylesheets:
+            - commerce.css
         attributes:
             url:
                 type: url
@@ -5605,6 +6030,8 @@ tags:
         inline: true
         in_default_set: true
         contains: none
+        stylesheets:
+            - commerce.css
         attributes:
             price:
                 type: number
@@ -5663,6 +6090,11 @@ tags:
         in_default_set: true
         contains: none
         schema_type: AggregateRating
+        schema_properties:
+            ratingValue: rating
+            reviewCount: review_count
+        stylesheets:
+            - commerce.css
         attributes:
             rating:
                 type: number
@@ -5685,6 +6117,8 @@ tags:
         since: 6.0.15
         icon: exclamation-octagon
         contains: block
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -5712,6 +6146,11 @@ tags:
         allowed_children:
             - customer_review
         schema_type: AggregateRating
+        schema_properties:
+            ratingValue: rating
+            reviewCount: review_count
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -5741,6 +6180,8 @@ tags:
         since: 6.0.15
         icon: shield-plus
         contains: block
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -5767,6 +6208,8 @@ tags:
         icon: layout-split
         in_default_set: true
         contains: block
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -5780,6 +6223,8 @@ tags:
         icon: list
         in_default_set: true
         contains: block
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -5792,6 +6237,8 @@ tags:
         since: 6.0.15
         icon: palette
         contains: block
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -5805,6 +6252,10 @@ tags:
         icon: megaphone
         in_default_set: true
         contains: inline
+        javascript:
+            - exp-dismiss.js
+        stylesheets:
+            - commerce.css
         attributes:
             url:
                 type: url
@@ -5825,6 +6276,10 @@ tags:
         inline: true
         in_default_set: true
         contains: none
+        javascript:
+            - exp-copy-text.js
+        stylesheets:
+            - commerce.css
         attributes:
             code:
                 type: text
@@ -5839,6 +6294,8 @@ tags:
         since: 6.0.15
         icon: file-earmark-text
         contains: block
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -5852,6 +6309,14 @@ tags:
         icon: house
         contains: block
         schema_type: Offer
+        schema_properties:
+            description: '@content'
+            image: image
+            name: title
+            price: price
+            url: url
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -5944,6 +6409,8 @@ tags:
         icon: plus-slash-minus
         in_default_set: true
         contains: block
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -5967,6 +6434,8 @@ tags:
         icon: percent
         inline: true
         contains: none
+        stylesheets:
+            - commerce.css
         attributes:
             quantity:
                 type: number
@@ -5988,6 +6457,8 @@ tags:
         since: 6.0.15
         icon: file-earmark-text
         contains: block
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -6016,6 +6487,8 @@ tags:
         since: 6.0.15
         icon: star-half
         contains: inline
+        stylesheets:
+            - commerce.css
         attributes:
             name:
                 type: text
@@ -6035,6 +6508,8 @@ tags:
         since: 6.0.15
         icon: arrow-repeat
         contains: block
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -6101,6 +6576,10 @@ tags:
         since: 6.0.15
         icon: person-plus
         contains: block
+        javascript:
+            - exp-copy-text.js
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -6133,6 +6612,8 @@ tags:
         since: 6.0.15
         icon: arrow-repeat
         contains: inline
+        stylesheets:
+            - commerce.css
         attributes:
             date:
                 type: date
@@ -6153,6 +6634,8 @@ tags:
         since: 6.0.15
         icon: key
         contains: block
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -6236,6 +6719,8 @@ tags:
         since: 6.0.15
         icon: tools
         contains: none
+        stylesheets:
+            - commerce.css
         attributes:
             repair_score:
                 type: number
@@ -6253,6 +6738,8 @@ tags:
         since: 6.0.15
         icon: piggy-bank
         contains: inline
+        stylesheets:
+            - commerce.css
         attributes:
             amount:
                 type: number
@@ -6308,6 +6795,8 @@ tags:
         icon: box-arrow-in-left
         in_default_set: true
         contains: block
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -6334,6 +6823,8 @@ tags:
         since: 6.0.15
         icon: pencil-square
         contains: inline
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -6355,6 +6846,11 @@ tags:
         icon: star
         contains: block
         schema_type: AggregateRating
+        schema_properties:
+            ratingValue: rating
+            reviewCount: review_count
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -6387,6 +6883,10 @@ tags:
         icon: calculator
         contains: block
         interactive: true
+        javascript:
+            - exp-calculator.js
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -6412,6 +6912,13 @@ tags:
         icon: house-door
         contains: block
         schema_type: HotelRoom
+        schema_properties:
+            description: '@content'
+            image: image
+            name: name
+            url: url
+        stylesheets:
+            - commerce.css
         attributes:
             name:
                 type: text
@@ -6489,6 +6996,8 @@ tags:
         icon: tag
         inline: true
         contains: none
+        stylesheets:
+            - commerce.css
         attributes:
             price:
                 type: number
@@ -6546,6 +7055,10 @@ tags:
         icon: megaphone
         in_default_set: true
         contains: block
+        javascript:
+            - exp-countdown.js
+        stylesheets:
+            - commerce.css
         attributes:
             headline:
                 type: text
@@ -6590,6 +7103,8 @@ tags:
         since: 6.0.15
         icon: truck
         contains: inline
+        stylesheets:
+            - commerce.css
         attributes:
             cutoff:
                 type: text
@@ -6607,6 +7122,8 @@ tags:
         since: 6.0.15
         icon: eyedropper
         contains: block
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -6633,6 +7150,8 @@ tags:
         icon: piggy-bank
         inline: true
         contains: none
+        stylesheets:
+            - commerce.css
         attributes:
             amount:
                 type: number
@@ -6684,6 +7203,10 @@ tags:
         icon: calculator
         contains: block
         interactive: true
+        javascript:
+            - exp-calculator.js
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -6750,6 +7273,8 @@ tags:
         since: 6.0.15
         icon: balloon
         contains: block
+        stylesheets:
+            - commerce.css
         attributes:
             season:
                 type: select
@@ -6805,6 +7330,8 @@ tags:
         since: 6.0.15
         icon: lock
         contains: inline
+        stylesheets:
+            - commerce.css
         attributes:
             info_url:
                 type: url
@@ -6816,6 +7343,8 @@ tags:
         since: 6.0.15
         icon: shop
         contains: block
+        stylesheets:
+            - commerce.css
         attributes:
             name:
                 type: text
@@ -6850,6 +7379,8 @@ tags:
         since: 6.0.15
         icon: house-door
         contains: none
+        stylesheets:
+            - commerce.css
         attributes:
             company:
                 type: text
@@ -6869,6 +7400,13 @@ tags:
         icon: tools
         contains: block
         schema_type: Service
+        schema_properties:
+            areaServed: region
+            description: text
+            name: name
+            url: url
+        stylesheets:
+            - commerce.css
         attributes:
             name:
                 type: text
@@ -6939,6 +7477,13 @@ tags:
         icon: boxes
         contains: block
         schema_type: Offer
+        schema_properties:
+            description: '@content'
+            name: title
+            price: price
+            url: url
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -7016,6 +7561,8 @@ tags:
         since: 6.0.15
         icon: hourglass-split
         contains: inline
+        stylesheets:
+            - commerce.css
         attributes:
             days:
                 type: number
@@ -7030,6 +7577,8 @@ tags:
         icon: truck
         in_default_set: true
         contains: block
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -7096,6 +7645,8 @@ tags:
         since: 6.0.15
         icon: table
         contains: block
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -7149,6 +7700,8 @@ tags:
         since: 6.0.15
         icon: rulers
         contains: block
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -7164,6 +7717,8 @@ tags:
         since: 6.0.15
         icon: chat-left-dots
         contains: inline
+        stylesheets:
+            - commerce.css
         attributes:
             keyword:
                 type: text
@@ -7186,6 +7741,8 @@ tags:
         icon: person-plus
         in_default_set: true
         contains: none
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -7238,6 +7795,8 @@ tags:
         since: 6.0.15
         icon: people
         contains: none
+        stylesheets:
+            - commerce.css
         attributes:
             value:
                 type: number
@@ -7263,6 +7822,10 @@ tags:
         in_default_set: true
         contains: none
         interactive: true
+        javascript:
+            - exp-share.js
+        stylesheets:
+            - commerce.css
         attributes:
             networks:
                 type: text
@@ -7284,6 +7847,12 @@ tags:
         icon: key
         contains: block
         schema_type: Offer
+        schema_properties:
+            name: title
+            price: price
+            url: url
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -7370,6 +7939,8 @@ tags:
         since: 6.0.15
         icon: people
         contains: block
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -7382,6 +7953,8 @@ tags:
         since: 6.0.15
         icon: clipboard2-check
         contains: block
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -7410,6 +7983,10 @@ tags:
         since: 6.0.15
         icon: pin-angle
         contains: inline
+        javascript:
+            - exp-dismiss.js
+        stylesheets:
+            - commerce.css
         attributes:
             position:
                 type: select
@@ -7437,6 +8014,8 @@ tags:
         inline: true
         in_default_set: true
         contains: none
+        stylesheets:
+            - commerce.css
         attributes:
             availability:
                 type: select
@@ -7464,6 +8043,8 @@ tags:
         since: 6.0.15
         icon: clock
         contains: block
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -7482,6 +8063,14 @@ tags:
         icon: geo-alt
         contains: block
         schema_type: Store
+        schema_properties:
+            address: address
+            name: name
+            openingHours: hours
+            telephone: phone
+            url: url
+        stylesheets:
+            - commerce.css
         attributes:
             name:
                 type: text
@@ -7515,6 +8104,8 @@ tags:
         since: 6.0.15
         icon: mortarboard
         contains: block
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -7543,6 +8134,12 @@ tags:
         icon: arrow-repeat
         contains: block
         schema_type: Offer
+        schema_properties:
+            name: title
+            price: price
+            url: url
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -7626,6 +8223,8 @@ tags:
         since: 6.0.15
         icon: sliders
         contains: none
+        stylesheets:
+            - commerce.css
         attributes:
             url:
                 type: url
@@ -7644,6 +8243,13 @@ tags:
         in_default_set: true
         contains: block
         schema_type: ContactPoint
+        schema_properties:
+            email: email
+            hoursAvailable: hours
+            telephone: phone
+            url: url
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -7675,6 +8281,8 @@ tags:
         since: 6.0.15
         icon: bar-chart
         contains: block
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -7704,6 +8312,8 @@ tags:
         since: 6.0.15
         icon: leaf
         contains: inline
+        stylesheets:
+            - commerce.css
         attributes:
             certification:
                 type: text
@@ -7720,6 +8330,8 @@ tags:
         since: 6.0.15
         icon: memory
         contains: block
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -7736,6 +8348,8 @@ tags:
         since: 6.0.15
         icon: calendar-check
         contains: block
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -7763,6 +8377,8 @@ tags:
         since: 6.0.15
         icon: airplane
         contains: inline
+        stylesheets:
+            - commerce.css
         attributes:
             minimum:
                 type: number
@@ -7815,6 +8431,8 @@ tags:
         since: 6.0.15
         icon: receipt
         contains: inline
+        stylesheets:
+            - commerce.css
         attributes:
             info_url:
                 type: url
@@ -7829,6 +8447,8 @@ tags:
         allowed_children:
             - testimonial
             - customer_review
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -7842,6 +8462,8 @@ tags:
         icon: tag
         inline: true
         contains: none
+        stylesheets:
+            - commerce.css
         attributes:
             materials:
                 type: text
@@ -7855,6 +8477,8 @@ tags:
         since: 6.0.15
         icon: briefcase
         contains: block
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -7880,6 +8504,8 @@ tags:
         since: 6.0.15
         icon: arrow-left-right
         contains: block
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -7944,6 +8570,13 @@ tags:
         icon: airplane
         contains: block
         schema_type: Trip
+        schema_properties:
+            description: '@content'
+            image: image
+            name: destination
+            url: url
+        stylesheets:
+            - commerce.css
         attributes:
             destination:
                 type: text
@@ -8022,6 +8655,8 @@ tags:
         since: 6.0.15
         icon: hourglass
         contains: block
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -8054,6 +8689,8 @@ tags:
         icon: patch-check
         in_default_set: true
         contains: none
+        stylesheets:
+            - commerce.css
         attributes:
             kind:
                 type: select
@@ -8084,6 +8721,8 @@ tags:
         icon: shield-check
         in_default_set: true
         contains: block
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -8096,6 +8735,8 @@ tags:
         since: 6.0.15
         icon: box-seam
         contains: block
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -8110,6 +8751,8 @@ tags:
         inline: true
         in_default_set: true
         contains: none
+        stylesheets:
+            - commerce.css
         attributes:
             price:
                 type: number
@@ -8173,6 +8816,10 @@ tags:
         icon: calculator
         contains: block
         interactive: true
+        javascript:
+            - exp-calculator.js
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -8233,6 +8880,8 @@ tags:
         since: 6.0.15
         icon: envelope-x
         contains: inline
+        stylesheets:
+            - commerce.css
         attributes:
             url:
                 type: url
@@ -8249,6 +8898,8 @@ tags:
         since: 6.0.15
         icon: arrow-up-circle
         contains: block
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -8315,6 +8966,8 @@ tags:
         icon: link
         inline: true
         contains: inline
+        stylesheets:
+            - commerce.css
         attributes:
             url:
                 type: url
@@ -8342,6 +8995,8 @@ tags:
         since: 6.0.15
         icon: lightbulb
         contains: block
+        stylesheets:
+            - commerce.css
         attributes:
             headline:
                 type: text
@@ -8377,6 +9032,8 @@ tags:
         inline: true
         in_default_set: true
         contains: none
+        stylesheets:
+            - commerce.css
         attributes:
             kind:
                 type: select
@@ -8405,6 +9062,8 @@ tags:
         icon: patch-check
         inline: true
         contains: none
+        stylesheets:
+            - commerce.css
     voucher_instructions:
         label: 'Voucher instructions'
         description: 'The steps to redeem a voucher or gift card, with its code.'
@@ -8412,6 +9071,10 @@ tags:
         since: 6.0.15
         icon: gift
         contains: block
+        javascript:
+            - exp-copy-text.js
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -8432,6 +9095,8 @@ tags:
         since: 6.0.15
         icon: hourglass-top
         contains: block
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -8461,6 +9126,8 @@ tags:
         since: 6.0.15
         icon: shield
         contains: block
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -8530,6 +9197,8 @@ tags:
         since: 6.0.15
         icon: patch-check
         contains: block
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -8552,6 +9221,13 @@ tags:
         icon: camera-video
         contains: block
         schema_type: Event
+        schema_properties:
+            description: '@content'
+            name: title
+            startDate: date
+            url: url
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -8589,6 +9265,8 @@ tags:
         since: 6.0.15
         icon: recycle
         contains: inline
+        stylesheets:
+            - commerce.css
         attributes:
             info_url:
                 type: url
@@ -8600,6 +9278,8 @@ tags:
         since: 6.0.15
         icon: bar-chart-steps
         contains: block
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -8648,6 +9328,8 @@ tags:
         since: 6.0.15
         icon: trophy
         contains: block
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
@@ -8668,6 +9350,8 @@ tags:
         since: 6.0.15
         icon: hammer
         contains: block
+        stylesheets:
+            - commerce.css
         attributes:
             title:
                 type: text
