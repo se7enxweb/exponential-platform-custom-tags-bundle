@@ -11,8 +11,15 @@ tags:
         interactive: true
         consent: embed
         schema_type: AudioObject
+        schema_properties:
+            description: '@content'
+            embedUrl: '@frame'
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -43,6 +50,11 @@ tags:
         icon: file-earmark-music
         contains: none
         schema_type: MusicRecording
+        schema_properties:
+            byArtist: artist
+            name: title
+        stylesheets:
+            - media.css
         attributes:
             title:
                 type: text
@@ -76,6 +88,11 @@ tags:
         allowed_children:
             - album_track
         schema_type: MusicAlbum
+        schema_properties:
+            byArtist: artist
+            name: title
+        stylesheets:
+            - media.css
         attributes:
             title:
                 type: text
@@ -104,8 +121,13 @@ tags:
         interactive: true
         consent: embed
         schema_type: Map
+        schema_properties:
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -135,6 +157,8 @@ tags:
         since: 6.0.15
         icon: eye
         contains: none
+        stylesheets:
+            - media.css
         attributes:
             image:
                 type: image
@@ -153,6 +177,10 @@ tags:
         icon: toggle-off
         contains: none
         interactive: true
+        javascript:
+            - exp-media-audio.js
+        stylesheets:
+            - media.css
         attributes:
             file:
                 type: node
@@ -170,6 +198,8 @@ tags:
         since: 6.0.15
         icon: list-task
         contains: none
+        stylesheets:
+            - media.css
         attributes:
             image:
                 type: image
@@ -194,8 +224,15 @@ tags:
         interactive: true
         consent: embed
         schema_type: VideoObject
+        schema_properties:
+            description: '@content'
+            embedUrl: '@frame'
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -228,8 +265,15 @@ tags:
         interactive: true
         consent: embed
         schema_type: AudioObject
+        schema_properties:
+            description: '@content'
+            embedUrl: '@frame'
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -262,8 +306,15 @@ tags:
         interactive: true
         consent: embed
         schema_type: AudioObject
+        schema_properties:
+            description: '@content'
+            embedUrl: '@frame'
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -296,8 +347,13 @@ tags:
         interactive: true
         consent: embed
         schema_type: Map
+        schema_properties:
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -330,8 +386,13 @@ tags:
         interactive: true
         consent: embed
         schema_type: Map
+        schema_properties:
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -364,8 +425,15 @@ tags:
         interactive: true
         consent: embed
         schema_type: AudioObject
+        schema_properties:
+            description: '@content'
+            embedUrl: '@frame'
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -396,6 +464,14 @@ tags:
         icon: brush
         contains: block
         schema_type: VisualArtwork
+        schema_properties:
+            artMedium: medium
+            artist: artist
+            dateCreated: year
+            description: '@content'
+            name: title
+        stylesheets:
+            - media.css
         attributes:
             image:
                 type: image
@@ -437,8 +513,13 @@ tags:
         interactive: true
         consent: embed
         schema_type: SoftwareSourceCode
+        schema_properties:
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -470,6 +551,11 @@ tags:
         in_default_set: true
         contains: block
         schema_type: AudioObject
+        schema_properties:
+            description: '@content'
+            name: title
+        stylesheets:
+            - media.css
         attributes:
             file:
                 type: node
@@ -491,6 +577,10 @@ tags:
         icon: file-diff
         contains: none
         interactive: true
+        javascript:
+            - exp-media-sync.js
+        stylesheets:
+            - media.css
         attributes:
             a:
                 type: node
@@ -524,6 +614,12 @@ tags:
         contains: none
         interactive: true
         schema_type: VideoObject
+        schema_properties:
+            name: title
+        javascript:
+            - exp-media-playlist.js
+        stylesheets:
+            - media.css
         attributes:
             file:
                 type: node
@@ -553,6 +649,12 @@ tags:
         contains: none
         interactive: true
         schema_type: MusicPlaylist
+        schema_properties:
+            name: title
+        javascript:
+            - exp-media-playlist.js
+        stylesheets:
+            - media.css
         attributes:
             folder:
                 type: node
@@ -576,6 +678,13 @@ tags:
         icon: book
         contains: block
         schema_type: Audiobook
+        schema_properties:
+            author: author
+            description: '@content'
+            name: title
+            readBy: narrator
+        stylesheets:
+            - media.css
         attributes:
             title:
                 type: text
@@ -612,8 +721,15 @@ tags:
         interactive: true
         consent: embed
         schema_type: AudioObject
+        schema_properties:
+            description: '@content'
+            embedUrl: '@frame'
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -646,8 +762,15 @@ tags:
         interactive: true
         consent: embed
         schema_type: AudioObject
+        schema_properties:
+            description: '@content'
+            embedUrl: '@frame'
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -680,8 +803,15 @@ tags:
         interactive: true
         consent: embed
         schema_type: AudioObject
+        schema_properties:
+            description: '@content'
+            embedUrl: '@frame'
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -714,8 +844,15 @@ tags:
         interactive: true
         consent: embed
         schema_type: AudioObject
+        schema_properties:
+            description: '@content'
+            embedUrl: '@frame'
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -746,6 +883,8 @@ tags:
         icon: person-circle
         inline: true
         contains: none
+        stylesheets:
+            - media.css
         attributes:
             image:
                 type: image
@@ -773,8 +912,15 @@ tags:
         interactive: true
         consent: embed
         schema_type: AudioObject
+        schema_properties:
+            description: '@content'
+            embedUrl: '@frame'
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -807,8 +953,13 @@ tags:
         interactive: true
         consent: embed
         schema_type: SocialMediaPosting
+        schema_properties:
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -841,8 +992,15 @@ tags:
         interactive: true
         consent: embed
         schema_type: VideoObject
+        schema_properties:
+            description: '@content'
+            embedUrl: '@frame'
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -875,8 +1033,13 @@ tags:
         interactive: true
         consent: embed
         schema_type: SocialMediaPosting
+        schema_properties:
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -909,8 +1072,13 @@ tags:
         interactive: true
         consent: embed
         schema_type: DigitalDocument
+        schema_properties:
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -943,8 +1111,15 @@ tags:
         interactive: true
         consent: embed
         schema_type: VideoObject
+        schema_properties:
+            description: '@content'
+            embedUrl: '@frame'
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -977,8 +1152,15 @@ tags:
         interactive: true
         consent: embed
         schema_type: VideoObject
+        schema_properties:
+            description: '@content'
+            embedUrl: '@frame'
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -1011,8 +1193,15 @@ tags:
         interactive: true
         consent: embed
         schema_type: AudioObject
+        schema_properties:
+            description: '@content'
+            embedUrl: '@frame'
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -1045,8 +1234,13 @@ tags:
         interactive: true
         consent: embed
         schema_type: DigitalDocument
+        schema_properties:
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -1079,8 +1273,13 @@ tags:
         interactive: true
         consent: embed
         schema_type: PresentationDigitalDocument
+        schema_properties:
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -1113,8 +1312,15 @@ tags:
         interactive: true
         consent: embed
         schema_type: AudioObject
+        schema_properties:
+            description: '@content'
+            embedUrl: '@frame'
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -1144,6 +1350,8 @@ tags:
         since: 6.0.15
         icon: journal-text
         contains: text
+        stylesheets:
+            - media.css
         attributes:
             title:
                 type: text
@@ -1169,8 +1377,15 @@ tags:
         interactive: true
         consent: embed
         schema_type: VideoObject
+        schema_properties:
+            description: '@content'
+            embedUrl: '@frame'
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -1203,8 +1418,13 @@ tags:
         interactive: true
         consent: embed
         schema_type: CreativeWork
+        schema_properties:
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -1237,8 +1457,13 @@ tags:
         interactive: true
         consent: embed
         schema_type: DigitalDocument
+        schema_properties:
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -1271,8 +1496,13 @@ tags:
         interactive: true
         consent: embed
         schema_type: SoftwareSourceCode
+        schema_properties:
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -1305,8 +1535,13 @@ tags:
         interactive: true
         consent: embed
         schema_type: SoftwareSourceCode
+        schema_properties:
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -1338,6 +1573,10 @@ tags:
         inline: true
         contains: none
         interactive: true
+        javascript:
+            - exp-media-swatch.js
+        stylesheets:
+            - media.css
         attributes:
             value:
                 type: text
@@ -1358,6 +1597,10 @@ tags:
         icon: collection
         contains: block
         schema_type: ComicStory
+        schema_properties:
+            name: title
+        stylesheets:
+            - media.css
         attributes:
             folder:
                 type: node
@@ -1393,8 +1636,15 @@ tags:
         interactive: true
         consent: embed
         schema_type: VideoObject
+        schema_properties:
+            description: '@content'
+            embedUrl: '@frame'
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -1425,6 +1675,10 @@ tags:
         icon: search
         contains: inline
         interactive: true
+        javascript:
+            - exp-media-panorama.js
+        stylesheets:
+            - media.css
         attributes:
             image:
                 type: image
@@ -1453,8 +1707,15 @@ tags:
         interactive: true
         consent: embed
         schema_type: AudioObject
+        schema_properties:
+            description: '@content'
+            embedUrl: '@frame'
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -1487,8 +1748,15 @@ tags:
         interactive: true
         consent: embed
         schema_type: VideoObject
+        schema_properties:
+            description: '@content'
+            embedUrl: '@frame'
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -1521,8 +1789,13 @@ tags:
         interactive: true
         consent: embed
         schema_type: DigitalDocument
+        schema_properties:
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -1555,8 +1828,13 @@ tags:
         interactive: true
         consent: embed
         schema_type: DigitalDocument
+        schema_properties:
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -1589,8 +1867,13 @@ tags:
         interactive: true
         consent: embed
         schema_type: CreativeWork
+        schema_properties:
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -1623,8 +1906,15 @@ tags:
         interactive: true
         consent: embed
         schema_type: VideoObject
+        schema_properties:
+            description: '@content'
+            embedUrl: '@frame'
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -1657,8 +1947,13 @@ tags:
         interactive: true
         consent: embed
         schema_type: SocialMediaPosting
+        schema_properties:
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -1691,8 +1986,13 @@ tags:
         interactive: true
         consent: embed
         schema_type: SocialMediaPosting
+        schema_properties:
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -1725,8 +2025,15 @@ tags:
         interactive: true
         consent: embed
         schema_type: VideoObject
+        schema_properties:
+            description: '@content'
+            embedUrl: '@frame'
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -1759,8 +2066,13 @@ tags:
         interactive: true
         consent: embed
         schema_type: Map
+        schema_properties:
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -1793,8 +2105,13 @@ tags:
         interactive: true
         consent: embed
         schema_type: CreativeWork
+        schema_properties:
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -1826,6 +2143,11 @@ tags:
         in_default_set: true
         contains: inline
         schema_type: ImageObject
+        schema_properties:
+            caption: '@content'
+            creditText: credit
+        stylesheets:
+            - media.css
         attributes:
             image:
                 type: image
@@ -1885,6 +2207,10 @@ tags:
         in_default_set: true
         contains: none
         schema_type: DigitalDocument
+        schema_properties:
+            name: label
+        stylesheets:
+            - media.css
         attributes:
             file:
                 type: node
@@ -1905,6 +2231,8 @@ tags:
         since: 6.0.15
         icon: files
         contains: none
+        stylesheets:
+            - media.css
         attributes:
             folder:
                 type: node
@@ -1938,6 +2266,14 @@ tags:
         icon: film
         contains: block
         schema_type: ScreeningEvent
+        schema_properties:
+            description: '@content'
+            location: venue
+            name: title
+            startDate: date
+            url: url
+        stylesheets:
+            - media.css
         attributes:
             title:
                 type: text
@@ -1979,8 +2315,13 @@ tags:
         interactive: true
         consent: embed
         schema_type: SocialMediaPosting
+        schema_properties:
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -2011,6 +2352,10 @@ tags:
         icon: book
         contains: none
         interactive: true
+        javascript:
+            - exp-media-slider.js
+        stylesheets:
+            - media.css
         attributes:
             folder:
                 type: node
@@ -2037,6 +2382,8 @@ tags:
         since: 6.0.15
         icon: input-cursor-text
         contains: none
+        stylesheets:
+            - media.css
         attributes:
             font:
                 type: select
@@ -2066,8 +2413,15 @@ tags:
         interactive: true
         consent: embed
         schema_type: AudioObject
+        schema_properties:
+            description: '@content'
+            embedUrl: '@frame'
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -2100,8 +2454,13 @@ tags:
         interactive: true
         consent: embed
         schema_type: PresentationDigitalDocument
+        schema_properties:
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -2134,8 +2493,13 @@ tags:
         interactive: true
         consent: embed
         schema_type: CreativeWork
+        schema_properties:
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -2168,8 +2532,13 @@ tags:
         interactive: true
         consent: embed
         schema_type: CreativeWork
+        schema_properties:
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -2202,8 +2571,13 @@ tags:
         interactive: true
         consent: embed
         schema_type: SocialMediaPosting
+        schema_properties:
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -2234,6 +2608,10 @@ tags:
         icon: play-fill
         contains: inline
         interactive: true
+        javascript:
+            - exp-media-motion.js
+        stylesheets:
+            - media.css
         attributes:
             image:
                 type: image
@@ -2257,8 +2635,13 @@ tags:
         interactive: true
         consent: embed
         schema_type: SocialMediaPosting
+        schema_properties:
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -2291,8 +2674,13 @@ tags:
         interactive: true
         consent: embed
         schema_type: DigitalDocument
+        schema_properties:
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -2325,8 +2713,15 @@ tags:
         interactive: true
         consent: embed
         schema_type: VideoObject
+        schema_properties:
+            description: '@content'
+            embedUrl: '@frame'
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -2359,8 +2754,13 @@ tags:
         interactive: true
         consent: embed
         schema_type: DigitalDocument
+        schema_properties:
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -2393,8 +2793,13 @@ tags:
         interactive: true
         consent: embed
         schema_type: Map
+        schema_properties:
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -2427,8 +2832,13 @@ tags:
         interactive: true
         consent: embed
         schema_type: PresentationDigitalDocument
+        schema_properties:
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -2458,6 +2868,8 @@ tags:
         since: 6.0.15
         icon: text-paragraph
         contains: text
+        stylesheets:
+            - media.css
         attributes:
             title:
                 type: text
@@ -2487,8 +2899,15 @@ tags:
         interactive: true
         consent: embed
         schema_type: VideoObject
+        schema_properties:
+            description: '@content'
+            embedUrl: '@frame'
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -2521,8 +2940,13 @@ tags:
         interactive: true
         consent: embed
         schema_type: CreativeWork
+        schema_properties:
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -2555,8 +2979,13 @@ tags:
         interactive: true
         consent: embed
         schema_type: DigitalDocument
+        schema_properties:
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -2588,6 +3017,8 @@ tags:
         inline: true
         in_default_set: true
         contains: none
+        stylesheets:
+            - media.css
         attributes:
             name:
                 type: text
@@ -2619,6 +3050,8 @@ tags:
         icon: card-image
         inline: true
         contains: none
+        stylesheets:
+            - media.css
         attributes:
             image:
                 type: image
@@ -2639,6 +3072,8 @@ tags:
         consent: frame
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             url:
                 type: url
@@ -2664,8 +3099,15 @@ tags:
         interactive: true
         consent: embed
         schema_type: AudioObject
+        schema_properties:
+            description: '@content'
+            embedUrl: '@frame'
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -2698,8 +3140,13 @@ tags:
         interactive: true
         consent: embed
         schema_type: DigitalDocument
+        schema_properties:
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -2732,6 +3179,12 @@ tags:
         contains: none
         interactive: true
         schema_type: ImageGallery
+        schema_properties:
+            name: title
+        javascript:
+            - exp-media-slider.js
+        stylesheets:
+            - media.css
         attributes:
             folder:
                 type: node
@@ -2770,6 +3223,10 @@ tags:
         in_default_set: true
         contains: inline
         interactive: true
+        javascript:
+            - exp-image-compare.js
+        stylesheets:
+            - media.css
         attributes:
             before:
                 type: image
@@ -2809,6 +3266,8 @@ tags:
         since: 6.0.15
         icon: download
         contains: inline
+        stylesheets:
+            - media.css
         attributes:
             image:
                 type: image
@@ -2841,6 +3300,12 @@ tags:
         contains: block
         interactive: true
         schema_type: ImageGallery
+        schema_properties:
+            name: title
+        javascript:
+            - exp-media-lightbox.js
+        stylesheets:
+            - media.css
         attributes:
             folder:
                 type: node
@@ -2888,6 +3353,8 @@ tags:
         since: 6.0.15
         icon: plus-lg
         contains: block
+        stylesheets:
+            - media.css
         attributes:
             x:
                 type: number
@@ -2921,6 +3388,10 @@ tags:
         allowed_children:
             - image_hotspot
         interactive: true
+        javascript:
+            - exp-image-hotspots.js
+        stylesheets:
+            - media.css
         attributes:
             image:
                 type: image
@@ -2942,6 +3413,10 @@ tags:
         icon: arrow-repeat
         contains: inline
         interactive: true
+        javascript:
+            - exp-media-swap.js
+        stylesheets:
+            - media.css
         attributes:
             image:
                 type: image
@@ -2964,6 +3439,8 @@ tags:
         icon: shield-check
         inline: true
         contains: none
+        stylesheets:
+            - media.css
         attributes:
             license:
                 type: select
@@ -2991,6 +3468,8 @@ tags:
         since: 6.0.15
         icon: collection
         contains: none
+        stylesheets:
+            - media.css
         attributes:
             folder:
                 type: node
@@ -3017,6 +3496,10 @@ tags:
         icon: arrow-repeat
         contains: none
         interactive: true
+        javascript:
+            - exp-media-scrub.js
+        stylesheets:
+            - media.css
         attributes:
             folder:
                 type: node
@@ -3041,6 +3524,10 @@ tags:
         icon: clock-history
         contains: none
         interactive: true
+        javascript:
+            - exp-media-scrub.js
+        stylesheets:
+            - media.css
         attributes:
             folder:
                 type: node
@@ -3069,6 +3556,10 @@ tags:
         icon: search
         contains: inline
         interactive: true
+        javascript:
+            - exp-image-zoom.js
+        stylesheets:
+            - media.css
         attributes:
             image:
                 type: image
@@ -3094,8 +3585,13 @@ tags:
         interactive: true
         consent: embed
         schema_type: SocialMediaPosting
+        schema_properties:
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -3127,6 +3623,11 @@ tags:
         in_default_set: true
         contains: block
         schema_type: ImageObject
+        schema_properties:
+            description: '@content'
+            name: title
+        stylesheets:
+            - media.css
         attributes:
             image:
                 type: image
@@ -3152,8 +3653,13 @@ tags:
         interactive: true
         consent: embed
         schema_type: SocialMediaPosting
+        schema_properties:
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -3186,8 +3692,15 @@ tags:
         interactive: true
         consent: embed
         schema_type: VideoObject
+        schema_properties:
+            description: '@content'
+            embedUrl: '@frame'
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -3220,8 +3733,13 @@ tags:
         interactive: true
         consent: embed
         schema_type: DigitalDocument
+        schema_properties:
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -3254,8 +3772,13 @@ tags:
         interactive: true
         consent: embed
         schema_type: SoftwareSourceCode
+        schema_properties:
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -3288,8 +3811,13 @@ tags:
         interactive: true
         consent: embed
         schema_type: SoftwareSourceCode
+        schema_properties:
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -3322,8 +3850,15 @@ tags:
         interactive: true
         consent: embed
         schema_type: VideoObject
+        schema_properties:
+            description: '@content'
+            embedUrl: '@frame'
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -3356,8 +3891,15 @@ tags:
         interactive: true
         consent: embed
         schema_type: VideoObject
+        schema_properties:
+            description: '@content'
+            embedUrl: '@frame'
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -3390,8 +3932,15 @@ tags:
         interactive: true
         consent: embed
         schema_type: VideoObject
+        schema_properties:
+            description: '@content'
+            embedUrl: '@frame'
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -3424,8 +3973,15 @@ tags:
         interactive: true
         consent: embed
         schema_type: VideoObject
+        schema_properties:
+            description: '@content'
+            embedUrl: '@frame'
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -3458,8 +4014,13 @@ tags:
         interactive: true
         consent: embed
         schema_type: Map
+        schema_properties:
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -3492,8 +4053,13 @@ tags:
         interactive: true
         consent: embed
         schema_type: CreativeWork
+        schema_properties:
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -3526,8 +4092,13 @@ tags:
         interactive: true
         consent: embed
         schema_type: CreativeWork
+        schema_properties:
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -3560,8 +4131,15 @@ tags:
         interactive: true
         consent: embed
         schema_type: AudioObject
+        schema_properties:
+            description: '@content'
+            embedUrl: '@frame'
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -3594,6 +4172,12 @@ tags:
         contains: inline
         interactive: true
         schema_type: ImageObject
+        schema_properties:
+            caption: '@content'
+        javascript:
+            - exp-media-lightbox.js
+        stylesheets:
+            - media.css
         attributes:
             image:
                 type: image
@@ -3631,8 +4215,13 @@ tags:
         interactive: true
         consent: embed
         schema_type: SocialMediaPosting
+        schema_properties:
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -3663,6 +4252,11 @@ tags:
         icon: building
         contains: none
         schema_type: Organization
+        schema_properties:
+            name: name
+            url: link
+        stylesheets:
+            - media.css
         attributes:
             image:
                 type: image
@@ -3692,6 +4286,10 @@ tags:
         icon: building
         contains: none
         interactive: true
+        javascript:
+            - exp-media-motion.js
+        stylesheets:
+            - media.css
         attributes:
             folder:
                 type: node
@@ -3735,8 +4333,15 @@ tags:
         interactive: true
         consent: embed
         schema_type: VideoObject
+        schema_properties:
+            description: '@content'
+            embedUrl: '@frame'
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -3769,8 +4374,13 @@ tags:
         interactive: true
         consent: embed
         schema_type: CreativeWork
+        schema_properties:
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -3803,8 +4413,13 @@ tags:
         interactive: true
         consent: embed
         schema_type: CreativeWork
+        schema_properties:
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -3835,6 +4450,12 @@ tags:
         icon: journal-text
         contains: block
         schema_type: MusicComposition
+        schema_properties:
+            composer: composer
+            lyricist: lyricist
+            name: title
+        stylesheets:
+            - media.css
         attributes:
             title:
                 type: text
@@ -3860,8 +4481,13 @@ tags:
         interactive: true
         consent: map
         schema_type: Place
+        schema_properties:
+            hasMap: '@link'
+            name: title
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             latitude:
                 type: number
@@ -3913,6 +4539,8 @@ tags:
         consent: route
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             from:
                 type: text
@@ -3951,8 +4579,13 @@ tags:
         interactive: true
         consent: embed
         schema_type: Map
+        schema_properties:
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -3985,8 +4618,13 @@ tags:
         interactive: true
         consent: embed
         schema_type: SocialMediaPosting
+        schema_properties:
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -4019,8 +4657,13 @@ tags:
         interactive: true
         consent: embed
         schema_type: CreativeWork
+        schema_properties:
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -4050,6 +4693,8 @@ tags:
         since: 6.0.15
         icon: people
         contains: block
+        stylesheets:
+            - media.css
         attributes:
             title:
                 type: text
@@ -4064,6 +4709,10 @@ tags:
         inline: true
         contains: text
         interactive: true
+        javascript:
+            - exp-media-time.js
+        stylesheets:
+            - media.css
         attributes:
             time:
                 type: number
@@ -4087,8 +4736,15 @@ tags:
         interactive: true
         consent: embed
         schema_type: AudioObject
+        schema_properties:
+            description: '@content'
+            embedUrl: '@frame'
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -4121,8 +4777,13 @@ tags:
         interactive: true
         consent: embed
         schema_type: CreativeWork
+        schema_properties:
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -4155,8 +4816,15 @@ tags:
         interactive: true
         consent: embed
         schema_type: AudioObject
+        schema_properties:
+            description: '@content'
+            embedUrl: '@frame'
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -4189,8 +4857,13 @@ tags:
         interactive: true
         consent: embed
         schema_type: CreativeWork
+        schema_properties:
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -4220,6 +4893,8 @@ tags:
         since: 6.0.15
         icon: grip-vertical
         contains: block
+        stylesheets:
+            - media.css
         attributes:
             title:
                 type: text
@@ -4243,8 +4918,15 @@ tags:
         interactive: true
         consent: embed
         schema_type: VideoObject
+        schema_properties:
+            description: '@content'
+            embedUrl: '@frame'
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -4277,8 +4959,15 @@ tags:
         interactive: true
         consent: embed
         schema_type: VideoObject
+        schema_properties:
+            description: '@content'
+            embedUrl: '@frame'
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -4311,8 +5000,15 @@ tags:
         interactive: true
         consent: embed
         schema_type: VideoObject
+        schema_properties:
+            description: '@content'
+            embedUrl: '@frame'
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -4345,8 +5041,15 @@ tags:
         interactive: true
         consent: embed
         schema_type: VideoObject
+        schema_properties:
+            description: '@content'
+            embedUrl: '@frame'
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -4379,8 +5082,15 @@ tags:
         interactive: true
         consent: embed
         schema_type: AudioObject
+        schema_properties:
+            description: '@content'
+            embedUrl: '@frame'
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -4413,8 +5123,13 @@ tags:
         interactive: true
         consent: embed
         schema_type: DigitalDocument
+        schema_properties:
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -4447,8 +5162,13 @@ tags:
         interactive: true
         consent: embed
         schema_type: CreativeWork
+        schema_properties:
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -4481,8 +5201,13 @@ tags:
         interactive: true
         consent: embed
         schema_type: SoftwareSourceCode
+        schema_properties:
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -4514,6 +5239,8 @@ tags:
         contains: inline
         allowed_children:
             - color_swatch
+        stylesheets:
+            - media.css
         attributes:
             title:
                 type: text
@@ -4528,6 +5255,12 @@ tags:
         contains: inline
         interactive: true
         schema_type: ImageObject
+        schema_properties:
+            caption: '@content'
+        javascript:
+            - exp-media-panorama.js
+        stylesheets:
+            - media.css
         attributes:
             image:
                 type: image
@@ -4554,6 +5287,10 @@ tags:
         in_default_set: true
         contains: none
         schema_type: DigitalDocument
+        schema_properties:
+            name: title
+        stylesheets:
+            - media.css
         attributes:
             file:
                 type: node
@@ -4587,8 +5324,15 @@ tags:
         interactive: true
         consent: embed
         schema_type: VideoObject
+        schema_properties:
+            description: '@content'
+            embedUrl: '@frame'
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -4621,8 +5365,13 @@ tags:
         interactive: true
         consent: embed
         schema_type: CreativeWork
+        schema_properties:
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -4653,6 +5402,8 @@ tags:
         icon: person-badge
         inline: true
         contains: none
+        stylesheets:
+            - media.css
         attributes:
             name:
                 type: text
@@ -4674,6 +5425,10 @@ tags:
         icon: journal-richtext
         contains: block
         schema_type: ImageGallery
+        schema_properties:
+            name: title
+        stylesheets:
+            - media.css
         attributes:
             folder:
                 type: node
@@ -4696,6 +5451,8 @@ tags:
         since: 6.0.15
         icon: info-circle
         contains: none
+        stylesheets:
+            - media.css
         attributes:
             camera:
                 type: text
@@ -4732,8 +5489,13 @@ tags:
         interactive: true
         consent: embed
         schema_type: PresentationDigitalDocument
+        schema_properties:
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -4766,8 +5528,13 @@ tags:
         interactive: true
         consent: embed
         schema_type: SocialMediaPosting
+        schema_properties:
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -4800,8 +5567,13 @@ tags:
         interactive: true
         consent: embed
         schema_type: PresentationDigitalDocument
+        schema_properties:
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -4834,8 +5606,13 @@ tags:
         interactive: true
         consent: embed
         schema_type: SocialMediaPosting
+        schema_properties:
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -4868,8 +5645,15 @@ tags:
         interactive: true
         consent: embed
         schema_type: AudioObject
+        schema_properties:
+            description: '@content'
+            embedUrl: '@frame'
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -4901,6 +5685,13 @@ tags:
         in_default_set: true
         contains: block
         schema_type: PodcastEpisode
+        schema_properties:
+            datePublished: date
+            description: '@content'
+            episodeNumber: episode
+            name: title
+        stylesheets:
+            - media.css
         attributes:
             file:
                 type: node
@@ -4946,6 +5737,8 @@ tags:
         since: 6.0.15
         icon: list-ul
         contains: none
+        stylesheets:
+            - media.css
         attributes:
             folder:
                 type: node
@@ -4969,6 +5762,13 @@ tags:
         icon: rss
         contains: block
         schema_type: PodcastSeries
+        schema_properties:
+            author: author
+            description: '@content'
+            name: title
+            webFeed: feed
+        stylesheets:
+            - media.css
         attributes:
             title:
                 type: text
@@ -4994,6 +5794,8 @@ tags:
         since: 6.0.15
         icon: rss
         contains: none
+        stylesheets:
+            - media.css
         attributes:
             feed:
                 type: url
@@ -5030,8 +5832,13 @@ tags:
         interactive: true
         consent: embed
         schema_type: CreativeWork
+        schema_properties:
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -5064,8 +5871,13 @@ tags:
         interactive: true
         consent: embed
         schema_type: PresentationDigitalDocument
+        schema_properties:
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -5097,6 +5909,10 @@ tags:
         inline: true
         contains: text
         interactive: true
+        javascript:
+            - exp-media-audio.js
+        stylesheets:
+            - media.css
         attributes:
             ipa:
                 type: text
@@ -5120,6 +5936,12 @@ tags:
         contains: none
         interactive: true
         schema_type: RadioStation
+        schema_properties:
+            name: station
+        javascript:
+            - exp-media-audio.js
+        stylesheets:
+            - media.css
         attributes:
             url:
                 type: url
@@ -5140,6 +5962,12 @@ tags:
         icon: megaphone
         contains: block
         schema_type: RadioSeries
+        schema_properties:
+            description: '@content'
+            name: title
+            url: url
+        stylesheets:
+            - media.css
         attributes:
             title:
                 type: text
@@ -5175,6 +6003,10 @@ tags:
         icon: megaphone
         contains: block
         interactive: true
+        javascript:
+            - exp-media-read-aloud.js
+        stylesheets:
+            - media.css
         attributes:
             language:
                 type: text
@@ -5197,8 +6029,15 @@ tags:
         interactive: true
         consent: embed
         schema_type: AudioObject
+        schema_properties:
+            description: '@content'
+            embedUrl: '@frame'
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -5231,8 +6070,13 @@ tags:
         interactive: true
         consent: embed
         schema_type: SocialMediaPosting
+        schema_properties:
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -5263,6 +6107,10 @@ tags:
         icon: phone
         contains: none
         interactive: true
+        javascript:
+            - exp-media-slider.js
+        stylesheets:
+            - media.css
         attributes:
             folder:
                 type: node
@@ -5288,8 +6136,13 @@ tags:
         interactive: true
         consent: embed
         schema_type: SoftwareSourceCode
+        schema_properties:
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -5319,6 +6172,8 @@ tags:
         since: 6.0.15
         icon: phone-flip
         contains: inline
+        stylesheets:
+            - media.css
         attributes:
             image:
                 type: image
@@ -5353,8 +6208,13 @@ tags:
         interactive: true
         consent: embed
         schema_type: Map
+        schema_properties:
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -5387,8 +6247,13 @@ tags:
         interactive: true
         consent: embed
         schema_type: CreativeWork
+        schema_properties:
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -5421,8 +6286,15 @@ tags:
         interactive: true
         consent: embed
         schema_type: AudioObject
+        schema_properties:
+            description: '@content'
+            embedUrl: '@frame'
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -5455,8 +6327,15 @@ tags:
         interactive: true
         consent: embed
         schema_type: VideoObject
+        schema_properties:
+            description: '@content'
+            embedUrl: '@frame'
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -5489,8 +6368,15 @@ tags:
         interactive: true
         consent: embed
         schema_type: VideoObject
+        schema_properties:
+            description: '@content'
+            embedUrl: '@frame'
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -5523,8 +6409,13 @@ tags:
         interactive: true
         consent: embed
         schema_type: SoftwareSourceCode
+        schema_properties:
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -5554,6 +6445,8 @@ tags:
         since: 6.0.15
         icon: laptop
         contains: inline
+        stylesheets:
+            - media.css
         attributes:
             image:
                 type: image
@@ -5587,8 +6480,13 @@ tags:
         interactive: true
         consent: embed
         schema_type: DigitalDocument
+        schema_properties:
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -5621,6 +6519,10 @@ tags:
         allowed_children:
             - scrollytelling_step
         interactive: true
+        javascript:
+            - exp-media-scrolly.js
+        stylesheets:
+            - media.css
         attributes:
             title:
                 type: text
@@ -5640,6 +6542,8 @@ tags:
         since: 6.0.15
         icon: image
         contains: block
+        stylesheets:
+            - media.css
         attributes:
             image:
                 type: image
@@ -5656,6 +6560,8 @@ tags:
         since: 6.0.15
         icon: eye-slash
         contains: block
+        stylesheets:
+            - media.css
         attributes:
             warning:
                 type: text
@@ -5670,6 +6576,8 @@ tags:
         since: 6.0.15
         icon: list-task
         contains: block
+        stylesheets:
+            - media.css
         attributes:
             artist:
                 type: text
@@ -5693,8 +6601,13 @@ tags:
         interactive: true
         consent: embed
         schema_type: SoftwareSourceCode
+        schema_properties:
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -5725,6 +6638,12 @@ tags:
         icon: file-earmark-music
         contains: block
         schema_type: MusicComposition
+        schema_properties:
+            composer: composer
+            musicalKey: key
+            name: title
+        stylesheets:
+            - media.css
         attributes:
             title:
                 type: text
@@ -5758,6 +6677,12 @@ tags:
         contains: none
         interactive: true
         schema_type: VideoObject
+        schema_properties:
+            name: title
+        javascript:
+            - exp-media-sync.js
+        stylesheets:
+            - media.css
         attributes:
             file:
                 type: node
@@ -5793,8 +6718,15 @@ tags:
         interactive: true
         consent: embed
         schema_type: AudioObject
+        schema_properties:
+            description: '@content'
+            embedUrl: '@frame'
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -5827,8 +6759,13 @@ tags:
         interactive: true
         consent: embed
         schema_type: CreativeWork
+        schema_properties:
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -5861,8 +6798,13 @@ tags:
         interactive: true
         consent: embed
         schema_type: PresentationDigitalDocument
+        schema_properties:
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -5894,6 +6836,12 @@ tags:
         contains: none
         interactive: true
         schema_type: PresentationDigitalDocument
+        schema_properties:
+            name: title
+        javascript:
+            - exp-media-slider.js
+        stylesheets:
+            - media.css
         attributes:
             folder:
                 type: node
@@ -5915,6 +6863,13 @@ tags:
         icon: chat-left-text
         contains: block
         schema_type: SocialMediaPosting
+        schema_properties:
+            articleBody: '@content'
+            author: author
+            datePublished: date
+            url: url
+        stylesheets:
+            - media.css
         attributes:
             url:
                 type: url
@@ -5946,6 +6901,10 @@ tags:
         inline: true
         contains: text
         interactive: true
+        javascript:
+            - exp-media-audio.js
+        stylesheets:
+            - media.css
         attributes:
             file:
                 type: node
@@ -5964,6 +6923,10 @@ tags:
         icon: grip-vertical
         contains: none
         interactive: true
+        javascript:
+            - exp-media-audio.js
+        stylesheets:
+            - media.css
         attributes:
             folder:
                 type: node
@@ -5989,8 +6952,15 @@ tags:
         interactive: true
         consent: embed
         schema_type: AudioObject
+        schema_properties:
+            description: '@content'
+            embedUrl: '@frame'
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -6023,8 +6993,13 @@ tags:
         interactive: true
         consent: embed
         schema_type: PresentationDigitalDocument
+        schema_properties:
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -6057,8 +7032,13 @@ tags:
         interactive: true
         consent: embed
         schema_type: CreativeWork
+        schema_properties:
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -6091,8 +7071,15 @@ tags:
         interactive: true
         consent: embed
         schema_type: AudioObject
+        schema_properties:
+            description: '@content'
+            embedUrl: '@frame'
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -6125,8 +7112,15 @@ tags:
         interactive: true
         consent: embed
         schema_type: AudioObject
+        schema_properties:
+            description: '@content'
+            embedUrl: '@frame'
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -6159,8 +7153,15 @@ tags:
         interactive: true
         consent: embed
         schema_type: VideoObject
+        schema_properties:
+            description: '@content'
+            embedUrl: '@frame'
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -6193,8 +7194,13 @@ tags:
         interactive: true
         consent: embed
         schema_type: SoftwareSourceCode
+        schema_properties:
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -6226,6 +7232,10 @@ tags:
         in_default_set: true
         contains: inline
         schema_type: Place
+        schema_properties:
+            name: title
+        stylesheets:
+            - media.css
         attributes:
             image:
                 type: image
@@ -6264,6 +7274,10 @@ tags:
         icon: phone
         contains: none
         interactive: true
+        javascript:
+            - exp-media-slider.js
+        stylesheets:
+            - media.css
         attributes:
             folder:
                 type: node
@@ -6295,8 +7309,15 @@ tags:
         interactive: true
         consent: embed
         schema_type: VideoObject
+        schema_properties:
+            description: '@content'
+            embedUrl: '@frame'
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -6329,8 +7350,15 @@ tags:
         interactive: true
         consent: embed
         schema_type: VideoObject
+        schema_properties:
+            description: '@content'
+            embedUrl: '@frame'
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -6364,6 +7392,8 @@ tags:
         consent: street_view
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             latitude:
                 type: number
@@ -6400,6 +7430,8 @@ tags:
         since: 6.0.15
         icon: brush
         contains: inline
+        stylesheets:
+            - media.css
         attributes:
             file:
                 type: node
@@ -6439,8 +7471,13 @@ tags:
         interactive: true
         consent: embed
         schema_type: PresentationDigitalDocument
+        schema_properties:
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -6473,8 +7510,15 @@ tags:
         interactive: true
         consent: embed
         schema_type: VideoObject
+        schema_properties:
+            description: '@content'
+            embedUrl: '@frame'
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -6507,8 +7551,15 @@ tags:
         interactive: true
         consent: embed
         schema_type: VideoObject
+        schema_properties:
+            description: '@content'
+            embedUrl: '@frame'
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -6541,8 +7592,13 @@ tags:
         interactive: true
         consent: embed
         schema_type: SocialMediaPosting
+        schema_properties:
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -6575,8 +7631,15 @@ tags:
         interactive: true
         consent: embed
         schema_type: VideoObject
+        schema_properties:
+            description: '@content'
+            embedUrl: '@frame'
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -6609,8 +7672,13 @@ tags:
         interactive: true
         consent: embed
         schema_type: SocialMediaPosting
+        schema_properties:
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -6640,6 +7708,8 @@ tags:
         since: 6.0.15
         icon: circle-half
         contains: inline
+        stylesheets:
+            - media.css
         attributes:
             image:
                 type: image
@@ -6683,8 +7753,13 @@ tags:
         interactive: true
         consent: embed
         schema_type: CreativeWork
+        schema_properties:
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -6717,8 +7792,13 @@ tags:
         interactive: true
         consent: embed
         schema_type: SocialMediaPosting
+        schema_properties:
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -6751,8 +7831,15 @@ tags:
         interactive: true
         consent: embed
         schema_type: AudioObject
+        schema_properties:
+            description: '@content'
+            embedUrl: '@frame'
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -6785,8 +7872,15 @@ tags:
         interactive: true
         consent: embed
         schema_type: VideoObject
+        schema_properties:
+            description: '@content'
+            embedUrl: '@frame'
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -6819,8 +7913,13 @@ tags:
         interactive: true
         consent: embed
         schema_type: CreativeWork
+        schema_properties:
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -6853,8 +7952,15 @@ tags:
         interactive: true
         consent: embed
         schema_type: AudioObject
+        schema_properties:
+            description: '@content'
+            embedUrl: '@frame'
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -6887,8 +7993,13 @@ tags:
         interactive: true
         consent: embed
         schema_type: SoftwareSourceCode
+        schema_properties:
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -6921,8 +8032,15 @@ tags:
         interactive: true
         consent: embed
         schema_type: AudioObject
+        schema_properties:
+            description: '@content'
+            embedUrl: '@frame'
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -6955,8 +8073,15 @@ tags:
         interactive: true
         consent: embed
         schema_type: VideoObject
+        schema_properties:
+            description: '@content'
+            embedUrl: '@frame'
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -6989,8 +8114,15 @@ tags:
         interactive: true
         consent: embed
         schema_type: VideoObject
+        schema_properties:
+            description: '@content'
+            embedUrl: '@frame'
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -7023,8 +8155,15 @@ tags:
         interactive: true
         consent: embed
         schema_type: VideoObject
+        schema_properties:
+            description: '@content'
+            embedUrl: '@frame'
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -7057,8 +8196,13 @@ tags:
         interactive: true
         consent: embed
         schema_type: Map
+        schema_properties:
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -7091,8 +8235,13 @@ tags:
         interactive: true
         consent: embed
         schema_type: CreativeWork
+        schema_properties:
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -7123,6 +8272,10 @@ tags:
         icon: film
         contains: block
         interactive: true
+        javascript:
+            - exp-media-motion.js
+        stylesheets:
+            - media.css
         attributes:
             file:
                 type: node
@@ -7141,6 +8294,12 @@ tags:
         contains: none
         interactive: true
         schema_type: VideoObject
+        schema_properties:
+            name: title
+        javascript:
+            - exp-media-time.js
+        stylesheets:
+            - media.css
         attributes:
             file:
                 type: node
@@ -7171,6 +8330,14 @@ tags:
         contains: block
         interactive: true
         schema_type: Clip
+        schema_properties:
+            endOffset: end
+            name: title
+            startOffset: start
+        javascript:
+            - exp-media-time.js
+        stylesheets:
+            - media.css
         attributes:
             file:
                 type: node
@@ -7207,6 +8374,10 @@ tags:
         icon: file-diff
         contains: none
         interactive: true
+        javascript:
+            - exp-media-sync.js
+        stylesheets:
+            - media.css
         attributes:
             before:
                 type: node
@@ -7240,6 +8411,11 @@ tags:
         in_default_set: true
         contains: block
         schema_type: VideoObject
+        schema_properties:
+            description: '@content'
+            name: title
+        stylesheets:
+            - media.css
         attributes:
             file:
                 type: node
@@ -7277,6 +8453,10 @@ tags:
         icon: collection-play
         contains: none
         interactive: true
+        javascript:
+            - exp-media-lightbox.js
+        stylesheets:
+            - media.css
         attributes:
             folder:
                 type: node
@@ -7308,6 +8488,10 @@ tags:
         icon: arrow-repeat
         contains: inline
         interactive: true
+        javascript:
+            - exp-media-motion.js
+        stylesheets:
+            - media.css
         attributes:
             file:
                 type: node
@@ -7333,6 +8517,11 @@ tags:
         interactive: true
         consent: video
         schema_type: VideoObject
+        schema_properties:
+            description: '@content'
+            embedUrl: '@frame'
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
         attributes:
@@ -7360,6 +8549,10 @@ tags:
         icon: collection-play
         contains: none
         interactive: true
+        javascript:
+            - exp-media-playlist.js
+        stylesheets:
+            - media.css
         attributes:
             folder:
                 type: node
@@ -7384,6 +8577,12 @@ tags:
         contains: inline
         interactive: true
         schema_type: VideoObject
+        schema_properties:
+            name: title
+        javascript:
+            - exp-media-lightbox.js
+        stylesheets:
+            - media.css
         attributes:
             file:
                 type: node
@@ -7410,6 +8609,12 @@ tags:
         contains: none
         interactive: true
         schema_type: VideoObject
+        schema_properties:
+            name: title
+        javascript:
+            - exp-media-time.js
+        stylesheets:
+            - media.css
         attributes:
             file:
                 type: node
@@ -7437,8 +8642,15 @@ tags:
         interactive: true
         consent: embed
         schema_type: VideoObject
+        schema_properties:
+            description: '@content'
+            embedUrl: '@frame'
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -7471,8 +8683,15 @@ tags:
         interactive: true
         consent: embed
         schema_type: VideoObject
+        schema_properties:
+            description: '@content'
+            embedUrl: '@frame'
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -7505,8 +8724,15 @@ tags:
         interactive: true
         consent: embed
         schema_type: VideoObject
+        schema_properties:
+            description: '@content'
+            embedUrl: '@frame'
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -7539,8 +8765,15 @@ tags:
         interactive: true
         consent: embed
         schema_type: VideoObject
+        schema_properties:
+            description: '@content'
+            embedUrl: '@frame'
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -7571,6 +8804,14 @@ tags:
         icon: collection-play
         contains: block
         schema_type: MusicRelease
+        schema_properties:
+            catalogNumber: catalog
+            creditedTo: artist
+            description: '@content'
+            name: title
+            recordLabel: publisher
+        stylesheets:
+            - media.css
         attributes:
             title:
                 type: text
@@ -7624,8 +8865,13 @@ tags:
         interactive: true
         consent: embed
         schema_type: PresentationDigitalDocument
+        schema_properties:
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -7658,8 +8904,15 @@ tags:
         interactive: true
         consent: embed
         schema_type: VideoObject
+        schema_properties:
+            description: '@content'
+            embedUrl: '@frame'
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -7692,8 +8945,15 @@ tags:
         interactive: true
         consent: embed
         schema_type: AudioObject
+        schema_properties:
+            description: '@content'
+            embedUrl: '@frame'
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -7724,6 +8984,12 @@ tags:
         icon: chat-left-dots
         contains: block
         schema_type: AudioObject
+        schema_properties:
+            name: speaker
+            transcript: '@content'
+            uploadDate: date
+        stylesheets:
+            - media.css
         attributes:
             file:
                 type: node
@@ -7748,6 +9014,8 @@ tags:
         consent: weather
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             latitude:
                 type: number
@@ -7796,8 +9064,13 @@ tags:
         interactive: true
         consent: embed
         schema_type: CreativeWork
+        schema_properties:
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -7830,8 +9103,13 @@ tags:
         interactive: true
         consent: embed
         schema_type: Map
+        schema_properties:
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -7864,8 +9142,15 @@ tags:
         interactive: true
         consent: embed
         schema_type: VideoObject
+        schema_properties:
+            description: '@content'
+            embedUrl: '@frame'
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -7898,8 +9183,15 @@ tags:
         interactive: true
         consent: embed
         schema_type: VideoObject
+        schema_properties:
+            description: '@content'
+            embedUrl: '@frame'
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -7932,8 +9224,13 @@ tags:
         interactive: true
         consent: embed
         schema_type: SocialMediaPosting
+        schema_properties:
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -7966,8 +9263,15 @@ tags:
         interactive: true
         consent: embed
         schema_type: VideoObject
+        schema_properties:
+            description: '@content'
+            embedUrl: '@frame'
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select
@@ -8000,8 +9304,13 @@ tags:
         interactive: true
         consent: embed
         schema_type: DigitalDocument
+        schema_properties:
+            name: title
+            url: '@link'
         javascript:
             - exp-consent-facade.js
+        stylesheets:
+            - media.css
         attributes:
             provider:
                 type: select

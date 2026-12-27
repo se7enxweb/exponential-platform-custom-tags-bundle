@@ -37,8 +37,10 @@ use Exponential\Platform\CustomTags\Library\Definition;
 use Exponential\Platform\CustomTags\Library\Library;
 use Exponential\Platform\CustomTags\Library\LibraryLoader;
 use Exponential\Platform\CustomTags\Manifest\Manifest;
+use Exponential\Platform\CustomTags\Media\MediaResolver;
 use Exponential\Platform\CustomTags\Parity\Exceptions;
 use Exponential\Platform\CustomTags\Parity\ParityChecker;
+use Exponential\Platform\CustomTags\Translation\LabelTableLoader;
 use Exponential\Platform\CustomTags\Translation\XliffCatalogue;
 use Exponential\Platform\CustomTags\Twig\CustomTagsExtension;
 use Exponential\Platform\CustomTags\Validation\DocumentValidator;
@@ -185,6 +187,21 @@ $extension->load( $container->getExtensionConfig( 'exponential_platform_custom_t
 $check( 'DI-03 services load', $container->hasDefinition( 'Exponential\\Platform\\CustomTags\\Bridge\\RichTextValidator' )
                                && $container->getDefinition( 'Exponential\\Platform\\CustomTags\\Bridge\\RichTextValidator' )->hasTag( Generation::VALIDATOR_TAG ) );
 
+$twigService = $container->getDefinition( 'Exponential\\Platform\\CustomTags\\Twig\\CustomTagsExtension' );
+$calls = array();
+foreach ( $twigService->getMethodCalls() as $call )
+{
+    $calls[] = $call[0];
+}
+$check( 'DI-04 the label table loader, the media resolver and the stylesheet switch are wired',
+        $container->getDefinition( 'Exponential\\Platform\\CustomTags\\Translation\\LabelTableLoader' )->getTag( 'translation.loader' ) === array( array( 'alias' => 'exptable' ) )
+        && $calls === array( 'setStylesheets', 'setMediaResolver' ) && $container->getParameter( 'exponential_platform_custom_tags.stylesheets' ) === true );
+$container->register( 'ibexa.api.service.location', 'stdClass' );
+( new \Exponential\Platform\CustomTags\DependencyInjection\Compiler\MediaServicesPass() )->process( $container );
+$mediaArguments = $container->getDefinition( 'Exponential\\Platform\\CustomTags\\Media\\MediaResolver' )->getArguments();
+$check( 'DI-05 the media resolver gets the repository services the generation has, null for the others',
+        (string)$mediaArguments[0] === 'ibexa.api.service.location' && $mediaArguments[1] === null && $mediaArguments[2] === null );
+
 // --- Document validation -------------------------------------------------------------------------------------
 $docbook = function ( $body )
 {
@@ -223,11 +240,20 @@ foreach ( $results as $result )
     $summary[] = $result['status'] . ' ' . $result['tag'] . ': ' . $result['message'];
 }
 $check( 'PY-01 the library matches the kernel manifest, labels in every language', ParityChecker::passed( $results ), implode( ' | ', $summary ) );
-$check( 'PY-01 both languages shipped', $catalogue->locales() === array( 'de', 'en' ) );
+$tableLocales = LabelTableLoader::locales( $root . '/src/Resources/translations' );
+$check( 'PY-01 English keyed, the other languages as tables (the languages Platform converts to)', $catalogue->locales() === array( 'en' )
+        && count( $tableLocales ) >= 38 && in_array( 'de', $tableLocales, true ) && in_array( 'pt_BR', $tableLocales, true )
+        && $tableLocales === LabelTableLoader::locales( $root . '/src/Resources/translations', 'custom_tags_texts' ), implode( ',', $tableLocales ) );
 $tags = $manifest->tags();
 $drift = $tags;
 $drift['callout']['attributes']['variant']['options'][] = 'loud';
 $driftData = array( 'schema' => Manifest::SCHEMA, 'tags' => $drift );
+$scriptDrift = $tags;
+$scriptDrift['callout']['javascript'] = array( 'customtags/new-behavior.js' );
+$check( 'PY-04 a kernel script the Platform tag does not link, or the bundle does not ship, is reported',
+        !ParityChecker::passed( ( new ParityChecker( new Manifest( array( 'schema' => Manifest::SCHEMA, 'tags' => $scriptDrift ) ), $library ) )->check() )
+        && !ParityChecker::passed( ( new ParityChecker( $manifest, $library, $exceptions, null, $root . '/tests/fixtures' ) )->check() )
+        && ParityChecker::passed( ( new ParityChecker( $manifest, $library, $exceptions, null, $root . '/src/Resources/public' ) )->check() ) );
 $check( 'PY-02 drift is reported', !ParityChecker::passed( ( new ParityChecker( new Manifest( $driftData ), $library ) )->check() ) );
 $trusted = $tags;
 $trusted['callout']['trusted'] = true;
@@ -235,7 +261,8 @@ $check( 'PY-03 a trusted kernel tag fails unless it is an exception', !ParityChe
                                                                     && ParityChecker::passed( ( new ParityChecker( new Manifest( array( 'schema' => Manifest::SCHEMA, 'tags' => $trusted ) ), $library, array( 'callout' => 'raw HTML' ) ) )->check() ) );
 $check( 'PY-04 not a manifest is refused', $throws( function () { new Manifest( array( 'tags' => array() ) ); } ) !== null );
 $scripts = array_map( 'basename', glob( $root . '/src/Resources/public/js/*.js' ) );
-$generator = new DraftGenerator( $manifest, new Library( array() ), array(), Generation::TRANSLATION_PREFIX, $scripts );
+$stylesheets = array_values( array_diff( array_map( 'basename', glob( $root . '/src/Resources/public/css/*.css' ) ), array( 'customtags.css' ) ) );
+$generator = new DraftGenerator( $manifest, new Library( array() ), array(), Generation::TRANSLATION_PREFIX, $scripts, array(), $stylesheets );
 $files = $generator->files();
 $check( 'DR-01 drafts for every kernel tag the library lacks', count( $generator->pending() ) === count( $tags ) && isset( $files['config/library/layout.yaml'], $files['translations/custom_tags.en.xliff'] ) );
 $drafted = array();
@@ -256,7 +283,7 @@ foreach ( LibraryLoader::files( array( $libraryDir ) ) as $file )
 ksort( $drafted );
 ksort( $shipped );
 $check( 'DR-02 the shipped library equals what the generator drafts from the kernel manifest', $drafted == $shipped );
-$check( 'DR-03 nothing pending against the shipped library', ( new DraftGenerator( $manifest, $library, $exceptions, Generation::TRANSLATION_PREFIX, $scripts ) )->files() === array() );
+$check( 'DR-03 nothing pending against the shipped library', ( new DraftGenerator( $manifest, $library, $exceptions, Generation::TRANSLATION_PREFIX, $scripts, array(), $stylesheets ) )->files() === array() );
 $xliff = XliffCatalogue::write( 'de', array( 'b' => 'Zwei & <drei>', 'a' => 'Eins' ) );
 $tmp = sys_get_temp_dir() . '/exp-ct-' . getmypid() . '.xliff';
 file_put_contents( $tmp, $xliff );
@@ -400,6 +427,174 @@ $check( 'UR-03 a location link without a router gives no address', $extension->u
 $check( 'LB-01 option labels: the kernel\'s English label, else the value in words',
         ( new Attribute( 'v', array( 'type' => 'select', 'options' => array( 'info', 'big_one' ), 'option_labels' => array( 'info' => 'Information' ) ) ) )->optionLabel( 'info' ) === 'Information'
         && ( new Attribute( 'v', array( 'type' => 'select', 'options' => array( 'big_one' ) ) ) )->optionLabel( 'big_one' ) === 'Big one' );
+
+// --- Tags ported from the kernel: markup contract, assets, texts ----------------------------------------------
+require_once __DIR__ . '/MarkupSignature.php';
+$fixtureMedia = new class
+{
+    public function fetch( $kind, array $parameters )
+    {
+        $id = isset( $parameters['node_id'] ) ? $parameters['node_id'] : ( isset( $parameters['parent_node_id'] ) ? $parameters['parent_node_id'] : 0 );
+        if ( !is_numeric( $id ) || (int)$id <= 0 )
+        {
+            return null;
+        }
+        switch ( $kind )
+        {
+            case 'image': return MarkupSignature::IMAGE;
+            case 'images': return array_fill( 0, 3, MarkupSignature::IMAGE );
+            case 'file': return MarkupSignature::FILE;
+            case 'files': return array_fill( 0, 3, MarkupSignature::FILE );
+        }
+        return null;
+    }
+};
+$portedExtension = new CustomTagsExtension( $library, true );
+$portedExtension->setMediaResolver( $fixtureMedia );
+$portedTwig = new \Twig\Environment( $loader, array( 'strict_variables' => true, 'autoescape' => 'html' ) );
+$portedTwig->addExtension( $portedExtension );
+$renderPorted = function ( $name, array $params, $content ) use ( $portedTwig, $customTags )
+{
+    return $portedTwig->render( $customTags[$name]['template'], array( 'name' => $name, 'params' => $params, 'content' => $content, 'align' => null ) );
+};
+$markup = json_decode( (string)file_get_contents( __DIR__ . '/fixtures/kernel-markup.json' ), true );
+$different = array();
+$unsafe = array();
+foreach ( $markup['tags'] as $id => $expected )
+{
+    $definition = $library->resolve( $id );
+    $html = $renderPorted( $id, MarkupSignature::sampleValues( $definition ), MarkupSignature::sampleContent( $definition ) );
+    $actual = MarkupSignature::of( $html, $id );
+    if ( $actual !== $expected )
+    {
+        $i = 0;
+        while ( $actual && $i < count( $actual ) && $i < count( $expected ) && $actual[$i] === $expected[$i] )
+        {
+            $i++;
+        }
+        $different[] = "$id: kernel " . ( isset( $expected[$i] ) ? $expected[$i] : '-' ) . ' bundle ' . ( isset( $actual[$i] ) ? $actual[$i] : '-' );
+    }
+    if ( preg_match( '#<script(?![^>]*\b(?:src="/bundles/|type="application/ld\+json"))|\sstyle=|\son[a-z]+=#i', $html ) )
+    {
+        $unsafe[] = $id;
+    }
+}
+$check( 'MK-01 every tag ported from the kernel has the kernel\'s markup (elements, classes, data and aria attributes, ids) ('
+        . count( $markup['tags'] ) . ' tags)', count( $markup['tags'] ) >= 160 && !$different, implode( ' | ', array_slice( $different, 0, 3 ) ) );
+$check( 'MK-02 no inline script, style or event handler in a ported tag (strict CSP)', !$unsafe, implode( ', ', $unsafe ) );
+$wbr = $render( 'word_break', array( 'hyphen' => 'false' ), '' );
+$shy = $render( 'word_break', array( 'hyphen' => 'true' ), '' );
+$check( 'MK-03 word_break: a break opportunity (<wbr>), with a hyphen a soft hyphen', strpos( $wbr, '<wbr />' ) !== false && strpos( $shy, '&shy;' ) !== false && strpos( $shy, '<wbr' ) === false, $wbr . $shy );
+$missingAssets = array();
+foreach ( $library->definitions() as $id => $definition )
+{
+    foreach ( $definition->get( 'javascript', array() ) as $script )
+    {
+        $file = $root . '/src/Resources/public/js/' . $script;
+        if ( !is_file( $file ) || strpos( (string)file_get_contents( $file, false, null, 0, 1200 ), 'License: GNU General Public License v2.0' ) === false )
+        {
+            $missingAssets[] = "$id: $script";
+        }
+    }
+    foreach ( $definition->get( 'stylesheets', array() ) as $stylesheet )
+    {
+        if ( !is_file( $root . '/src/Resources/public/css/' . $stylesheet ) )
+        {
+            $missingAssets[] = "$id: $stylesheet";
+        }
+    }
+}
+$check( 'MK-04 every script and stylesheet a tag links is shipped, the scripts with their license header', !$missingAssets, implode( ', ', array_slice( $missingAssets, 0, 10 ) ) );
+$quiet = new CustomTagsExtension( $library, true );
+$quiet->setStylesheets( false );
+$assets = $quiet->assets( 'tabs' );
+$loud = ( new CustomTagsExtension( $library, true ) )->assets( 'tabs' );
+$check( 'MK-05 stylesheets: false links the scripts only; by default the shared and the family stylesheet once',
+        strpos( $assets, '.css' ) === false && strpos( $assets, 'js/tabs.js' ) !== false
+        && strpos( $loud, 'css/customtags.css' ) !== false && strpos( $loud, 'css/layout.css' ) !== false && strpos( $loud, 'js/tabs.js' ) !== false, $assets . ' / ' . $loud );
+$texts = XliffCatalogue::read( $root . '/src/Resources/translations/custom_tags_texts.en.xliff' );
+$untranslatable = array();
+foreach ( glob( $root . '/src/Resources/views/themes/standard/custom_tags/*.html.twig' ) as $file )
+{
+    preg_match_all( "/exp_custom_tag_text\(\s*'((?:[^'\\\\]|\\\\.)*)'/", (string)file_get_contents( $file ), $found );
+    foreach ( $found[1] as $text )
+    {
+        if ( !isset( $texts[stripcslashes( $text )] ) )
+        {
+            $untranslatable[] = basename( $file ) . ': ' . $text;
+        }
+    }
+}
+$check( 'MK-06 every template text is in the text catalogue (exponential:custom-tags:sync is current)', !$untranslatable && count( $texts ) > 100, implode( ', ', array_slice( $untranslatable, 0, 5 ) ) );
+$germanTexts = LabelTableLoader::read( $root . '/src/Resources/translations/custom_tags_texts.de.exptable' );
+$check( 'MK-07 the German text table translates every template text', !array_diff_key( $texts, $germanTexts ) && $germanTexts['Previous'] !== 'Previous' );
+$tableLoader = new LabelTableLoader( $library, Generation::TRANSLATION_PREFIX );
+$germanCatalogue = $tableLoader->load( $root . '/src/Resources/translations/custom_tags.de.exptable', 'de', 'custom_tags' );
+$germanLabels = $germanCatalogue->all( 'custom_tags' );
+$englishLabels = XliffCatalogue::read( $root . '/src/Resources/translations/custom_tags.en.xliff' );
+$check( 'TB-01 a label table gives the library keys of every English label it translates',
+        count( $germanLabels ) > 7000 && !array_diff_key( $germanLabels, $englishLabels ) && $germanLabels[Generation::TRANSLATION_PREFIX . '.tabs.label'] !== 'Tabs', count( $germanLabels ) );
+$translator = new \Symfony\Component\Translation\Translator( 'de' );
+$translator->addLoader( 'array', new \Symfony\Component\Translation\Loader\ArrayLoader() );
+$translator->addLoader( LabelTableLoader::FORMAT, $tableLoader );
+$translator->addResource( 'array', $englishLabels, 'en', 'custom_tags' );
+$translator->addResource( LabelTableLoader::FORMAT, $root . '/src/Resources/translations/custom_tags.de.exptable', 'de', 'custom_tags' );
+$translator->addResource( LabelTableLoader::FORMAT, $root . '/src/Resources/translations/custom_tags_texts.de.exptable', 'de', 'custom_tags_texts' );
+$translator->setFallbackLocales( array( 'en' ) );
+$untranslated = array_diff_key( $englishLabels, $germanLabels );
+$fallbackKey = key( $untranslated );
+$check( 'TB-02 through the Symfony translator: German from the table, English for what it lacks, template texts with placeholders',
+        $translator->trans( Generation::TRANSLATION_PREFIX . '.tabs.label', array(), 'custom_tags', 'de_DE' ) === $germanLabels[Generation::TRANSLATION_PREFIX . '.tabs.label']
+        && $translator->trans( $fallbackKey, array(), 'custom_tags', 'de' ) === $englishLabels[$fallbackKey]
+        && $translator->trans( 'Previous', array(), 'custom_tags_texts', 'de' ) === $germanTexts['Previous'] );
+$germanTwig = new CustomTagsExtension( $library, true, $translator, Generation::TRANSLATION_PREFIX );
+$check( 'TB-03 exp_custom_tag_text translates, English when there is no translator', $germanTwig->text( 'Previous' ) === $germanTexts['Previous']
+        && ( new CustomTagsExtension( $library, true ) )->text( '%n of %count', array( '%n' => 2, '%count' => 5 ) ) === '2 of 5' );
+$tag = $portedExtension->tag( 'countdown_offer', array( 'price' => '9.5', 'deadline' => '2026-12-31', 'url' => 'javascript:alert(1)', 'title' => '<b>x</b>' ) );
+$check( 'MK-08 exp_custom_tag: typed values, printable strings, unsafe addresses empty',
+        $tag['value']['price'] === 9.5 && $tag['value']['deadline']['iso'] === '2026-12-31' && $tag['attr']['deadline'] === '2026-12-31'
+        && $tag['attr']['url'] === '' && $tag['attr']['title'] === '<b>x</b>' && strpos( $tag['id'], 'exp-tag-countdown_offer-' ) === 0, json_encode( $tag ) );
+$labels = $portedExtension->mediaLabels();
+$check( 'MK-09 media labels: escaped data attributes for the media scripts', strpos( $labels, ' data-exp-l-prev="Previous"' ) === 0 && substr_count( $labels, 'data-exp-l-' ) === 15 );
+$quote = $renderPorted( 'pull_quote', array( 'author' => 'A </script><b>' ), '<p>Words &amp; more</p>' );
+$check( 'MK-10 JSON-LD: data only, cannot leave its element', preg_match( '#<script type="application/ld\+json">([^<]*)</script>#', $quote, $ld ) === 1
+        && json_decode( $ld[1], true )['creator'] === 'A' && json_decode( $ld[1], true )['text'] === 'Words & more', $quote );
+$table = $render( 'data_table', array( 'data' => 'North=1,2;South=3', 'series' => 'Q1,Q2', 'sortable' => 'true', 'title' => 'T' ), '' );
+$check( 'MK-11 data_table: a complete table without JavaScript, sortable for data_table.js',
+        strpos( $table, 'data-exp-sortable="1"' ) !== false && strpos( $table, '<th scope="col">Q2</th>' ) !== false
+        && strpos( $table, '<th scope="row">South</th><td>3</td><td>0</td>' ) !== false && $library->resolve( 'data_table' )->get( 'javascript' ) === array( 'data_table.js' ), $table );
+$check( 'MK-12 the media tags render their empty state without a repository', strpos( $render( 'image_compare', array( 'before' => '2', 'after' => '3' ), '' ), 'exp-tag-media__missing' ) !== false );
+
+// --- Media resolver: the repository's images and files, by location ------------------------------------------
+$field = function ( $type, $identifier, array $value ) { return (object)array( 'fieldTypeIdentifier' => $type, 'fieldDefIdentifier' => $identifier, 'value' => (object)$value ); };
+$mediaContent = new class( array( $field( 'ibexa_image', 'image', array( 'uri' => '/var/image.jpg', 'width' => 800, 'height' => 600, 'alternativeText' => 'Alt' ) ),
+                                  $field( 'ibexa_binaryfile', 'file', array( 'uri' => '/var/a.pdf', 'fileName' => 'a.pdf', 'fileSize' => 10, 'mimeType' => 'application/pdf' ) ) ) )
+{
+    private $fields;
+    public $contentInfo;
+    public function __construct( $fields ) { $this->fields = $fields; $this->contentInfo = (object)array( 'id' => 7, 'name' => 'Item' ); }
+    public function getFields() { return $this->fields; }
+    public function getVersionInfo() { return null; }
+};
+$mediaLocations = new class
+{
+    public function loadLocation( $id ) { if ( $id === 13 ) { throw new \RuntimeException( 'unauthorized' ); } return (object)array( 'id' => $id, 'contentInfo' => (object)array( 'id' => 7 ) ); }
+    public function loadLocationChildren( $location, $offset, $limit ) { return (object)array( 'locations' => array( $this->loadLocation( 5 ), $this->loadLocation( 6 ) ) ); }
+};
+$mediaContents = new class( $mediaContent ) { private $c; public function __construct( $c ) { $this->c = $c; } public function loadContentByContentInfo( $i ) { return $this->c; } };
+$variations = new class { public function getVariation( $field, $versionInfo, $alias ) { return (object)array( 'uri' => '/var/image_' . $alias . '.jpg', 'width' => 200, 'height' => 150 ); } };
+$mediaRouter = new class { public function generate( $route, array $parameters ) { if ( $route === 'ibexa.content.download' ) { return '/content/download/' . $parameters['contentId'] . '/' . $parameters['fieldIdentifier'] . '/' . $parameters['filename']; } if ( $route === 'ibexa.url.alias' ) { return '/item-' . $parameters['locationId']; } throw new \RuntimeException( 'no route' ); } };
+$resolver = new MediaResolver( $mediaLocations, $mediaContents, $variations, $mediaRouter );
+$image = $resolver->fetch( 'image', array( 'node_id' => '4', 'alias' => 'medium' ) );
+$check( 'MR-01 image: the alias variation, the original, alt text and the location address',
+        $image === array( 'url' => '/var/image_medium.jpg', 'width' => 200, 'height' => 150, 'full_url' => '/var/image.jpg', 'alt' => 'Alt', 'name' => 'Item', 'node_url' => '/item-4' ), json_encode( $image ) );
+$pdf = $resolver->fetch( 'file', array( 'node_id' => 4, 'kind' => 'pdf' ) );
+$check( 'MR-02 file: the download address, name, type and size; another kind gives nothing',
+        $pdf && $pdf['url'] === '/content/download/7/file/a.pdf' && $pdf['mime'] === 'application/pdf' && $pdf['size'] === 10
+        && $resolver->fetch( 'file', array( 'node_id' => 4, 'kind' => 'audio' ) ) === null, json_encode( $pdf ) );
+$check( 'MR-03 lists: the children the repository gives; a location the reader may not see gives nothing; no repository, no media',
+        count( $resolver->fetch( 'images', array( 'parent_node_id' => 2 ) ) ) === 2 && $resolver->fetch( 'image', array( 'node_id' => 13 ) ) === null
+        && ( new MediaResolver() )->fetch( 'image', array( 'node_id' => 4 ) ) === null && ( new MediaResolver() )->fetch( 'files', array( 'parent_node_id' => 4 ) ) === array() );
 
 echo ( $failures ? 'FAIL' : 'PASS' ) . " $checks checks, $failures failed\n";
 exit( $failures ? 1 : 0 );

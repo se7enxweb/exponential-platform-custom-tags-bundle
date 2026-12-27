@@ -50,6 +50,7 @@ final class Configuration implements ConfigurationInterface
                 ->arrayNode( 'color_tokens' )->scalarPrototype()->end()->defaultValue( Attribute::DEFAULT_COLOR_TOKENS )->end()
                 ->booleanNode( 'validation' )->defaultTrue()->end()
                 ->booleanNode( 'assets' )->defaultTrue()->end()
+                ->booleanNode( 'stylesheets' )->defaultTrue()->end()
                 ->arrayNode( 'consent_frame_hosts' )->scalarPrototype()->end()->defaultValue( array() )->end()
             ->end();
         return $treeBuilder;
