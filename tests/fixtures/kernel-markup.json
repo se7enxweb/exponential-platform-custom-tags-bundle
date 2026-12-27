@@ -1,5 +1,5 @@
 {
-    "kernel": "ecca7bc1b8f",
+    "kernel": "0591d92d34b",
     "tags": {
         "abbreviation": [
             "abbr[class=exp-tag exp-tag-abbreviation data-exp-tag=abbreviation title=Full form]"
@@ -1421,6 +1421,7 @@
             "figure[aria-labelledby=ID class=exp-tag exp-tag-video-transcript data-exp-l-close=Close data-exp-l-left=Look left data-exp-l-next=Next data-exp-l-off=Sound off data-exp-l-on=Sound on data-exp-l-pause=Pause data-exp-l-play=Play data-exp-l-position=Position data-exp-l-prev=Previous data-exp-l-read=Read aloud data-exp-l-right=Look right data-exp-l-stop=Stop data-exp-l-swap=Show the other image data-exp-l-zoomin=Zoom in data-exp-l-zoomout=Zoom out data-exp-tag=video_transcript]",
             "video[class=exp-tag-video-transcript__player controls= data-exp-media-target= id=ID-player poster=/design/standard/images/class_1.png preload=metadata]",
             "source[src=/content/download/9/99/file/fixture.mp4 type=video/mp4]",
+            "track[default= kind=captions label=Captions src=/content/download/9/99/file/fixture.mp4]",
             "a[href=/content/download/9/99/file/fixture.mp4]",
             "figcaption[class=exp-tag-video-transcript__title id=ID]",
             "section[aria-label=Transcript class=exp-tag-video-transcript__text data-exp-seek-target=ID-player data-exp-transcript=/content/download/9/99/file/fixture.mp4]",

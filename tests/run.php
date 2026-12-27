@@ -565,6 +565,39 @@ $check( 'MK-11 data_table: a complete table without JavaScript, sortable for dat
         strpos( $table, 'data-exp-sortable="1"' ) !== false && strpos( $table, '<th scope="col">Q2</th>' ) !== false
         && strpos( $table, '<th scope="row">South</th><td>3</td><td>0</td>' ) !== false && $library->resolve( 'data_table' )->get( 'javascript' ) === array( 'data_table.js' ), $table );
 $check( 'MK-12 the media tags render their empty state without a repository', strpos( $render( 'image_compare', array( 'before' => '2', 'after' => '3' ), '' ), 'exp-tag-media__missing' ) !== false );
+$asked = array();
+$recordingMedia = new class( $fixtureMedia, $asked )
+{
+    private $inner;
+    private $asked;
+    public function __construct( $inner, array &$asked ) { $this->inner = $inner; $this->asked = &$asked; }
+    public function fetch( $kind, array $parameters ) { $this->asked[] = array( $kind, $parameters ); return $this->inner->fetch( $kind, $parameters ); }
+};
+$recordingExtension = new CustomTagsExtension( $library, true );
+$recordingExtension->setMediaResolver( $recordingMedia );
+$recordingTwig = new \Twig\Environment( $loader, array( 'strict_variables' => true, 'autoescape' => 'html' ) );
+$recordingTwig->addExtension( $recordingExtension );
+$limits = array();
+foreach ( array( array(), array( 'limit' => '5' ), array( 'limit' => 'many' ) ) as $limitParams )
+{
+    $asked = array();
+    $recordingTwig->render( $customTags['slideshow_deck']['template'], array( 'name' => 'slideshow_deck', 'params' => array( 'folder' => '2' ) + $limitParams, 'content' => '', 'align' => null ) );
+    $limits[] = $asked[0][0] === 'images' ? $asked[0][1]['limit'] : null;
+}
+$check( 'MK-13 slideshow_deck asks for as many images as its limit; a stored tag without one (or an invalid one) gets the default 100',
+        $limits === array( 100, 5, 100 ), json_encode( $limits ) );
+$withCaptions = $renderPorted( 'video_transcript', array( 'file' => '2', 'transcript' => '3', 'captions' => '4' ), '' );
+$withoutCaptions = $renderPorted( 'video_transcript', array( 'file' => '2', 'transcript' => '3' ), '' );
+$placeholders = array();
+foreach ( glob( $root . '/src/Resources/views/themes/standard/custom_tags/*.html.twig' ) as $file )
+{
+    if ( preg_match( "/exp_custom_tag_media\('[a-z]+', \{[^}]*\): null[,}]/", (string)file_get_contents( $file ) ) )
+    {
+        $placeholders[] = basename( $file );
+    }
+}
+$check( 'MK-14 video_transcript links its captions file as a track; no ported template asks for media with a setting the tag does not declare',
+        strpos( $withCaptions, '<track kind="captions"' ) !== false && strpos( $withoutCaptions, '<track' ) === false && !$placeholders, implode( ', ', $placeholders ) );
 
 // --- Media resolver: the repository's images and files, by location ------------------------------------------
 $field = function ( $type, $identifier, array $value ) { return (object)array( 'fieldTypeIdentifier' => $type, 'fieldDefIdentifier' => $identifier, 'value' => (object)$value ); };
