@@ -1,10 +1,6 @@
-{#- Library tag radio_player (media family): Radio stream: A live internet radio stream with a play and stop button that loads nothing until played.
-    Drafted from the kernel library: every value is escaped, addresses pass exp_custom_tag_url(), the inner
-    content is the rendered rich text. Override per design: templates/themes/<theme>/custom_tags/radio_player.html.twig -#}
-{%- set p = exp_custom_tag_params(name, params|default({})) -%}
-<div class="exp-tag exp-tag-radio-player exp-tag-family-media" data-exp-tag="radio_player">
-{%- if p['url']|default('') is not empty or p['station']|default('') is not empty %}<dl class="exp-tag__fields">
-{%- if p['url']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--url"><dt>{{ exp_custom_tag_attribute_label(name, 'url') }}</dt><dd>{% set href = exp_custom_tag_url(p['url']) %}{% if href %}<a href="{{ href }}">{{ p['url'] }}</a>{% else %}{{ p['url'] }}{% endif %}</dd></div>{% endif %}
-{%- if p['station']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--station"><dt>{{ exp_custom_tag_attribute_label(name, 'station') }}</dt><dd>{{ p['station'] }}</dd></div>{% endif %}
-</dl>{% endif -%}
-</div>{{ exp_custom_tag_assets('radio_player') }}
+{#- Library tag radio_player (content.ini [radio_player], family media): a live radio stream; nothing is loaded until the reader presses play (preload none). javascript/customtags/exp-media-audio.js gives it one play/stop button; without JavaScript the browser player is shown.
+    Ported from the kernel library template (content/datatype/view/ezxmltags/radio_player.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/radio_player.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+<figure class="exp-tag exp-tag-radio-player" data-exp-tag="radio_player"{{ exp_custom_tag_media_labels() }} aria-labelledby="{{ ct.id }}"><figcaption class="exp-tag-radio-player__station" id="{{ ct.id }}">{{ ct.attr.station }}</figcaption>{% if (ct.attr.url != '') %}<audio class="exp-tag-radio-player__player" controls preload="none" src="{{ ct.attr.url }}" data-exp-audio-stream=""><a href="{{ ct.attr.url }}">{{ exp_custom_tag_text('Listen to the stream') }}</a></audio>{% else %}<p class="exp-tag-media__missing">{{ exp_custom_tag_text('This content cannot be shown.') }}</p>{% endif %}</figure>{{ exp_custom_tag_jsonld(name, ct, content|default('')) }}{{ exp_custom_tag_assets('radio_player') }}

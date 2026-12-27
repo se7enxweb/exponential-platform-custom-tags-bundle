@@ -7,6 +7,8 @@
 
 namespace Exponential\Platform\CustomTags;
 
+use Exponential\Platform\CustomTags\DependencyInjection\Compiler\MediaServicesPass;
+use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\HttpKernel\Bundle\Bundle;
 
 /**
@@ -15,4 +17,9 @@ use Symfony\Component\HttpKernel\Bundle\Bundle;
  */
 final class ExponentialPlatformCustomTagsBundle extends Bundle
 {
+    public function build( ContainerBuilder $container ): void
+    {
+        parent::build( $container );
+        $container->addCompilerPass( new MediaServicesPass() );
+    }
 }

@@ -8,6 +8,8 @@ tags:
         since: 6.0.15
         icon: list
         contains: block
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -35,6 +37,8 @@ tags:
         since: 6.0.15
         icon: person-check
         contains: block
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -75,6 +79,8 @@ tags:
         since: 6.0.15
         icon: check2-square
         contains: inline
+        stylesheets:
+            - data.css
         attributes:
             owner:
                 type: text
@@ -99,6 +105,8 @@ tags:
         icon: hourglass-split
         inline: true
         contains: none
+        stylesheets:
+            - data.css
         attributes:
             date:
                 type: date
@@ -117,6 +125,8 @@ tags:
         contains: block
         allowed_children:
             - agenda_item
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -132,6 +142,8 @@ tags:
         since: 6.0.15
         icon: clock
         contains: block
+        stylesheets:
+            - data.css
         attributes:
             start:
                 type: text
@@ -164,6 +176,8 @@ tags:
         since: 6.0.15
         icon: speedometer2
         contains: none
+        stylesheets:
+            - data.css
         attributes:
             level:
                 type: select
@@ -216,6 +230,8 @@ tags:
         since: 6.0.15
         icon: info-circle
         contains: none
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -238,6 +254,8 @@ tags:
         since: 6.0.15
         icon: plug
         contains: block
+        stylesheets:
+            - data.css
         attributes:
             method:
                 type: select
@@ -280,6 +298,14 @@ tags:
         icon: archive
         contains: block
         schema_type: ArchiveComponent
+        schema_properties:
+            description: '@content'
+            holdingArchive: holder
+            identifier: reference
+            name: title
+            temporalCoverage: dates
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -323,6 +349,14 @@ tags:
         icon: palette
         contains: block
         schema_type: VisualArtwork
+        schema_properties:
+            artMedium: medium
+            dateCreated: date
+            description: '@content'
+            identifier: inventory
+            name: title
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -365,6 +399,8 @@ tags:
         since: 6.0.15
         icon: person-badge
         contains: block
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -403,6 +439,8 @@ tags:
         since: 6.0.15
         icon: person-badge
         contains: block
+        stylesheets:
+            - data.css
         attributes:
             node:
                 type: node
@@ -419,6 +457,8 @@ tags:
         since: 6.0.15
         icon: translate
         contains: none
+        stylesheets:
+            - data.css
         attributes:
             node:
                 type: node
@@ -431,6 +471,8 @@ tags:
         since: 6.0.15
         icon: stars
         contains: none
+        stylesheets:
+            - data.css
         attributes:
             year:
                 type: number
@@ -459,6 +501,8 @@ tags:
         contains: block
         allowed_children:
             - award_entry
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -472,6 +516,8 @@ tags:
         icon: bar-chart-line
         in_default_set: true
         contains: block
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -563,6 +609,8 @@ tags:
         since: 6.0.15
         icon: speedometer2
         contains: block
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -597,6 +645,8 @@ tags:
         contains: block
         allowed_children:
             - bibliography_entry
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -609,6 +659,8 @@ tags:
         since: 6.0.15
         icon: bookmark
         contains: none
+        stylesheets:
+            - data.css
         attributes:
             author:
                 type: text
@@ -653,6 +705,12 @@ tags:
         icon: puzzle
         contains: block
         schema_type: Game
+        schema_properties:
+            datePublished: year
+            description: '@content'
+            name: title
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -693,6 +751,18 @@ tags:
         icon: book
         contains: block
         schema_type: Book
+        schema_properties:
+            bookEdition: edition
+            datePublished: year
+            description: '@content'
+            genre: genre
+            inLanguage: language
+            isbn: isbn
+            name: title
+            numberOfPages: pages
+            publisher: publisher
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -741,6 +811,8 @@ tags:
         since: 6.0.15
         icon: dash
         contains: block
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -792,6 +864,8 @@ tags:
         since: 6.0.15
         icon: play-fill
         contains: block
+        stylesheets:
+            - data.css
         attributes:
             start:
                 type: text
@@ -821,6 +895,8 @@ tags:
         contains: block
         allowed_children:
             - broadcast_item
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -840,6 +916,8 @@ tags:
         since: 6.0.15
         icon: piggy-bank
         contains: none
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -857,6 +935,8 @@ tags:
         since: 6.0.15
         icon: building
         contains: block
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -902,6 +982,8 @@ tags:
         since: 6.0.15
         icon: speedometer
         contains: block
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -936,6 +1018,8 @@ tags:
         since: 6.0.15
         icon: bar-chart-line
         contains: block
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -987,6 +1071,8 @@ tags:
         since: 6.0.15
         icon: people
         contains: none
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -1004,6 +1090,8 @@ tags:
         since: 6.0.15
         icon: moon
         contains: block
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -1051,6 +1139,8 @@ tags:
         since: 6.0.15
         icon: arrow-down-up
         contains: block
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -1078,6 +1168,8 @@ tags:
         contains: block
         allowed_children:
             - changelog_entry
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -1090,6 +1182,8 @@ tags:
         since: 6.0.15
         icon: tag
         contains: block
+        stylesheets:
+            - data.css
         attributes:
             version:
                 type: text
@@ -1117,6 +1211,10 @@ tags:
         since: 6.0.15
         icon: shield-lock
         contains: none
+        javascript:
+            - data_copy.js
+        stylesheets:
+            - data.css
         attributes:
             algorithm:
                 type: select
@@ -1150,6 +1248,8 @@ tags:
         icon: asterisk
         inline: true
         contains: none
+        stylesheets:
+            - data.css
         attributes:
             formula:
                 type: text
@@ -1168,6 +1268,8 @@ tags:
         since: 6.0.15
         icon: asterisk
         contains: block
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -1208,6 +1310,10 @@ tags:
         since: 6.0.15
         icon: journal-check
         contains: none
+        javascript:
+            - data_copy.js
+        stylesheets:
+            - data.css
         attributes:
             author:
                 type: text
@@ -1247,6 +1353,8 @@ tags:
         since: 6.0.15
         icon: shield-check
         contains: block
+        stylesheets:
+            - data.css
         attributes:
             claim:
                 type: textarea
@@ -1279,6 +1387,8 @@ tags:
         since: 6.0.15
         icon: terminal
         contains: none
+        stylesheets:
+            - data.css
         attributes:
             command:
                 type: text
@@ -1300,6 +1410,8 @@ tags:
         since: 6.0.15
         icon: sun
         contains: none
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -1327,6 +1439,16 @@ tags:
         icon: clipboard-check
         contains: block
         schema_type: MedicalTrial
+        schema_properties:
+            description: '@content'
+            healthCondition: condition
+            identifier: registry
+            name: title
+            phase: phase
+            sponsor: sponsor
+            url: url
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -1382,6 +1504,8 @@ tags:
         since: 6.0.15
         icon: chat-left-dots
         contains: block
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -1404,6 +1528,8 @@ tags:
         since: 6.0.15
         icon: check2-square
         contains: block
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -1426,6 +1552,8 @@ tags:
         since: 6.0.15
         icon: gear
         contains: none
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -1447,6 +1575,8 @@ tags:
         since: 6.0.15
         icon: translate
         contains: none
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -1474,6 +1604,8 @@ tags:
         since: 6.0.15
         icon: archive
         contains: none
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -1501,6 +1633,8 @@ tags:
         since: 6.0.15
         icon: collection
         contains: block
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -1545,6 +1679,8 @@ tags:
         icon: '123'
         inline: true
         contains: none
+        stylesheets:
+            - data.css
         attributes:
             node:
                 type: node
@@ -1566,6 +1702,8 @@ tags:
         since: 6.0.15
         icon: input-cursor-text
         contains: none
+        stylesheets:
+            - data.css
         attributes:
             node:
                 type: node
@@ -1589,6 +1727,8 @@ tags:
         icon: list-ul
         in_default_set: true
         contains: block
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -1639,6 +1779,8 @@ tags:
         since: 6.0.15
         icon: search
         contains: none
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -1659,6 +1801,8 @@ tags:
         since: 6.0.15
         icon: bar-chart-line
         contains: none
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -1681,6 +1825,8 @@ tags:
         since: 6.0.15
         icon: diagram-3
         contains: none
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -1714,6 +1860,8 @@ tags:
         since: 6.0.15
         icon: arrow-repeat
         contains: block
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -1756,6 +1904,8 @@ tags:
         since: 6.0.15
         icon: pencil-square
         contains: block
+        stylesheets:
+            - data.css
         attributes:
             date:
                 type: date
@@ -1768,6 +1918,8 @@ tags:
         since: 6.0.15
         icon: piggy-bank
         contains: none
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -1790,6 +1942,10 @@ tags:
         since: 6.0.15
         icon: arrow-up-circle
         contains: block
+        javascript:
+            - count_up.js
+        stylesheets:
+            - data.css
         attributes:
             value:
                 type: number
@@ -1821,6 +1977,10 @@ tags:
         since: 6.0.15
         icon: hourglass-split
         contains: block
+        javascript:
+            - countdown.js
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -1849,6 +2009,8 @@ tags:
         since: 6.0.15
         icon: globe
         contains: block
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -1897,6 +2059,14 @@ tags:
         icon: easel
         contains: block
         schema_type: Course
+        schema_properties:
+            courseCode: code
+            description: '@content'
+            inLanguage: language
+            name: title
+            url: url
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -1950,6 +2120,8 @@ tags:
         since: 6.0.15
         icon: shield-check
         contains: block
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -1985,6 +2157,8 @@ tags:
         since: 6.0.15
         icon: journal-text
         contains: block
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -2003,6 +2177,13 @@ tags:
         icon: download
         contains: none
         schema_type: DataDownload
+        schema_properties:
+            contentSize: size
+            contentUrl: url
+            encodingFormat: format
+            name: title
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -2044,6 +2225,8 @@ tags:
         since: 6.0.15
         icon: database
         contains: none
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -2092,6 +2275,8 @@ tags:
         since: 6.0.15
         icon: database
         contains: none
+        stylesheets:
+            - data.css
         attributes:
             name:
                 type: text
@@ -2116,6 +2301,10 @@ tags:
         icon: table
         in_default_set: true
         contains: block
+        javascript:
+            - data_table.js
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -2184,6 +2373,18 @@ tags:
             - data_dictionary
             - data_source
         schema_type: Dataset
+        schema_properties:
+            dateModified: modified
+            description: '@content'
+            isAccessibleForFree: free
+            keywords: keywords
+            license: license
+            name: title
+            temporalCoverage: temporal
+            url: url
+            version: version
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -2230,6 +2431,8 @@ tags:
         since: 6.0.15
         icon: calendar3
         contains: none
+        stylesheets:
+            - data.css
         attributes:
             month:
                 type: date
@@ -2259,6 +2462,8 @@ tags:
         icon: calendar3
         inline: true
         contains: none
+        stylesheets:
+            - data.css
         attributes:
             start:
                 type: date
@@ -2275,6 +2480,10 @@ tags:
         since: 6.0.15
         icon: exclamation-diamond
         contains: block
+        javascript:
+            - countdown.js
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -2303,6 +2512,8 @@ tags:
         since: 6.0.15
         icon: check2-square
         contains: block
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -2325,6 +2536,8 @@ tags:
         since: 6.0.15
         icon: journal-check
         contains: block
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -2359,6 +2572,8 @@ tags:
         icon: bookmark
         inline: true
         contains: text
+        stylesheets:
+            - data.css
         attributes:
             node:
                 type: node
@@ -2374,6 +2589,8 @@ tags:
         since: 6.0.15
         icon: box-seam
         contains: none
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -2394,6 +2611,8 @@ tags:
         allowed_children:
             - nutrition_facts
             - howto_step
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -2422,6 +2641,8 @@ tags:
         icon: sliders
         inline: true
         contains: none
+        stylesheets:
+            - data.css
         attributes:
             level:
                 type: number
@@ -2446,6 +2667,8 @@ tags:
         since: 6.0.15
         icon: table
         contains: none
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -2469,6 +2692,16 @@ tags:
         icon: file-earmark
         contains: none
         schema_type: DigitalDocument
+        schema_properties:
+            creativeWorkStatus: status
+            dateCreated: created
+            dateModified: modified
+            expires: valid_until
+            identifier: identifier
+            inLanguage: language
+            version: version
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -2516,6 +2749,8 @@ tags:
         since: 6.0.15
         icon: clock
         contains: none
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -2534,6 +2769,14 @@ tags:
         icon: plus-lg
         contains: block
         schema_type: Drug
+        schema_properties:
+            activeIngredient: substance
+            description: '@content'
+            dosageForm: form
+            manufacturer: manufacturer
+            name: title
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -2582,6 +2825,8 @@ tags:
         icon: hourglass-split
         inline: true
         contains: none
+        stylesheets:
+            - data.css
         attributes:
             hours:
                 type: number
@@ -2603,6 +2848,8 @@ tags:
         icon: clock-history
         inline: true
         contains: none
+        stylesheets:
+            - data.css
         attributes:
             date:
                 type: date
@@ -2626,6 +2873,8 @@ tags:
         since: 6.0.15
         icon: person-check
         contains: block
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -2660,6 +2909,8 @@ tags:
         since: 6.0.15
         icon: phone
         contains: none
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -2677,6 +2928,8 @@ tags:
         since: 6.0.15
         icon: cloud-arrow-down
         contains: block
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -2714,6 +2967,8 @@ tags:
         since: 6.0.15
         icon: exclamation-triangle
         contains: none
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -2732,6 +2987,8 @@ tags:
         icon: dash
         inline: true
         contains: none
+        stylesheets:
+            - data.css
         attributes:
             value:
                 type: number
@@ -2760,6 +3017,15 @@ tags:
         in_default_set: true
         contains: block
         schema_type: Event
+        schema_properties:
+            description: '@content'
+            endDate: end
+            location: location
+            name: title
+            startDate: start
+            url: url
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -2816,6 +3082,8 @@ tags:
         since: 6.0.15
         icon: calendar3
         contains: block
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -2856,6 +3124,8 @@ tags:
         allowed_children:
             - event
             - agenda_item
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -2898,6 +3168,8 @@ tags:
         allowed_children:
             - howto_step
             - workout_set
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -2929,6 +3201,8 @@ tags:
         contains: block
         allowed_children:
             - faq_item
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -2942,6 +3216,8 @@ tags:
         icon: chat-square-text
         in_default_set: true
         contains: block
+        stylesheets:
+            - data.css
         attributes:
             question:
                 type: text
@@ -2959,6 +3235,8 @@ tags:
         since: 6.0.15
         icon: rss
         contains: none
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -2987,6 +3265,8 @@ tags:
         since: 6.0.15
         icon: folder
         contains: none
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -3004,6 +3284,8 @@ tags:
         since: 6.0.15
         icon: piggy-bank
         contains: block
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -3045,6 +3327,8 @@ tags:
         since: 6.0.15
         icon: calendar3
         contains: none
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -3062,6 +3346,8 @@ tags:
         since: 6.0.15
         icon: send
         contains: block
+        stylesheets:
+            - data.css
         attributes:
             number:
                 type: text
@@ -3108,6 +3394,8 @@ tags:
         icon: calendar3
         inline: true
         contains: none
+        stylesheets:
+            - data.css
         attributes:
             date:
                 type: date
@@ -3134,6 +3422,8 @@ tags:
         since: 6.0.15
         icon: '123'
         contains: block
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -3151,6 +3441,8 @@ tags:
         since: 6.0.15
         icon: arrow-down
         contains: block
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -3202,6 +3494,8 @@ tags:
         since: 6.0.15
         icon: list-task
         contains: block
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -3253,6 +3547,8 @@ tags:
         since: 6.0.15
         icon: speedometer
         contains: block
+        stylesheets:
+            - data.css
         attributes:
             label:
                 type: text
@@ -3282,6 +3578,8 @@ tags:
         since: 6.0.15
         icon: diagram-2
         contains: block
+        stylesheets:
+            - data.css
         attributes:
             symbol:
                 type: text
@@ -3316,6 +3614,8 @@ tags:
         icon: geo-alt
         inline: true
         contains: none
+        stylesheets:
+            - data.css
         attributes:
             latitude:
                 type: number
@@ -3347,6 +3647,8 @@ tags:
         contains: block
         allowed_children:
             - glossary_entry
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -3359,6 +3661,8 @@ tags:
         since: 6.0.15
         icon: bookmark
         contains: block
+        stylesheets:
+            - data.css
         attributes:
             term:
                 type: text
@@ -3380,6 +3684,8 @@ tags:
         since: 6.0.15
         icon: flag
         contains: block
+        stylesheets:
+            - data.css
         attributes:
             label:
                 type: text
@@ -3411,6 +3717,14 @@ tags:
         icon: bank
         contains: block
         schema_type: GovernmentService
+        schema_properties:
+            audience: audience
+            description: '@content'
+            name: title
+            provider: office
+            url: url
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -3447,6 +3761,8 @@ tags:
         since: 6.0.15
         icon: list-ul
         contains: none
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -3465,6 +3781,10 @@ tags:
         icon: bank
         contains: block
         schema_type: MonetaryGrant
+        schema_properties:
+            identifier: number
+        stylesheets:
+            - data.css
         attributes:
             funder:
                 type: text
@@ -3502,6 +3822,8 @@ tags:
         since: 6.0.15
         icon: graph-up-arrow
         contains: none
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -3531,6 +3853,8 @@ tags:
         since: 6.0.15
         icon: table
         contains: block
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -3586,6 +3910,8 @@ tags:
         since: 6.0.15
         icon: bar-chart-line
         contains: block
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -3649,6 +3975,8 @@ tags:
             - howto_supply
             - howto_tool
             - howto_tip
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -3674,6 +4002,8 @@ tags:
         since: 6.0.15
         icon: arrow-right
         contains: block
+        stylesheets:
+            - data.css
         attributes:
             name:
                 type: text
@@ -3691,6 +4021,8 @@ tags:
         since: 6.0.15
         icon: box-seam
         contains: none
+        stylesheets:
+            - data.css
         attributes:
             name:
                 type: text
@@ -3708,6 +4040,8 @@ tags:
         since: 6.0.15
         icon: info-circle
         contains: block
+        stylesheets:
+            - data.css
     howto_tool:
         label: Tool
         description: 'A tool needed for a set of instructions and not used up, such as a drill or a ladder.'
@@ -3715,6 +4049,8 @@ tags:
         since: 6.0.15
         icon: tools
         contains: none
+        stylesheets:
+            - data.css
         attributes:
             name:
                 type: text
@@ -3728,6 +4064,8 @@ tags:
         since: 6.0.15
         icon: exclamation-diamond
         contains: block
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -3773,6 +4111,8 @@ tags:
         since: 6.0.15
         icon: geo-alt
         contains: block
+        stylesheets:
+            - data.css
         attributes:
             day:
                 type: number
@@ -3800,6 +4140,15 @@ tags:
         icon: briefcase
         contains: block
         schema_type: JobPosting
+        schema_properties:
+            datePosted: posted
+            description: '@content'
+            employmentType: employment
+            title: title
+            url: apply
+            validThrough: closes
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -3880,6 +4229,8 @@ tags:
             - versus_stat
             - gauge
             - goal_progress
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -3892,6 +4243,8 @@ tags:
         since: 6.0.15
         icon: check2-square
         contains: none
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -3921,6 +4274,8 @@ tags:
         since: 6.0.15
         icon: list-ul
         contains: block
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -3938,6 +4293,8 @@ tags:
         since: 6.0.15
         icon: tags
         contains: none
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -3964,6 +4321,8 @@ tags:
         since: 6.0.15
         icon: speedometer2
         contains: block
+        stylesheets:
+            - data.css
         attributes:
             label:
                 type: text
@@ -4002,6 +4361,8 @@ tags:
         since: 6.0.15
         icon: translate
         contains: block
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -4040,6 +4401,8 @@ tags:
         since: 6.0.15
         icon: clipboard-check
         contains: none
+        stylesheets:
+            - data.css
         attributes:
             date:
                 type: date
@@ -4059,6 +4422,8 @@ tags:
         since: 6.0.15
         icon: calendar3
         contains: none
+        stylesheets:
+            - data.css
         attributes:
             node:
                 type: node
@@ -4071,6 +4436,8 @@ tags:
         since: 6.0.15
         icon: clock-history
         contains: block
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -4121,6 +4488,8 @@ tags:
         since: 6.0.15
         icon: check-circle-fill
         contains: inline
+        stylesheets:
+            - data.css
         attributes:
             level:
                 type: select
@@ -4140,6 +4509,8 @@ tags:
         icon: journal-check
         inline: true
         contains: none
+        stylesheets:
+            - data.css
         attributes:
             act:
                 type: text
@@ -4167,6 +4538,8 @@ tags:
         allowed_children:
             - learning_objective
             - howto_step
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -4197,6 +4570,8 @@ tags:
         since: 6.0.15
         icon: shield-check
         contains: none
+        stylesheets:
+            - data.css
         attributes:
             license:
                 type: select
@@ -4242,6 +4617,8 @@ tags:
         since: 6.0.15
         icon: sliders
         contains: block
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -4298,6 +4675,8 @@ tags:
         icon: graph-up-arrow
         in_default_set: true
         contains: block
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -4365,6 +4744,8 @@ tags:
         contains: block
         allowed_children:
             - live_blog_update
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -4384,6 +4765,8 @@ tags:
         since: 6.0.15
         icon: clock
         contains: block
+        stylesheets:
+            - data.css
         attributes:
             date:
                 type: date
@@ -4407,6 +4790,10 @@ tags:
         icon: globe
         inline: true
         contains: none
+        javascript:
+            - local_time.js
+        stylesheets:
+            - data.css
         attributes:
             date:
                 type: date
@@ -4425,6 +4812,8 @@ tags:
         since: 6.0.15
         icon: wrench-adjustable
         contains: block
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -4473,6 +4862,8 @@ tags:
         since: 6.0.15
         icon: people
         contains: none
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -4498,6 +4889,8 @@ tags:
         since: 6.0.15
         icon: flag
         contains: block
+        stylesheets:
+            - data.css
         attributes:
             home:
                 type: text
@@ -4535,6 +4928,8 @@ tags:
         since: 6.0.15
         icon: star
         contains: none
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -4553,6 +4948,17 @@ tags:
         icon: clipboard-check
         contains: block
         schema_type: MedicalCondition
+        schema_properties:
+            alternateName: also
+            cause: causes
+            code: code
+            description: '@content'
+            name: title
+            possibleTreatment: treatment
+            riskFactor: risk
+            signOrSymptom: symptoms
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -4594,6 +5000,8 @@ tags:
             - agenda_item
             - action_item
             - decision_record
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -4631,6 +5039,8 @@ tags:
         since: 6.0.15
         icon: people
         contains: block
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -4664,6 +5074,8 @@ tags:
         since: 6.0.15
         icon: info-circle
         contains: block
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -4698,6 +5110,15 @@ tags:
         icon: film
         contains: block
         schema_type: Movie
+        schema_properties:
+            contentRating: age_rating
+            countryOfOrigin: country
+            dateCreated: year
+            description: '@content'
+            genre: genre
+            name: title
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -4744,6 +5165,14 @@ tags:
         allowed_children:
             - music_track
         schema_type: MusicAlbum
+        schema_properties:
+            datePublished: year
+            description: '@content'
+            genre: genre
+            name: title
+            numTracks: tracks
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -4785,6 +5214,8 @@ tags:
         contains: block
         allowed_children:
             - music_track
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -4797,6 +5228,8 @@ tags:
         since: 6.0.15
         icon: play-fill
         contains: none
+        stylesheets:
+            - data.css
         attributes:
             number:
                 type: number
@@ -4824,6 +5257,8 @@ tags:
         since: 6.0.15
         icon: table
         contains: none
+        stylesheets:
+            - data.css
         attributes:
             serving:
                 type: text
@@ -4870,6 +5305,8 @@ tags:
         contains: block
         allowed_children:
             - key_result
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -4891,6 +5328,14 @@ tags:
         icon: person-badge
         contains: block
         schema_type: Occupation
+        schema_properties:
+            description: '@content'
+            name: title
+            occupationalCategory: code
+            qualifications: qualifications
+            skills: skills
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -4928,6 +5373,8 @@ tags:
         since: 6.0.15
         icon: person-badge
         contains: block
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -4964,6 +5411,8 @@ tags:
         since: 6.0.15
         icon: diagram-3
         contains: block
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -4977,6 +5426,16 @@ tags:
         icon: building
         contains: block
         schema_type: Organization
+        schema_properties:
+            description: '@content'
+            foundingDate: founded
+            identifier: registration
+            legalName: legal_name
+            name: title
+            numberOfEmployees: employees
+            url: url
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -5019,6 +5478,8 @@ tags:
         icon: speedometer
         inline: true
         contains: none
+        stylesheets:
+            - data.css
         attributes:
             distance:
                 type: number
@@ -5039,6 +5500,8 @@ tags:
         since: 6.0.15
         icon: bar-chart-line
         contains: block
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -5090,6 +5553,8 @@ tags:
         since: 6.0.15
         icon: lightning
         contains: block
+        stylesheets:
+            - data.css
         attributes:
             number:
                 type: text
@@ -5133,6 +5598,8 @@ tags:
         since: 6.0.15
         icon: asterisk
         contains: block
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -5185,6 +5652,8 @@ tags:
         icon: link-45deg
         inline: true
         contains: none
+        stylesheets:
+            - data.css
         attributes:
             scheme:
                 type: select
@@ -5218,6 +5687,8 @@ tags:
         icon: circle-half
         in_default_set: true
         contains: block
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -5281,6 +5752,8 @@ tags:
         since: 6.0.15
         icon: table
         contains: none
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -5302,6 +5775,8 @@ tags:
         since: 6.0.15
         icon: star
         contains: block
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -5339,6 +5814,8 @@ tags:
         since: 6.0.15
         icon: people
         contains: block
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -5394,6 +5871,8 @@ tags:
         since: 6.0.15
         icon: hourglass-split
         contains: block
+        stylesheets:
+            - data.css
         attributes:
             label:
                 type: text
@@ -5425,6 +5904,8 @@ tags:
         since: 6.0.15
         icon: calendar3
         contains: none
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -5442,6 +5923,8 @@ tags:
         since: 6.0.15
         icon: megaphone
         contains: block
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -5472,6 +5955,13 @@ tags:
         icon: journal-text
         contains: block
         schema_type: PublicationIssue
+        schema_properties:
+            datePublished: date
+            description: '@content'
+            issueNumber: issue
+            name: title
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -5510,6 +6000,8 @@ tags:
         since: 6.0.15
         icon: reply
         contains: block
+        stylesheets:
+            - data.css
         attributes:
             author:
                 type: text
@@ -5534,6 +6026,8 @@ tags:
         icon: '123'
         inline: true
         contains: none
+        stylesheets:
+            - data.css
         attributes:
             value:
                 type: number
@@ -5558,6 +6052,8 @@ tags:
         contains: block
         allowed_children:
             - qa_answer
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -5577,6 +6073,8 @@ tags:
         since: 6.0.15
         icon: speedometer
         contains: none
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -5594,6 +6092,8 @@ tags:
         since: 6.0.15
         icon: people
         contains: none
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -5616,6 +6116,8 @@ tags:
         since: 6.0.15
         icon: arrows-expand-vertical
         contains: block
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -5667,6 +6169,8 @@ tags:
         since: 6.0.15
         icon: star
         contains: block
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -5688,6 +6192,10 @@ tags:
         since: 6.0.15
         icon: clock-history
         contains: block
+        javascript:
+            - rate_counter.js
+        stylesheets:
+            - data.css
         attributes:
             label:
                 type: text
@@ -5718,6 +6226,8 @@ tags:
         icon: circle-half
         inline: true
         contains: none
+        stylesheets:
+            - data.css
         attributes:
             part:
                 type: number
@@ -5750,6 +6260,8 @@ tags:
         contains: block
         allowed_children:
             - bibliography_entry
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -5769,6 +6281,8 @@ tags:
         since: 6.0.15
         icon: exclamation-triangle
         contains: block
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -5806,6 +6320,8 @@ tags:
         since: 6.0.15
         icon: arrow-clockwise
         contains: block
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -5863,6 +6379,8 @@ tags:
             - howto_tip
             - nutrition_facts
             - difficulty_level
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -5909,6 +6427,8 @@ tags:
         since: 6.0.15
         icon: list-ul
         contains: none
+        stylesheets:
+            - data.css
         attributes:
             amount:
                 type: text
@@ -5930,6 +6450,8 @@ tags:
         since: 6.0.15
         icon: stars
         contains: none
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -5947,6 +6469,8 @@ tags:
         since: 6.0.15
         icon: table
         contains: none
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -5964,6 +6488,8 @@ tags:
         since: 6.0.15
         icon: link-45deg
         contains: block
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -6006,6 +6532,10 @@ tags:
         icon: clock
         inline: true
         contains: none
+        javascript:
+            - relative_time.js
+        stylesheets:
+            - data.css
         attributes:
             date:
                 type: date
@@ -6030,6 +6560,8 @@ tags:
         since: 6.0.15
         icon: file-earmark-code
         contains: none
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -6066,6 +6598,15 @@ tags:
         allowed_children:
             - grant_info
         schema_type: ResearchProject
+        schema_properties:
+            alternateName: acronym
+            description: '@content'
+            dissolutionDate: end
+            foundingDate: start
+            name: title
+            url: url
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -6108,6 +6649,8 @@ tags:
         since: 6.0.15
         icon: arrow-repeat
         contains: block
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -6149,6 +6692,8 @@ tags:
         since: 6.0.15
         icon: exclamation-triangle
         contains: none
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -6168,6 +6713,8 @@ tags:
         contains: block
         allowed_children:
             - roadmap_item
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -6180,6 +6727,8 @@ tags:
         since: 6.0.15
         icon: flag
         contains: block
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -6206,6 +6755,8 @@ tags:
         since: 6.0.15
         icon: table
         contains: none
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -6228,6 +6779,8 @@ tags:
         since: 6.0.15
         icon: three-dots
         contains: block
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -6283,6 +6836,8 @@ tags:
         since: 6.0.15
         icon: calendar3
         contains: none
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -6304,6 +6859,13 @@ tags:
             - timeline_entry
             - bibliography_entry
         schema_type: CreativeWorkSeries
+        schema_properties:
+            description: '@content'
+            endDate: end
+            name: title
+            startDate: start
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -6335,6 +6897,8 @@ tags:
         since: 6.0.15
         icon: speedometer2
         contains: none
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -6371,6 +6935,8 @@ tags:
         since: 6.0.15
         icon: terminal
         contains: none
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -6388,6 +6954,8 @@ tags:
         since: 6.0.15
         icon: bar-chart-line
         contains: block
+        stylesheets:
+            - data.css
         attributes:
             test:
                 type: text
@@ -6428,6 +6996,8 @@ tags:
         since: 6.0.15
         icon: arrow-up-right
         contains: block
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -6486,6 +7056,15 @@ tags:
         allowed_children:
             - system_requirements
         schema_type: SoftwareApplication
+        schema_properties:
+            applicationCategory: category
+            description: '@content'
+            name: title
+            operatingSystem: os
+            softwareVersion: version
+            url: url
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -6536,6 +7115,8 @@ tags:
         since: 6.0.15
         icon: tag
         contains: block
+        stylesheets:
+            - data.css
         attributes:
             product:
                 type: text
@@ -6575,6 +7156,8 @@ tags:
         icon: graph-up-arrow
         inline: true
         contains: none
+        stylesheets:
+            - data.css
         attributes:
             values:
                 type: text
@@ -6594,6 +7177,8 @@ tags:
         since: 6.0.15
         icon: globe2
         contains: block
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -6651,6 +7236,14 @@ tags:
         icon: people
         contains: block
         schema_type: SportsTeam
+        schema_properties:
+            description: '@content'
+            foundingDate: founded
+            name: title
+            sport: sport
+            url: url
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -6689,6 +7282,8 @@ tags:
         icon: bookmark
         inline: true
         contains: none
+        stylesheets:
+            - data.css
         attributes:
             number:
                 type: text
@@ -6717,6 +7312,8 @@ tags:
         since: 6.0.15
         icon: list-task
         contains: block
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -6747,6 +7344,8 @@ tags:
         icon: '123'
         in_default_set: true
         contains: block
+        stylesheets:
+            - data.css
         attributes:
             value:
                 type: text
@@ -6789,6 +7388,14 @@ tags:
         icon: table
         contains: block
         schema_type: Observation
+        schema_properties:
+            measuredProperty: measured
+            observationAbout: area
+            observationDate: period
+            unitText: unit
+            value: value
+        stylesheets:
+            - data.css
         attributes:
             measured:
                 type: text
@@ -6822,6 +7429,8 @@ tags:
         since: 6.0.15
         icon: graph-up-arrow
         contains: block
+        stylesheets:
+            - data.css
         attributes:
             symbol:
                 type: text
@@ -6860,6 +7469,13 @@ tags:
         icon: building
         contains: block
         schema_type: EducationalOccupationalProgram
+        schema_properties:
+            applicationDeadline: deadline
+            description: '@content'
+            educationalCredentialAwarded: degree
+            name: title
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -6911,6 +7527,8 @@ tags:
         since: 6.0.15
         icon: '123'
         contains: block
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -6932,6 +7550,8 @@ tags:
         since: 6.0.15
         icon: bar-chart-line
         contains: block
+        stylesheets:
+            - data.css
         attributes:
             question:
                 type: text
@@ -6989,6 +7609,8 @@ tags:
         since: 6.0.15
         icon: layout-sidebar-inset
         contains: none
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -7020,6 +7642,8 @@ tags:
         allowed_children:
             - learning_objective
             - timeline_entry
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -7036,6 +7660,8 @@ tags:
         since: 6.0.15
         icon: person
         contains: block
+        stylesheets:
+            - data.css
         attributes:
             name:
                 type: text
@@ -7064,6 +7690,8 @@ tags:
         contains: block
         allowed_children:
             - team_member
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -7076,6 +7704,8 @@ tags:
         since: 6.0.15
         icon: briefcase
         contains: block
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -7126,6 +7756,8 @@ tags:
         since: 6.0.15
         icon: arrow-down-up
         contains: none
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -7155,6 +7787,8 @@ tags:
         contains: block
         allowed_children:
             - timeline_entry
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -7167,6 +7801,8 @@ tags:
         since: 6.0.15
         icon: calendar3
         contains: block
+        stylesheets:
+            - data.css
         attributes:
             when:
                 type: text
@@ -7188,6 +7824,8 @@ tags:
         since: 6.0.15
         icon: calendar3
         contains: block
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -7211,6 +7849,13 @@ tags:
         icon: geo-alt
         contains: block
         schema_type: TouristAttraction
+        schema_properties:
+            address: address
+            description: '@content'
+            name: title
+            url: url
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -7243,6 +7888,8 @@ tags:
         since: 6.0.15
         icon: signpost-split
         contains: block
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -7288,6 +7935,8 @@ tags:
         since: 6.0.15
         icon: arrow-right
         contains: none
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -7307,6 +7956,8 @@ tags:
         contains: block
         allowed_children:
             - itinerary_stop
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -7329,6 +7980,8 @@ tags:
         icon: arrow-up-right
         inline: true
         contains: none
+        stylesheets:
+            - data.css
         attributes:
             change:
                 type: number
@@ -7359,6 +8012,13 @@ tags:
         icon: play-fill
         contains: block
         schema_type: TVEpisode
+        schema_properties:
+            datePublished: aired
+            description: '@content'
+            episodeNumber: episode
+            name: title
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -7393,6 +8053,16 @@ tags:
         icon: display
         contains: block
         schema_type: TVSeries
+        schema_properties:
+            description: '@content'
+            endDate: last_year
+            genre: genre
+            name: title
+            numberOfEpisodes: episodes
+            numberOfSeasons: seasons
+            startDate: first_year
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -7437,6 +8107,8 @@ tags:
         icon: arrow-down-up
         inline: true
         contains: none
+        stylesheets:
+            - data.css
         attributes:
             value:
                 type: number
@@ -7482,6 +8154,8 @@ tags:
         since: 6.0.15
         icon: arrow-clockwise
         contains: block
+        stylesheets:
+            - data.css
         attributes:
             date:
                 type: date
@@ -7499,6 +8173,8 @@ tags:
         since: 6.0.15
         icon: speedometer2
         contains: none
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -7523,6 +8199,15 @@ tags:
         icon: speedometer
         contains: block
         schema_type: Vehicle
+        schema_properties:
+            description: '@content'
+            fuelType: fuel
+            manufacturer: make
+            name: title
+            seatingCapacity: seats
+            vehicleModelDate: year
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -7572,6 +8257,8 @@ tags:
         since: 6.0.15
         icon: circle-half
         contains: block
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -7610,6 +8297,14 @@ tags:
         icon: building
         contains: block
         schema_type: EventVenue
+        schema_properties:
+            address: address
+            description: '@content'
+            maximumAttendeeCapacity: capacity
+            name: title
+            url: url
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -7650,6 +8345,8 @@ tags:
         since: 6.0.15
         icon: arrow-down-up
         contains: block
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -7683,6 +8380,17 @@ tags:
         icon: puzzle
         contains: block
         schema_type: VideoGame
+        schema_properties:
+            contentRating: age_rating
+            datePublished: year
+            description: '@content'
+            gamePlatform: platforms
+            genre: genre
+            name: title
+            numberOfPlayers: players
+            publisher: publisher
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -7725,6 +8433,8 @@ tags:
         since: 6.0.15
         icon: translate
         contains: none
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -7754,6 +8464,8 @@ tags:
         since: 6.0.15
         icon: check2-square
         contains: block
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -7781,6 +8493,8 @@ tags:
         since: 6.0.15
         icon: bar-chart-line
         contains: block
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -7832,6 +8546,8 @@ tags:
         since: 6.0.15
         icon: sun
         contains: none
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -7853,6 +8569,8 @@ tags:
         since: 6.0.15
         icon: sun
         contains: block
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -7902,6 +8620,8 @@ tags:
         since: 6.0.15
         icon: tags
         contains: block
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -7919,6 +8639,8 @@ tags:
         since: 6.0.15
         icon: journal-check
         contains: none
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -7936,6 +8658,8 @@ tags:
         since: 6.0.15
         icon: arrow-repeat
         contains: none
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text
@@ -7968,6 +8692,10 @@ tags:
         icon: globe2
         contains: block
         interactive: true
+        javascript:
+            - world_clock.js
+        stylesheets:
+            - data.css
         attributes:
             title:
                 type: text

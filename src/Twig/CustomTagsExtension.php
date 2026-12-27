@@ -9,7 +9,9 @@ namespace Exponential\Platform\CustomTags\Twig;
 
 use Exponential\Platform\CustomTags\Consent\ConsentFacade;
 use Exponential\Platform\CustomTags\Consent\VideoFacade;
+use Exponential\Platform\CustomTags\Library\Attribute;
 use Exponential\Platform\CustomTags\Library\Library;
+use Exponential\Platform\CustomTags\Media\MediaResolver;
 use Twig\Extension\AbstractExtension;
 use Twig\TwigFunction;
 
@@ -26,6 +28,20 @@ use Twig\TwigFunction;
  * exp_custom_tag_choice_label(name, attribute, value): the label of a select or color value in the current language.
  * exp_custom_tag_url(value): an address safe for href (http, https, mailto, tel; a location link when a router can
  *     generate it), or '' for anything else.
+ *
+ * The templates ported from the kernel library (the tags with a script, and those whose meaning lies in their
+ * elements) read their values the way the kernel's templates read $customtag:
+ * exp_custom_tag(name, params): attr (printable strings: a safe address, a class-safe color, '1' or '' for a
+ *     boolean, the ISO date), value (typed: number, bool, location id, array( iso, timestamp ) for a date, the
+ *     default for an empty or invalid value), id (page-unique) and label.
+ * exp_custom_tag_text(english, params): a text of the kernel's tag templates in the current language
+ *     (translation domain custom_tags_texts; the English text is the id).
+ * exp_custom_tag_date(timestamp, format, custom): a date as the kernel's l10n / datetime operators write it.
+ * exp_custom_tag_time(month, day, year): a timestamp (the kernel's makedate); without arguments the current time.
+ * exp_custom_tag_int(value): the integer part of a number.
+ * exp_custom_tag_media(kind, parameters): an image, images, a file or files of the repository (MediaResolver).
+ * exp_custom_tag_media_labels(): the data-exp-l-* attributes with the button labels the media scripts use.
+ * exp_custom_tag_jsonld(name, tag, content): the schema.org JSON-LD element of a tag that declares a schema type.
  */
 final class CustomTagsExtension extends AbstractExtension
 {
@@ -53,6 +69,19 @@ final class CustomTagsExtension extends AbstractExtension
     private $requestStack;
     /** @var object|null a router (generate( route, parameters )) */
     private $router;
+    /** @var bool whether the stylesheets are linked */
+    private $stylesheets = true;
+    /** @var MediaResolver|object|null a resolver (fetch( kind, parameters )) */
+    private $media;
+
+    /** The media scripts' button labels: data-exp-l-<key> => English text (kernel customtag/media_labels.tpl) */
+    const MEDIA_LABELS = array( 'prev' => 'Previous', 'next' => 'Next', 'play' => 'Play', 'pause' => 'Pause', 'close' => 'Close',
+                                'zoomin' => 'Zoom in', 'zoomout' => 'Zoom out', 'left' => 'Look left', 'right' => 'Look right',
+                                'on' => 'Sound on', 'off' => 'Sound off', 'read' => 'Read aloud', 'stop' => 'Stop',
+                                'swap' => 'Show the other image', 'position' => 'Position' );
+
+    /** The translation domain of the template texts */
+    const TEXT_DOMAIN = 'custom_tags_texts';
 
     /**
      * @param Library $library
@@ -89,6 +118,14 @@ final class CustomTagsExtension extends AbstractExtension
             new TwigFunction( 'exp_custom_tag_attribute_label', array( $this, 'attributeLabel' ) ),
             new TwigFunction( 'exp_custom_tag_choice_label', array( $this, 'choiceLabel' ) ),
             new TwigFunction( 'exp_custom_tag_url', array( $this, 'url' ) ),
+            new TwigFunction( 'exp_custom_tag', array( $this, 'tag' ) ),
+            new TwigFunction( 'exp_custom_tag_text', array( $this, 'text' ) ),
+            new TwigFunction( 'exp_custom_tag_date', array( $this, 'date' ) ),
+            new TwigFunction( 'exp_custom_tag_time', array( $this, 'time' ) ),
+            new TwigFunction( 'exp_custom_tag_int', array( $this, 'integer' ) ),
+            new TwigFunction( 'exp_custom_tag_media', array( $this, 'media' ) ),
+            new TwigFunction( 'exp_custom_tag_media_labels', array( $this, 'mediaLabels' ), array( 'is_safe' => array( 'html' ) ) ),
+            new TwigFunction( 'exp_custom_tag_jsonld', array( $this, 'jsonLd' ), array( 'is_safe' => array( 'html' ) ) ),
         );
     }
 
@@ -103,10 +140,14 @@ final class CustomTagsExtension extends AbstractExtension
             return '';
         }
         $html = '';
-        $files = array( 'css/customtags.css' );
+        $files = $this->stylesheets ? array( 'css/customtags.css' ) : array();
         $definition = $this->library->resolve( (string)$name );
         if ( $definition )
         {
+            foreach ( $this->stylesheets ? $definition->get( 'stylesheets', array() ) : array() as $stylesheet )
+            {
+                $files[] = 'css/' . $stylesheet;
+            }
             foreach ( $definition->get( 'javascript', array() ) as $script )
             {
                 $files[] = 'js/' . $script;
@@ -310,6 +351,288 @@ final class CustomTagsExtension extends AbstractExtension
             }
         }
         return (string)$english;
+    }
+
+    /**
+     * Whether the stylesheets (the shared customtags.css and the family stylesheets) are linked; a project with its
+     * own styles switches them off (setting stylesheets: false). The scripts are linked either way.
+     *
+     * @param bool $enabled
+     */
+    public function setStylesheets( $enabled )
+    {
+        $this->stylesheets = (bool)$enabled;
+    }
+
+    /** @param MediaResolver|object|null $media the bundle's MediaResolver, or a project's object with fetch( kind, parameters ) */
+    public function setMediaResolver( $media )
+    {
+        $this->media = is_object( $media ) && method_exists( $media, 'fetch' ) ? $media : null;
+    }
+
+    /**
+     * The values of a tag the way the kernel's templates read $customtag.
+     *
+     * @param string $name the stored tag name
+     * @param array|null $params the stored values
+     * @return array array( attr, value, id, label )
+     */
+    public function tag( $name, $params )
+    {
+        $definition = $this->library->resolve( (string)$name );
+        $values = $this->params( $name, $params );
+        $attr = array();
+        $typed = array();
+        foreach ( $definition ? $definition->attributes() : array() as $attributeName => $attribute )
+        {
+            $value = isset( $values[$attributeName] ) && is_scalar( $values[$attributeName] ) ? (string)$values[$attributeName] : '';
+            $typed[$attributeName] = $this->typed( $attribute, $value );
+            $attr[$attributeName] = self::printable( $attribute, $typed[$attributeName] );
+        }
+        return array( 'attr' => $attr, 'value' => $typed, 'id' => $this->elementId( $definition ? $definition->id() : $name ),
+                      'label' => $this->label( $name ) );
+    }
+
+    /**
+     * The typed value of a stored value: the default when it is empty or invalid, null (false for a boolean) when
+     * there is none (the kernel's expCustomTagAttribute::normalize()).
+     *
+     * @param Attribute $attribute
+     * @param string $value
+     * @return mixed
+     */
+    private function typed( Attribute $attribute, $value )
+    {
+        if ( trim( $value ) === '' || $attribute->validate( $value ) !== null )
+        {
+            $default = $attribute->defaultValue();
+            if ( $default === null || $attribute->validate( (string)$default ) !== null )
+            {
+                return $attribute->type() === 'boolean' ? false : null;
+            }
+            $value = (string)$default;
+        }
+        $value = trim( $value );
+        switch ( $attribute->type() )
+        {
+            case 'number':
+                return preg_match( '/^-?[0-9]+$/', $value ) ? (int)$value : (float)$value;
+            case 'boolean':
+                return in_array( strtolower( $value ), array( 'true', '1', 'yes', 'on' ), true );
+            case 'node':
+            case 'image':
+                return (int)preg_replace( '#^(?:ezlocation|eznode)://#', '', $value );
+            case 'date':
+                $time = strtotime( substr( $value, 0, 10 ) . ' 00:00:00 UTC' );
+                return $time === false ? null : array( 'iso' => gmdate( 'Y-m-d', $time ), 'timestamp' => $time );
+            case 'url':
+                return $this->url( $value );
+            case 'color':
+                return preg_match( '/^[a-z][a-z0-9-]{0,63}$/', strtolower( $value ) ) ? strtolower( $value ) : null;
+            default:
+                return $value;
+        }
+    }
+
+    /**
+     * @param Attribute $attribute
+     * @param mixed $typed
+     * @return string the printable form (Twig escapes it)
+     */
+    private static function printable( Attribute $attribute, $typed )
+    {
+        if ( is_bool( $typed ) )
+        {
+            return $typed ? '1' : '';
+        }
+        if ( is_array( $typed ) )
+        {
+            return isset( $typed['iso'] ) ? (string)$typed['iso'] : '';
+        }
+        return $typed === null ? '' : (string)$typed;
+    }
+
+    /**
+     * @param string $english a text of the kernel's tag templates
+     * @param array|null $params placeholder => value
+     * @return string
+     */
+    public function text( $english, $params = array() )
+    {
+        $english = (string)$english;
+        $params = is_array( $params ) ? array_map( function ( $value ) { return is_scalar( $value ) ? (string)$value : ''; }, $params ) : array();
+        if ( $this->translator )
+        {
+            $text = (string)$this->translator->trans( $english, $params, self::TEXT_DOMAIN );
+            if ( $text !== '' )
+            {
+                return $text;
+            }
+        }
+        return strtr( $english, $params );
+    }
+
+    /**
+     * @param mixed $timestamp
+     * @param string $format shortdate, date, shortdatetime, datetime, shorttime, time, or custom (with $custom)
+     * @param string $custom the kernel's custom format: %X writes PHP's date( 'X' )
+     * @return string
+     */
+    public function date( $timestamp, $format = 'shortdate', $custom = '' )
+    {
+        if ( !is_numeric( $timestamp ) )
+        {
+            return '';
+        }
+        $timestamp = (int)$timestamp;
+        if ( (string)$format === 'custom' )
+        {
+            return (string)preg_replace_callback( '/%([A-Za-z%])/', function ( $match ) use ( $timestamp ) {
+                return $match[1] === '%' ? '%' : gmdate( $match[1], $timestamp );
+            }, (string)$custom );
+        }
+        $styles = array( 'shortdate' => array( 3, -1, 'Y-m-d' ), 'date' => array( 1, -1, 'j F Y' ),
+                         'shortdatetime' => array( 3, 3, 'Y-m-d H:i' ), 'datetime' => array( 1, 3, 'j F Y H:i' ),
+                         'shorttime' => array( -1, 3, 'H:i' ), 'time' => array( -1, 2, 'H:i:s' ) );
+        $style = isset( $styles[$format] ) ? $styles[$format] : $styles['shortdate'];
+        if ( class_exists( 'IntlDateFormatter' ) )
+        {
+            $formatter = new \IntlDateFormatter( $this->locale(), $style[0], $style[1], 'UTC' );
+            $text = $formatter->format( $timestamp );
+            if ( is_string( $text ) && $text !== '' )
+            {
+                return $text;
+            }
+        }
+        return gmdate( $style[2], $timestamp );
+    }
+
+    /**
+     * The kernel's makedate( month, day, year ) as a UTC timestamp; without arguments the current time.
+     *
+     * @param int|null $month
+     * @param int|null $day
+     * @param int|null $year
+     * @return int
+     */
+    public function time( $month = null, $day = null, $year = null )
+    {
+        if ( $month === null )
+        {
+            return time();
+        }
+        return (int)gmmktime( 0, 0, 0, (int)$month, $day === null ? 1 : (int)$day, $year === null ? (int)gmdate( 'Y' ) : (int)$year );
+    }
+
+    /**
+     * @param mixed $value
+     * @return int
+     */
+    public function integer( $value )
+    {
+        return is_numeric( $value ) ? (int)$value : 0;
+    }
+
+    /**
+     * @param string $kind image, images, file or files
+     * @param array|null $parameters node_id / parent_node_id, alias, kind, limit
+     * @return array|null|false an image or file (false when there is none), or a list
+     */
+    public function media( $kind, $parameters = array() )
+    {
+        $list = substr( (string)$kind, -1 ) === 's';
+        $result = $this->media ? $this->media->fetch( (string)$kind, is_array( $parameters ) ? $parameters : array() ) : null;
+        if ( $list )
+        {
+            return is_array( $result ) ? $result : array();
+        }
+        return is_array( $result ) ? $result : false;
+    }
+
+    /** @return string the data-exp-l-* attributes (with a leading space) */
+    public function mediaLabels()
+    {
+        $html = '';
+        foreach ( self::MEDIA_LABELS as $key => $english )
+        {
+            $html .= ' data-exp-l-' . $key . '="' . htmlspecialchars( $this->text( $english ), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8' ) . '"';
+        }
+        return $html;
+    }
+
+    /**
+     * @param string $name
+     * @param array $tag exp_custom_tag()
+     * @param string $content the rendered inner content
+     * @return string a <script type="application/ld+json"> element (data, not code) or ''
+     */
+    public function jsonLd( $name, $tag, $content = '' )
+    {
+        $definition = $this->library->resolve( (string)$name );
+        $type = $definition ? (string)$definition->get( 'schema_type', '' ) : '';
+        if ( $type === '' || !preg_match( '/^[A-Za-z]{1,60}$/', $type ) )
+        {
+            return '';
+        }
+        $values = is_array( $tag ) && isset( $tag['value'] ) && is_array( $tag['value'] ) ? $tag['value'] : array();
+        $data = array( '@context' => 'https://schema.org', '@type' => $type );
+        foreach ( (array)$definition->get( 'schema_properties', array() ) as $property => $source )
+        {
+            $value = null;
+            if ( $source === '@content' )
+            {
+                $value = self::plain( $content );
+            }
+            elseif ( array_key_exists( $source, $values ) )
+            {
+                $value = $values[$source];
+                if ( is_array( $value ) )
+                {
+                    $value = isset( $value['iso'] ) ? $value['iso'] : null;
+                }
+                elseif ( is_string( $value ) )
+                {
+                    $value = self::plain( $value );
+                }
+            }
+            if ( $value !== null && $value !== '' && $value !== false )
+            {
+                $data[(string)$property] = $value;
+            }
+        }
+        if ( count( $data ) === 2 )
+        {
+            return '';
+        }
+        $json = json_encode( $data, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE
+                                    | JSON_UNESCAPED_SLASHES | JSON_PARTIAL_OUTPUT_ON_ERROR );
+        return '<script type="application/ld+json">' . ( $json === false ? 'null' : $json ) . '</script>';
+    }
+
+    /**
+     * @param mixed $value
+     * @return string text without markup, control characters or runs of white space
+     */
+    private static function plain( $value )
+    {
+        if ( !is_scalar( $value ) )
+        {
+            return '';
+        }
+        $value = html_entity_decode( strip_tags( (string)$value ), ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+        $value = (string)preg_replace( '/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/u', '', $value );
+        return trim( (string)preg_replace( '/\s+/u', ' ', $value ) );
+    }
+
+    /** @return string the locale of the current request, or the default */
+    private function locale()
+    {
+        $request = $this->requestStack ? $this->requestStack->getCurrentRequest() : null;
+        if ( is_object( $request ) && method_exists( $request, 'getLocale' ) )
+        {
+            return (string)$request->getLocale();
+        }
+        return class_exists( 'Locale' ) ? (string)\Locale::getDefault() : 'en';
     }
 
     /** Forget what was written (long-running workers: one page per request). */

@@ -1,12 +1,7 @@
-{#- Library tag slideshow_deck (media family): Slide deck: Presentation slides, exported as images into a folder, shown one at a time with slide numbers.
-    Drafted from the kernel library: every value is escaped, addresses pass exp_custom_tag_url(), the inner
-    content is the rendered rich text. Override per design: templates/themes/<theme>/custom_tags/slideshow_deck.html.twig -#}
-{%- set p = exp_custom_tag_params(name, params|default({})) -%}
-{%- set heading_id = p['title']|default('') is not empty ? exp_custom_tag_id('slideshow_deck') : null -%}
-<section class="exp-tag exp-tag-slideshow-deck exp-tag-family-media" data-exp-tag="slideshow_deck"{% if heading_id %} aria-labelledby="{{ heading_id }}"{% endif %}>
-{%- if heading_id %}<p class="exp-tag__title" id="{{ heading_id }}">{{ p['title'] }}</p>{% endif -%}
-{%- if p['folder']|default('') is not empty or p['file']|default('') is not empty %}<dl class="exp-tag__fields">
-{%- if p['folder']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--folder"><dt>{{ exp_custom_tag_attribute_label(name, 'folder') }}</dt><dd>{% set href = exp_custom_tag_url(p['folder']) %}{% if href %}<a href="{{ href }}">{{ exp_custom_tag_attribute_label(name, 'folder') }}</a>{% else %}{{ exp_custom_tag_attribute_label(name, 'folder') }}{% endif %}</dd></div>{% endif %}
-{%- if p['file']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--file"><dt>{{ exp_custom_tag_attribute_label(name, 'file') }}</dt><dd>{% set href = exp_custom_tag_url(p['file']) %}{% if href %}<a href="{{ href }}">{{ exp_custom_tag_attribute_label(name, 'file') }}</a>{% else %}{{ exp_custom_tag_attribute_label(name, 'file') }}{% endif %}</dd></div>{% endif %}
-</dl>{% endif -%}
-</section>{{ exp_custom_tag_assets('slideshow_deck') }}
+{#- Library tag slideshow_deck (content.ini [slideshow_deck], family media): presentation slides (images of a folder) one at a time with slide numbers (javascript/customtags/exp-media-slider.js), and the original file as a download.
+    Ported from the kernel library template (content/datatype/view/ezxmltags/slideshow_deck.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/slideshow_deck.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+{% set v_images = exp_custom_tag_media('images', {('parent_node_id'): ct.value.folder, ('alias'): 'large', ('limit'): null}) %}{% set v_file = exp_custom_tag_media('file', {('node_id'): ct.value.file}) %}
+<section class="exp-tag exp-tag-slideshow-deck exp-tag-slider exp-tag-slider--single" data-exp-tag="slideshow_deck"{{ exp_custom_tag_media_labels() }} data-exp-slider="" data-exp-autoplay="0" aria-labelledby="{{ ct.id }}" aria-roledescription="{{ exp_custom_tag_text('slide deck') }}"><h3 class="exp-tag-slider__title" id="{{ ct.id }}">{{ ct.attr.title }}</h3><ol class="exp-tag-slider__track" tabindex="0">{% for v_i, v_image in v_images %}<li class="exp-tag-slider__slide" data-exp-slide="" aria-label="{{ (((exp_custom_tag_text('Slide %n of %count') ~ '') ~ '')|split('%n')|join((v_i + 1)) ~ '')|split('%count')|join(v_images|length) }}"><img class="exp-tag-slider__image" src="{{ v_image.url }}"{% if v_image.width %} width="{{ v_image.width }}" height="{{ v_image.height }}"{% endif %} alt="{{ v_image.alt }}" loading="lazy" decoding="async" /></li>{% endfor %}</ol>{% if v_file %}<p class="exp-tag-slideshow-deck__download"><a href="{{ v_file.url }}" download="{{ v_file.filename }}">{{ exp_custom_tag_text('Download the slides') }}</a></p>{% endif %}</section>{{ exp_custom_tag_jsonld(name, ct, content|default('')) }}{{ exp_custom_tag_assets('slideshow_deck') }}
