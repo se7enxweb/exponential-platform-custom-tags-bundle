@@ -1,12 +1,6 @@
-{#- Library tag image_zoom (media family): Zoomable image: An image with a magnifier that shows details when the reader points at it or presses a button.
-    Drafted from the kernel library: every value is escaped, addresses pass exp_custom_tag_url(), the inner
-    content is the rendered rich text. Override per design: templates/themes/<theme>/custom_tags/image_zoom.html.twig -#}
-{%- set p = exp_custom_tag_params(name, params|default({})) -%}
-<div class="exp-tag exp-tag-image-zoom exp-tag-family-media" data-exp-tag="image_zoom">
-{%- if p['image']|default('') is not empty or p['alt']|default('') is not empty or p['zoom']|default('') is not empty %}<dl class="exp-tag__fields">
-{%- if p['image']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--image"><dt>{{ exp_custom_tag_attribute_label(name, 'image') }}</dt><dd>{% set href = exp_custom_tag_url(p['image']) %}{% if href %}<a href="{{ href }}">{{ exp_custom_tag_attribute_label(name, 'image') }}</a>{% endif %}</dd></div>{% endif %}
-{%- if p['alt']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--alt"><dt>{{ exp_custom_tag_attribute_label(name, 'alt') }}</dt><dd>{{ p['alt'] }}</dd></div>{% endif %}
-{%- if p['zoom']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--zoom"><dt>{{ exp_custom_tag_attribute_label(name, 'zoom') }}</dt><dd>{{ p['zoom'] }}</dd></div>{% endif %}
-</dl>{% endif -%}
-{%- if content|default('')|trim is not empty %}<div class="exp-tag__body">{{ content|raw }}</div>{% endif -%}
-</div>{{ exp_custom_tag_assets('image_zoom') }}
+{#- Library tag image_zoom (content.ini [image_zoom], family media): an image with a magnifier (javascript/customtags/exp-image-zoom.js); without JavaScript the link opens the full image.
+    Ported from the kernel library template (content/datatype/view/ezxmltags/image_zoom.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/image_zoom.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+{% set v_img = exp_custom_tag_media('image', {('node_id'): ct.value.image, ('alias'): 'large'}) %}{% set v_alt = ct.attr.alt %}{% if ((v_alt == '') and v_img) %}{% set v_alt = v_img.alt %}{% endif %}<figure class="exp-tag exp-tag-image-zoom" data-exp-tag="image_zoom"{{ exp_custom_tag_media_labels() }} data-exp-zoom="{{ ct.value.zoom }}">{% if v_img %}<a class="exp-tag-image-zoom__link" href="{{ v_img.full_url }}" data-exp-zoom-full="{{ v_img.full_url }}"><img class="exp-tag-image-zoom__image" src="{{ v_img.url }}"{% if v_img.width %} width="{{ v_img.width }}" height="{{ v_img.height }}"{% endif %} alt="{{ v_alt }}" loading="lazy" decoding="async" /></a>{% else %}<p class="exp-tag-media__missing">{{ exp_custom_tag_text('This content cannot be shown.') }}</p>{% endif %}{% if ((content|default('') ~ '')|trim != '') %}<figcaption class="exp-tag-image-zoom__caption">{{ content|raw }}</figcaption>{% endif %}</figure>{{ exp_custom_tag_assets('image_zoom') }}

@@ -1,19 +1,34 @@
-{#- Library tag data_table (data family): Data table: A table of rows and columns from typed data or a source, which readers can sort and filter.
-    Drafted from the kernel library: every value is escaped, addresses pass exp_custom_tag_url(), the inner
-    content is the rendered rich text. Override per design: templates/themes/<theme>/custom_tags/data_table.html.twig -#}
-{%- set p = exp_custom_tag_params(name, params|default({})) -%}
-{%- set heading_id = p['title']|default('') is not empty ? exp_custom_tag_id('data_table') : null -%}
-<section class="exp-tag exp-tag-data-table exp-tag-family-data{% if ((p['sortable']|default('false')) ~ '')|lower in ['true', '1', 'yes', 'on'] %} exp-tag-data-table--sortable{% endif %}{% if ((p['filterable']|default('false')) ~ '')|lower in ['true', '1', 'yes', 'on'] %} exp-tag-data-table--filterable{% endif %}{% if p['format']|default('') in ['json', 'csv', 'feed'] %} exp-tag-data-table--format-{{ p['format'] }}{% endif %}" data-exp-tag="data_table"{% if heading_id %} aria-labelledby="{{ heading_id }}"{% endif %}>
-{%- if heading_id %}<p class="exp-tag__title" id="{{ heading_id }}">{{ p['title'] }}</p>{% endif -%}
-{%- if p['data']|default('') is not empty or p['series']|default('') is not empty or p['unit']|default('') is not empty or p['source']|default('') is not empty or p['format']|default('') is not empty or p['path']|default('') is not empty or p['label_field']|default('') is not empty or p['value_fields']|default('') is not empty %}<dl class="exp-tag__fields">
-{%- if p['data']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--data"><dt>{{ exp_custom_tag_attribute_label(name, 'data') }}</dt><dd>{{ p['data']|nl2br }}</dd></div>{% endif %}
-{%- if p['series']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--series"><dt>{{ exp_custom_tag_attribute_label(name, 'series') }}</dt><dd>{{ p['series'] }}</dd></div>{% endif %}
-{%- if p['unit']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--unit"><dt>{{ exp_custom_tag_attribute_label(name, 'unit') }}</dt><dd>{{ p['unit'] }}</dd></div>{% endif %}
-{%- if p['source']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--source"><dt>{{ exp_custom_tag_attribute_label(name, 'source') }}</dt><dd>{% set href = exp_custom_tag_url(p['source']) %}{% if href %}<a href="{{ href }}">{{ p['source'] }}</a>{% else %}{{ p['source'] }}{% endif %}</dd></div>{% endif %}
-{%- if p['format']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--format"><dt>{{ exp_custom_tag_attribute_label(name, 'format') }}</dt><dd>{{ exp_custom_tag_choice_label(name, 'format', p['format']) }}</dd></div>{% endif %}
-{%- if p['path']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--path"><dt>{{ exp_custom_tag_attribute_label(name, 'path') }}</dt><dd>{{ p['path'] }}</dd></div>{% endif %}
-{%- if p['label_field']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--label-field"><dt>{{ exp_custom_tag_attribute_label(name, 'label_field') }}</dt><dd>{{ p['label_field'] }}</dd></div>{% endif %}
-{%- if p['value_fields']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--value-fields"><dt>{{ exp_custom_tag_attribute_label(name, 'value_fields') }}</dt><dd>{{ p['value_fields'] }}</dd></div>{% endif %}
-</dl>{% endif -%}
-{%- if content|default('')|trim is not empty %}<div class="exp-tag__body">{{ content|raw }}</div>{% endif -%}
-</section>{{ exp_custom_tag_assets('data_table') }}
+{#- Library tag data_table (data family): A table of rows and columns from typed data, which readers can sort and filter.
+    Ported from the kernel library template (content/datatype/view/ezxmltags/data_table.tpl and its shared parts
+    customtag/data/chart.tpl and table.tpl, table mode): the same markup, so the kernel's data_table.js sorts and
+    filters it unchanged; the table is complete without JavaScript. The rows come from the data attribute
+    ("Label=1,2;Label=3,4"); a source address is not fetched by the Platform bundle, it is offered as a link.
+    Override per design: templates/themes/<theme>/custom_tags/data_table.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+{%- set labels = [] -%}{%- set raw = [] -%}{%- set k = 0 -%}{%- set series = [] -%}
+{%- for row in (ct.value.data|default('') ~ '')|split(';') -%}
+{%- if row|trim != '' -%}
+{%- set parts = row|split('=', 2) -%}
+{%- if parts|length > 1 %}{% set labels = labels|merge([parts[0]|trim]) %}{% set raw = raw|merge([parts[1]|trim]) %}
+{%- else %}{% set labels = labels|merge(['']) %}{% set raw = raw|merge([parts[0]|trim]) %}{% endif -%}
+{%- endif -%}
+{%- endfor -%}
+{%- if ct.attr.series|default('') != '' %}{% for s in (ct.attr.series ~ '')|split(',') %}{% set series = series|merge([s|trim]) %}{% endfor %}{% endif -%}
+{%- for r in raw %}{% set k = max(k, (r|split(','))|length) %}{% endfor -%}
+<figure class="exp-tag exp-tag-data-table exp-tag-data exp-tag-data--table" data-exp-tag="data_table"{% if ct.attr.title != '' %} aria-labelledby="{{ ct.id }}"{% endif %} {% if ct.value.sortable %} data-exp-sortable="1"{% endif %}{% if ct.value.filterable %} data-exp-filterable="1" data-exp-filter-label="{{ exp_custom_tag_text('Filter the table') }}"{% endif %}>
+{% if ct.attr.title != '' %}<figcaption class="exp-tag-data__title" id="{{ ct.id }}">{{ ct.attr.title }}</figcaption>{% endif %}
+{% if raw|length == 0 %}
+<p class="exp-tag-chart__empty">{{ exp_custom_tag_text('There is no data to show.') }}</p>
+{% else %}
+<table class="exp-tag-data__table">
+{% if ct.attr.title != '' %}<caption>{{ ct.attr.title }}</caption>{% endif %}
+<thead><tr><th scope="col">{{ exp_custom_tag_text('Label') }}</th>{% for s in 0..(k - 1) %}<th scope="col">{% if series[s] is defined %}{{ series[s] }}{% else %}{{ exp_custom_tag_text('Value') }}{% if k > 1 %} {{ s + 1 }}{% endif %}{% endif %}</th>{% endfor %}</tr></thead>
+<tbody>
+{% for i, label in labels %}{% set cells = raw[i]|split(',') %}<tr><th scope="row">{% if label != '' %}{{ label }}{% else %}{{ i + 1 }}{% endif %}</th>{% for s in 0..(k - 1) %}{% set x = cells[s] is defined ? cells[s]|trim : '' %}<td>{{ x matches '/^ *[+-]?([0-9]+([.][0-9]*)?|[.][0-9]+)([eE][+-]?[0-9]+)? *$/' ? x + 0 : 0 }}{% if ct.attr.unit|default('') != '' %} {{ ct.attr.unit }}{% endif %}</td>{% endfor %}</tr>
+{% endfor %}
+</tbody>
+</table>
+{% endif %}
+{% set source = ct.value.source|default('') ? exp_custom_tag_url(ct.value.source) : '' %}{% if source %}<p class="exp-tag-data__asof"><a href="{{ source }}" rel="noopener">{{ exp_custom_tag_text('Source') }}</a></p>{% endif %}
+{% if content|default('')|trim != '' %}<div class="exp-tag-data__note">{{ content|raw }}</div>{% endif %}
+</figure>{{ exp_custom_tag_assets('data_table') }}

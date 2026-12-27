@@ -1,10 +1,6 @@
-{#- Library tag alt_text_reveal (media family): Image with visible description: An image whose text alternative every reader can open and read below it.
-    Drafted from the kernel library: every value is escaped, addresses pass exp_custom_tag_url(), the inner
-    content is the rendered rich text. Override per design: templates/themes/<theme>/custom_tags/alt_text_reveal.html.twig -#}
-{%- set p = exp_custom_tag_params(name, params|default({})) -%}
-<div class="exp-tag exp-tag-alt-text-reveal exp-tag-family-media" data-exp-tag="alt_text_reveal">
-{%- if p['image']|default('') is not empty or p['alt']|default('') is not empty %}<dl class="exp-tag__fields">
-{%- if p['image']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--image"><dt>{{ exp_custom_tag_attribute_label(name, 'image') }}</dt><dd>{% set href = exp_custom_tag_url(p['image']) %}{% if href %}<a href="{{ href }}">{{ exp_custom_tag_attribute_label(name, 'image') }}</a>{% endif %}</dd></div>{% endif %}
-{%- if p['alt']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--alt"><dt>{{ exp_custom_tag_attribute_label(name, 'alt') }}</dt><dd>{{ p['alt']|nl2br }}</dd></div>{% endif %}
-</dl>{% endif -%}
-</div>{{ exp_custom_tag_assets('alt_text_reveal') }}
+{#- Library tag alt_text_reveal (content.ini [alt_text_reveal], family media): an image whose description every reader can open below it (<details>); the description is also its alternative text.
+    Ported from the kernel library template (content/datatype/view/ezxmltags/alt_text_reveal.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/alt_text_reveal.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+{% set v_img = exp_custom_tag_media('image', {('node_id'): ct.value.image, ('alias'): 'large'}) %}<figure class="exp-tag exp-tag-alt-text-reveal" data-exp-tag="alt_text_reveal">{% if v_img %}<img class="exp-tag-alt-text-reveal__image" src="{{ v_img.url }}"{% if v_img.width %} width="{{ v_img.width }}" height="{{ v_img.height }}"{% endif %} alt="{{ ct.attr.alt }}" loading="lazy" decoding="async" />{% else %}<p class="exp-tag-media__missing">{{ exp_custom_tag_text('This content cannot be shown.') }}</p>{% endif %}<details class="exp-tag-alt-text-reveal__details"><summary>{{ exp_custom_tag_text('Image description') }}</summary><p>{{ ct.attr.alt }}</p></details></figure>{{ exp_custom_tag_assets('alt_text_reveal') }}

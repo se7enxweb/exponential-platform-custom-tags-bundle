@@ -85,7 +85,8 @@ final class DraftCommand extends Command
                 $locales = DraftGenerator::localeMap( $shipped, array_keys( $manifest->labels() ) );
             }
             $scripts = array_map( 'basename', glob( $this->bundleDir . '/Resources/public/js/*.js' ) ?: array() );
-            $generator = new DraftGenerator( $manifest, $this->library, Exceptions::fromFile( $exceptionsFile ), $this->prefix, $scripts, $locales );
+            $stylesheets = self::familyStylesheets( $this->bundleDir );
+            $generator = new DraftGenerator( $manifest, $this->library, Exceptions::fromFile( $exceptionsFile ), $this->prefix, $scripts, $locales, $stylesheets );
             $files = $generator->files();
         }
         catch ( \InvalidArgumentException $e )
@@ -111,5 +112,14 @@ final class DraftCommand extends Command
         }
         $output->writeln( 'PASS ' . count( $generator->pending() ) . ' tag(s) drafted, ' . count( $files ) . " file(s) in $directory" );
         return 0;
+    }
+
+    /**
+     * @param string $bundleDir the bundle's src directory
+     * @return string[] the family stylesheets the bundle ships (Resources/public/css, without the shared customtags.css)
+     */
+    public static function familyStylesheets( $bundleDir )
+    {
+        return array_values( array_diff( array_map( 'basename', glob( $bundleDir . '/Resources/public/css/*.css' ) ?: array() ), array( 'customtags.css' ) ) );
     }
 }

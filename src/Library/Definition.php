@@ -55,7 +55,9 @@ final class Definition
             'interactive' => !empty( $data['interactive'] ),
             'consent' => isset( $data['consent'] ) ? (string)$data['consent'] : '',
             'schema_type' => isset( $data['schema_type'] ) ? (string)$data['schema_type'] : '',
+            'schema_properties' => isset( $data['schema_properties'] ) && is_array( $data['schema_properties'] ) ? array_map( 'strval', $data['schema_properties'] ) : array(),
             'javascript' => self::stringList( isset( $data['javascript'] ) ? $data['javascript'] : array() ),
+            'stylesheets' => self::stringList( isset( $data['stylesheets'] ) ? $data['stylesheets'] : array() ),
             'template' => isset( $data['template'] ) ? (string)$data['template'] : '',
         );
         foreach ( $this->data['javascript'] as $script )
@@ -63,6 +65,13 @@ final class Definition
             if ( !preg_match( '/^[a-z0-9][a-z0-9_\-]*\.js$/', $script ) )
             {
                 throw new \InvalidArgumentException( "Tag '$id': javascript '$script' must be a file name in Resources/public/js" );
+            }
+        }
+        foreach ( $this->data['stylesheets'] as $stylesheet )
+        {
+            if ( !preg_match( '/^[a-z0-9][a-z0-9_\-]*\.css$/', $stylesheet ) || $stylesheet === 'customtags.css' )
+            {
+                throw new \InvalidArgumentException( "Tag '$id': stylesheet '$stylesheet' must be a family stylesheet in Resources/public/css" );
             }
         }
         foreach ( $this->data['aliases'] as $alias )
