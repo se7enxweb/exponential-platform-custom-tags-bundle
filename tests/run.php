@@ -461,6 +461,7 @@ $renderPorted = function ( $name, array $params, $content ) use ( $portedTwig, $
 $markup = json_decode( (string)file_get_contents( __DIR__ . '/fixtures/kernel-markup.json' ), true );
 $different = array();
 $unsafe = array();
+$doubleEscaped = array();
 foreach ( $markup['tags'] as $id => $expected )
 {
     $definition = $library->resolve( $id );
@@ -479,10 +480,37 @@ foreach ( $markup['tags'] as $id => $expected )
     {
         $unsafe[] = $id;
     }
+    if ( preg_match( '/&amp;(?:amp|lt|gt|quot|#[0-9]+|[a-z]+);/', $html ) )
+    {
+        $doubleEscaped[] = $id;
+    }
 }
 $check( 'MK-01 every tag ported from the kernel has the kernel\'s markup (elements, classes, data and aria attributes, ids) ('
         . count( $markup['tags'] ) . ' tags)', count( $markup['tags'] ) >= 160 && !$different, implode( ' | ', array_slice( $different, 0, 3 ) ) );
 $check( 'MK-02 no inline script, style or event handler in a ported tag (strict CSP)', !$unsafe, implode( ', ', $unsafe ) );
+$check( 'MK-15 no ported tag escapes an entity twice (the kernel prints its built strings unescaped)', !$doubleEscaped, implode( ', ', $doubleEscaped ) );
+$notPorted = array();
+foreach ( array_keys( $markup['tags'] ) as $id )
+{
+    foreach ( (array)$library->resolve( $id )->get( 'allowed_children', array() ) as $child )
+    {
+        if ( !isset( $markup['tags'][$child] ) && !in_array( $child, array( 'data_table', 'defined_term' ), true ) )
+        {
+            $notPorted[] = "$id: $child";
+        }
+    }
+}
+$tabsHtml = $renderPorted( 'tabs', array( 'label' => 'Tabs' ), $renderPorted( 'tab_panel', array( 'title' => 'One' ), '<p>1</p>' ) );
+$check( 'MK-16 every item tag of a ported container is ported too, so its script finds the markup it reads (tab titles)',
+        !$notPorted && strpos( $tabsHtml, 'class="exp-tag-tab-panel__title"' ) !== false, implode( ', ', $notPorted ) );
+$fileHtml = $renderPorted( 'file_attachment', array( 'file' => '9', 'label' => 'Brochure' ), '' );
+$check( 'MK-17 file_attachment: a download link to the file with its type and size, as in the kernel',
+        strpos( $fileHtml, '<a class="exp-tag-file__link" href="' . MarkupSignature::FILE['url'] . '" download="' . MarkupSignature::FILE['filename'] . '">Brochure</a>' ) !== false
+        && strpos( $fileHtml, '(MP4, 1.00 MB)' ) !== false, $fileHtml );
+$check( 'MK-18 exp_custom_tag_size writes sizes as the kernel\'s si( byte, auto ): bytes below a kilobyte, else two decimals',
+        $portedExtension->size( 0 ) === '0 B' && $portedExtension->size( 512 ) === '512 B' && $portedExtension->size( 1536 ) === '1.50 kB'
+        && $portedExtension->size( 1048576 ) === '1.00 MB' && $portedExtension->size( 'x' ) === '0 B',
+        $portedExtension->size( 1536 ) . ' / ' . $portedExtension->size( 1048576 ) );
 $wbr = $render( 'word_break', array( 'hyphen' => 'false' ), '' );
 $shy = $render( 'word_break', array( 'hyphen' => 'true' ), '' );
 $check( 'MK-03 word_break: a break opportunity (<wbr>), with a hyphen a soft hyphen', strpos( $wbr, '<wbr />' ) !== false && strpos( $shy, '&shy;' ) !== false && strpos( $shy, '<wbr' ) === false, $wbr . $shy );
