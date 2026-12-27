@@ -86,6 +86,7 @@ Die aus dem Kernel portierten Templates (unten) lesen die Werte so, wie die Temp
 | `exp_custom_tag_date(zeitstempel, format)` | Ein Datum, wie der Kernel es schreibt (`shortdate`, `date`, `shortdatetime`, `datetime`, `custom` mit Buchstaben wie `%Y`). |
 | `exp_custom_tag_time(monat, tag, jahr)` | Ein Zeitstempel (`makedate` des Kernels); ohne Argumente die aktuelle Zeit. |
 | `exp_custom_tag_media(art, parameter)` | Ein Bild (`image`), Bilder (`images`), eine Datei (`file`) oder Dateien (`files`) des Repositorys nach Location-ID (unten). |
+| `exp_custom_tag_size(bytes)` | Eine Dateigröße wie im Kernel: `1,00 MB`, `512 B` (binäre Präfixe, zwei Nachkommastellen in der aktuellen Sprache). |
 | `exp_custom_tag_media_labels()` | Die `data-exp-l-*`-Attribute mit den übersetzten Schaltflächentexten der Medienskripte. |
 | `exp_custom_tag_jsonld(name, tag, content)` | Das schema.org-JSON-LD-Element eines Tags mit Schema-Typ (Daten, kein Skript). |
 
@@ -95,11 +96,14 @@ Twig, nur `content` wird roh ausgegeben; keine Inline-Styles (Farben, Radius und
 
 ## Tags mit Aussehen und Verhalten des Kernels
 
-168 Tags werden mit dem Markup des Kernels dargestellt, aus seinen Templates nach Twig portiert: die 98 Tags, die im
+200 Tags werden mit dem Markup des Kernels dargestellt, aus seinen Templates nach Twig portiert: die 98 Tags, die im
 Kernel ein Skript haben (Akkordeon, Reiter, Countdowns, Rechner, Karussells, Galerien, Player, Datentabellen,
-Kopier-Schaltflächen und die übrigen), und 70 Tags, deren Bedeutung in ihren Elementen liegt (`<wbr>` und der weiche
-Trennstrich von `word_break`, `<abbr>`, `<kbd>`, `<mark>`, `<q>`, `<del>`/`<ins>`, `<ruby>`, `<details>`, `<dfn>`,
-`<sub>`/`<sup>` und weitere). Markup, Klassen, IDs sowie data- und aria-Attribute sind die des Kernels, daher laufen
+Kopier-Schaltflächen und die übrigen), die Element-Tags, die diese nutzen (`tab_panel`, `content_option`, `step`,
+`scrollytelling_step`), 70 Tags, deren Bedeutung in ihren Elementen liegt (`<wbr>` und der weiche Trennstrich von
+`word_break`, `<abbr>`, `<kbd>`, `<mark>`, `<q>`, `<del>`/`<ins>`, `<ruby>`, `<details>`, `<dfn>`, `<sub>`/`<sup>`
+und weitere), und 28 Tags, die Bilder und Dateien des Repositorys zeigen (`figure`, `file_attachment` und `file_list`
+mit Download-Link, Typ und Größe, `pdf_viewer`, `responsive_picture`, `image_mosaic`, die Podcast- und Audio-Tags und
+die übrigen). Markup, Klassen, IDs sowie data- und aria-Attribute sind die des Kernels, daher laufen
 seine Skripte und Stylesheets unverändert; die Tests vergleichen jeden dieser Tags mit der Darstellung des Kernels.
 
 - **Skripte** sind die Dateien des Kernels (`Resources/public/js`, von `exponential:custom-tags:sync` unverändert mit
@@ -125,7 +129,7 @@ seine Skripte und Stylesheets unverändert; die Tests vergleichen jeden dieser T
 
 Die Bibliothek enthält die 1.003 Tags der Kernel-Bibliothek (layout 252, media 251, commerce 250, data 250) mit
 denselben IDs, Aliasen, Attributen, Optionen und Beschriftungen; `bin/console exponential:custom-tags:list` listet sie.
-`callout`, `collapsible_section` und `video_player` haben eigens für die Plattform geschriebene Templates, 168 Tags die
+`callout`, `collapsible_section` und `video_player` haben eigens für die Plattform geschriebene Templates, 200 Tags die
 des Kernels (oben); die übrigen nutzen die Templates des Entwurfsgenerators mit denselben Regeln (maskierte Werte,
 sichere Adressen, nichts vor der Einwilligung geladen).
 

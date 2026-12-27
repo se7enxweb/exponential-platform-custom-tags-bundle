@@ -1,15 +1,6 @@
-{#- Library tag static_map (media family): Static map: A map picture from the media library with a link to the place on OpenStreetMap, with no third-party requests.
-    Drafted from the kernel library: every value is escaped, addresses pass exp_custom_tag_url(), the inner
-    content is the rendered rich text. Override per design: templates/themes/<theme>/custom_tags/static_map.html.twig -#}
-{%- set p = exp_custom_tag_params(name, params|default({})) -%}
-{%- set heading_id = p['title']|default('') is not empty ? exp_custom_tag_id('static_map') : null -%}
-<section class="exp-tag exp-tag-static-map exp-tag-family-media" data-exp-tag="static_map"{% if heading_id %} aria-labelledby="{{ heading_id }}"{% endif %}>
-{%- if heading_id %}<p class="exp-tag__title" id="{{ heading_id }}">{{ p['title'] }}</p>{% endif -%}
-{%- if p['image']|default('') is not empty or p['latitude']|default('') is not empty or p['longitude']|default('') is not empty or p['zoom']|default('') is not empty %}<dl class="exp-tag__fields">
-{%- if p['image']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--image"><dt>{{ exp_custom_tag_attribute_label(name, 'image') }}</dt><dd>{% set href = exp_custom_tag_url(p['image']) %}{% if href %}<a href="{{ href }}">{{ exp_custom_tag_attribute_label(name, 'image') }}</a>{% endif %}</dd></div>{% endif %}
-{%- if p['latitude']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--latitude"><dt>{{ exp_custom_tag_attribute_label(name, 'latitude') }}</dt><dd>{{ p['latitude'] }}</dd></div>{% endif %}
-{%- if p['longitude']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--longitude"><dt>{{ exp_custom_tag_attribute_label(name, 'longitude') }}</dt><dd>{{ p['longitude'] }}</dd></div>{% endif %}
-{%- if p['zoom']|default('') is not empty %}<div class="exp-tag__field exp-tag__field--zoom"><dt>{{ exp_custom_tag_attribute_label(name, 'zoom') }}</dt><dd>{{ p['zoom'] }}</dd></div>{% endif %}
-</dl>{% endif -%}
-{%- if content|default('')|trim is not empty %}<div class="exp-tag__body">{{ content|raw }}</div>{% endif -%}
-</section>{{ exp_custom_tag_assets('static_map') }}
+{#- Library tag static_map (content.ini [static_map], family media): a map picture from the media library and a link to the place on OpenStreetMap; nothing is loaded from a third party.
+    Ported from the kernel library template (content/datatype/view/ezxmltags/static_map.tpl): the same markup, classes and
+    data attributes, so the kernel's script and stylesheet work unchanged; values come escaped from exp_custom_tag().
+    Override per design: templates/themes/<theme>/custom_tags/static_map.html.twig -#}
+{%- set ct = exp_custom_tag(name, params|default({})) -%}
+{% set v_img = exp_custom_tag_media('image', {('node_id'): ct.value.image, ('alias'): 'large'}) %}{% set v_href = ('https://www.openstreetmap.org/?mlat=' ~ ct.value.latitude ~ '&mlon=' ~ ct.value.longitude ~ '#map=' ~ ct.value.zoom ~ '/' ~ ct.value.latitude ~ '/' ~ ct.value.longitude) %}<figure class="exp-tag exp-tag-static-map" data-exp-tag="static_map" aria-labelledby="{{ ct.id }}">{% if v_img %}<a class="exp-tag-static-map__link" href="{{ v_href }}"><img class="exp-tag-static-map__image" src="{{ v_img.url }}"{% if v_img.width %} width="{{ v_img.width }}" height="{{ v_img.height }}"{% endif %} alt="{{ ct.attr.title }}" loading="lazy" decoding="async" /></a>{% endif %}<figcaption class="exp-tag-static-map__caption"><a id="{{ ct.id }}" href="{{ v_href }}">{{ ct.attr.title }}</a> ({{ exp_custom_tag_text('map on OpenStreetMap') }}){{ content|raw }}</figcaption></figure>{{ exp_custom_tag_jsonld(name, ct, content|default('')) }}{{ exp_custom_tag_assets('static_map') }}
