@@ -3488,6 +3488,12 @@ tags:
                 type: text
                 max: 200
                 label: Title
+            limit:
+                type: number
+                default: '24'
+                min: 1
+                max: 100
+                label: 'Number of items'
     image_spin:
         label: '360 product spin'
         description: 'An object turned around by dragging or with a slider, from a folder of photos taken in a circle.'
@@ -6855,6 +6861,12 @@ tags:
             file:
                 type: node
                 label: File
+            limit:
+                type: number
+                default: '100'
+                min: 1
+                max: 100
+                label: 'Number of items'
     social_post_card:
         label: 'Social post card'
         description: 'A post from a social network shown as a static card with a link, with no third-party requests.'
@@ -8628,6 +8640,9 @@ tags:
             poster:
                 type: image
                 label: 'Poster image'
+            captions:
+                type: node
+                label: Captions
             transcript:
                 type: node
                 required: true
