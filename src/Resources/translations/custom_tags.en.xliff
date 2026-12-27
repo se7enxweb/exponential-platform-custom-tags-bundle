@@ -5118,6 +5118,10 @@
         <source>ezrichtext.custom_tags.command_synopsis.label</source>
         <target>Command synopsis</target>
       </trans-unit>
+      <trans-unit id="206622dbdb14c27acccecd4e173cc1607ac2bba6" resname="ezrichtext.custom_tags.comment_list.attributes.classes.label">
+        <source>ezrichtext.custom_tags.comment_list.attributes.classes.label</source>
+        <target>Content classes</target>
+      </trans-unit>
       <trans-unit id="f11c5f5c5e50b6a50b2ddf9157d34c2329ca72b0" resname="ezrichtext.custom_tags.comment_list.attributes.limit.label">
         <source>ezrichtext.custom_tags.comment_list.attributes.limit.label</source>
         <target>Number of items</target>
@@ -9274,6 +9278,10 @@
         <source>ezrichtext.custom_tags.event.label</source>
         <target>Event</target>
       </trans-unit>
+      <trans-unit id="33ab28cb6b72f609701077ab967d392fb88eda40" resname="ezrichtext.custom_tags.event_list.attributes.classes.label">
+        <source>ezrichtext.custom_tags.event_list.attributes.classes.label</source>
+        <target>Content classes</target>
+      </trans-unit>
       <trans-unit id="89a74c4cdbc24cafa1acfe660a2694a67a2749d9" resname="ezrichtext.custom_tags.event_list.attributes.layout.choices.cards.label">
         <source>ezrichtext.custom_tags.event_list.attributes.layout.choices.cards.label</source>
         <target>Cards</target>
@@ -12938,6 +12946,10 @@
         <source>ezrichtext.custom_tags.image_mosaic.attributes.folder.label</source>
         <target>Image folder</target>
       </trans-unit>
+      <trans-unit id="908144e76dde31f8fb2077c0e87d9528eea1fa4e" resname="ezrichtext.custom_tags.image_mosaic.attributes.limit.label">
+        <source>ezrichtext.custom_tags.image_mosaic.attributes.limit.label</source>
+        <target>Number of items</target>
+      </trans-unit>
       <trans-unit id="25da34b6dc6b0ada3f429c3822a675162892c5fc" resname="ezrichtext.custom_tags.image_mosaic.attributes.pattern.choices.one_three.label">
         <source>ezrichtext.custom_tags.image_mosaic.attributes.pattern.choices.one_three.label</source>
         <target>One three</target>
@@ -16281,6 +16293,10 @@
       <trans-unit id="8630c1fa23573c0785519a05a4aa8dec6daa8e38" resname="ezrichtext.custom_tags.megaphone_episode.label">
         <source>ezrichtext.custom_tags.megaphone_episode.label</source>
         <target>Megaphone episode</target>
+      </trans-unit>
+      <trans-unit id="c60c58655858931c44dcd26a78d49e7b4cb4f2c1" resname="ezrichtext.custom_tags.member_list.attributes.classes.label">
+        <source>ezrichtext.custom_tags.member_list.attributes.classes.label</source>
+        <target>Content classes</target>
       </trans-unit>
       <trans-unit id="b8badf1bf26ad88e9bd7e82c2f27b66f49dc6a28" resname="ezrichtext.custom_tags.member_list.attributes.layout.choices.cards.label">
         <source>ezrichtext.custom_tags.member_list.attributes.layout.choices.cards.label</source>
@@ -24690,6 +24706,10 @@
         <source>ezrichtext.custom_tags.slideshow_deck.attributes.folder.label</source>
         <target>Image folder</target>
       </trans-unit>
+      <trans-unit id="0f979a20ce923def2f44e24edb2d0dced4290f59" resname="ezrichtext.custom_tags.slideshow_deck.attributes.limit.label">
+        <source>ezrichtext.custom_tags.slideshow_deck.attributes.limit.label</source>
+        <target>Number of items</target>
+      </trans-unit>
       <trans-unit id="3117e6410bbf1c2d8041a7c082590d4d87398f67" resname="ezrichtext.custom_tags.slideshow_deck.attributes.title.label">
         <source>ezrichtext.custom_tags.slideshow_deck.attributes.title.label</source>
         <target>Title</target>
@@ -29721,6 +29741,10 @@
       <trans-unit id="c763aa3abfd24ce416076b690a1770c0eceb9362" resname="ezrichtext.custom_tags.video_popup.label">
         <source>ezrichtext.custom_tags.video_popup.label</source>
         <target>Video pop-up</target>
+      </trans-unit>
+      <trans-unit id="1caae3432ec09020895a14ef4375cc53c1545a57" resname="ezrichtext.custom_tags.video_transcript.attributes.captions.label">
+        <source>ezrichtext.custom_tags.video_transcript.attributes.captions.label</source>
+        <target>Captions</target>
       </trans-unit>
       <trans-unit id="a5c26e0933f0b5278c1eac48db7cbda44e9451e1" resname="ezrichtext.custom_tags.video_transcript.attributes.file.label">
         <source>ezrichtext.custom_tags.video_transcript.attributes.file.label</source>
