@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 6.0.0 (2026-12-30)
 
 - Added: 168 tags with the kernel's own markup, look and behavior, ported from the kernel templates to Twig: the 98
   tags with a script (accordion, tabs, countdowns, calculators, carousels, galleries, players, data_table, copy
