@@ -17,11 +17,8 @@ configuration at runtime.
 ## Install
 
 ```bash
-composer require "se7enxweb/exponential-platform-custom-tags-bundle:^3.0@dev"
+composer require se7enxweb/exponential-platform-custom-tags-bundle:^3.0
 ```
-
-Until the first release of this branch Packagist has only its development version (`3.x-dev`), so the
-constraint names it; from the release on, `composer require se7enxweb/exponential-platform-custom-tags-bundle` is enough.
 
 Register the bundle (Symfony Flex does it for you):
 
