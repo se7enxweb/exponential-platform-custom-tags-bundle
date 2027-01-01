@@ -29,7 +29,8 @@ tags:
 | Schlüssel | Bedeutung |
 | --- | --- |
 | `label`, `description` | Englische Texte; Übersetzungen kommen aus `custom_tags.<locale>.xliff`. |
-| `family` | layout, text, media, data, commerce, marketing oder eine eigene; bestimmt auch das Symbol. |
+| `family` | layout, text, media, data, commerce, marketing oder eine eigene. |
+| `icon` | Das Symbol in der Werkzeugleiste: der Name eines Symbols in `Resources/public/icons/custom-tags.svg`. Ohne Angabe oder bei einem Namen, den die Datei nicht enthält, bekommt der Tag das Symbol seiner Familie. |
 | `since` | Die Bibliotheksversion, mit der der Tag kam (dieselbe Nummer wie in der Kernel-Bibliothek). |
 | `inline` | `true` für einen Tag innerhalb eines Absatzes. |
 | `in_default_set` | Wird mit `tag_set: default` angeboten. |

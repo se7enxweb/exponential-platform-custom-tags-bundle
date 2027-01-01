@@ -169,6 +169,42 @@ $check( 'RC-04 AlloyEditor: a toolbar per tag', isset( $alloy['toolbars']['callo
 $alloy25 = ( new RichTextConfigBuilder( $library, '@ezdesign', 'alloyeditor-admin-ui', array() ) )->editorSettings( array( 'callout' ) );
 $check( 'RC-04 AlloyEditor 2.5: only the custom_tags list (no siteaccess toolbars)', $alloy25 === array( 'custom_tags' => array( 'callout' ) ) );
 
+preg_match_all( '/<symbol id="([^"]+)" viewBox="[0-9. ]+"[^>]*>(?=<)/', (string)file_get_contents( $root . '/src/Resources/public/icons/custom-tags.svg' ), $matches );
+$symbols = array_fill_keys( $matches[1], true );
+$without = array();
+foreach ( $library->definitions() as $id => $definition )
+{
+    if ( !isset( $symbols[(string)$definition->get( 'icon', '' )] ) )
+    {
+        $without[] = $id . ' (' . $definition->get( 'icon', '' ) . ')';
+    }
+}
+$check( 'RC-05 the icon file holds the symbol every library tag names (exponential:custom-tags:sync is current)', !$without,
+        count( $without ) . ' without a symbol: ' . implode( ', ', array_slice( $without, 0, 5 ) ) );
+$without = array();
+foreach ( $customTags as $id => $entry )
+{
+    list( $file, $symbol ) = explode( '#', $entry['icon'], 2 );
+    if ( $file !== RichTextConfigBuilder::ICON_SPRITE || !isset( $symbols[$symbol] ) )
+    {
+        $without[] = $id . ' (' . $symbol . ')';
+    }
+}
+$check( 'RC-05 every configured icon is in the icon file', !$without, implode( ', ', array_slice( $without, 0, 5 ) ) );
+$own = ( new RichTextConfigBuilder( new Library( array(
+    new Definition( 'known', array( 'family' => 'media', 'icon' => 'megaphone' ) ),
+    new Definition( 'unknown', array( 'family' => 'media', 'icon' => 'no-such-icon' ) ),
+    new Definition( 'plain', array( 'family' => 'data' ) ),
+    new Definition( 'own_family', array( 'family' => 'house' ) ),
+) ), '@ibexadesign', 'ckeditor5', array() ) )->customTags();
+$icons = array();
+foreach ( $own as $id => $entry )
+{
+    $icons[$id] = substr( $entry['icon'], strlen( RichTextConfigBuilder::ICON_SPRITE ) + 1 );
+}
+$check( 'RC-05 a tag without a symbol of its own gets the icon of its family, else the general one',
+        $icons === array( 'known' => 'megaphone', 'own_family' => 'family-general', 'plain' => 'family-data', 'unknown' => 'family-media' ), json_encode( $icons ) );
+
 // --- Container: the prepend writes the rich text configuration -----------------------------------------------
 $container = new ContainerBuilder();
 $container->setParameter( 'kernel.project_dir', $root );
