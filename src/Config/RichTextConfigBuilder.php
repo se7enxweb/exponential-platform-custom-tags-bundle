@@ -19,6 +19,12 @@ final class RichTextConfigBuilder
 {
     const ICON_SPRITE = '/bundles/exponentialplatformcustomtags/icons/custom-tags.svg';
 
+    /** The same file in the bundle: only the symbols it holds are named in the configuration */
+    const ICON_FILE = '/Resources/public/icons/custom-tags.svg';
+
+    /** @var bool[]|null the symbols of ICON_FILE by id */
+    private static $symbols;
+
     /** @var Library */
     private $library;
     /** @var string */
@@ -136,12 +142,44 @@ final class RichTextConfigBuilder
             }
             $attributes[$name] = $spec;
         }
-        $icon = $definition->get( 'icon' ) !== '' ? $definition->get( 'icon' ) : 'family-' . $definition->family();
         return array(
             'template' => $definition->template( $this->designNamespace ),
-            'icon' => self::ICON_SPRITE . '#' . $icon,
+            'icon' => self::ICON_SPRITE . '#' . self::icon( $definition ),
             'is_inline' => $definition->isInline(),
             'attributes' => $attributes,
         );
+    }
+
+    /**
+     * The symbol of a tag: its own icon, else the icon of its family, else the general one. A name the icon file
+     * does not hold (a project's own tag or family) would leave an empty button in the toolbar.
+     *
+     * @param Definition $definition
+     * @return string
+     */
+    private static function icon( Definition $definition )
+    {
+        $symbols = self::symbols();
+        foreach ( array( (string)$definition->get( 'icon', '' ), 'family-' . $definition->family() ) as $name )
+        {
+            if ( isset( $symbols[$name] ) )
+            {
+                return $name;
+            }
+        }
+        return 'family-general';
+    }
+
+    /**
+     * @return bool[] true by symbol id
+     */
+    private static function symbols()
+    {
+        if ( self::$symbols === null )
+        {
+            preg_match_all( '/<symbol id="([^"]+)"/', (string)file_get_contents( dirname( __DIR__ ) . self::ICON_FILE ), $matches );
+            self::$symbols = array_fill_keys( $matches[1], true );
+        }
+        return self::$symbols;
     }
 }
