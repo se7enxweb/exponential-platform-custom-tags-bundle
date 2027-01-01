@@ -49,6 +49,9 @@ liest einen Checkout des Kernels (keine Installation nötig) und schreibt in die
   kopiert, damit portierte Templates und das Verhalten des Kernels im Gleichschritt bleiben. Eine Datei, die der Kernel
   nicht mehr hat, wird gemeldet, nie gelöscht; `--no-assets` lässt sie unberührt. Das eigene `customtags.css` des
   Bundles wird nie verändert.
+- `public/icons/custom-tags.svg`: das Symbol zu jedem `icon`, das ein Tag der Bibliothek nennt, aus dem Symbolsatz des
+  Kernels (`share/icons/bootstrap-icons`, Bootstrap Icons, MIT; der Lizenztext wird neben die Datei kopiert). Die
+  Familiensymbole in derselben Datei gehören dem Bundle und bleiben. `--no-assets` lässt auch diese Datei unberührt.
 - `config/consent-providers.yaml`: die Tabelle der Einwilligungsanbieter des Kernels und seine erlaubten Frame-Hosts
   (`[CustomTagSettings] ConsentFrameHosts[]`); `--no-providers` lässt sie unberührt.
 

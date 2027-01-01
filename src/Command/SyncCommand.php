@@ -38,6 +38,9 @@ use Symfony\Component\Yaml\Yaml;
  *   customtags/*.js to Resources/public/js, design/standard/stylesheets/customtags/*.css to Resources/public/css),
  *   so the ported templates and the kernel's behavior stay in step. A file the kernel no longer has is reported,
  *   not removed.
+ * - the toolbar icons: for every icon a library tag names, its symbol from the kernel's icon set
+ *   (share/icons/bootstrap-icons, MIT), written after the family symbols to Resources/public/icons/custom-tags.svg,
+ *   and the license text of the set next to it.
  *
  * It writes into the bundle's own Resources. The output has no timestamp: the same kernel gives the same bytes.
  *
@@ -53,6 +56,9 @@ final class SyncCommand extends Command
 
     /** The kernel's asset directories => the bundle's */
     const ASSETS = array( 'design/standard/javascript/customtags' => 'js', 'design/standard/stylesheets/customtags' => 'css' );
+
+    /** The kernel's icon set */
+    const ICONS = 'share/icons/bootstrap-icons';
 
     /** @var Library */
     private $library;
@@ -80,7 +86,7 @@ final class SyncCommand extends Command
              ->addOption( 'kernel', null, InputOption::VALUE_REQUIRED, 'a checkout of the Exponential kernel' )
              ->addOption( 'locales', null, InputOption::VALUE_REQUIRED, 'more languages to add, comma separated (de, fr, pt_BR or de=ger-DE; remembered in Resources/config/translation-locales.yaml)', '' )
              ->addOption( 'no-providers', null, InputOption::VALUE_NONE, 'leave the consent providers as they are' )
-             ->addOption( 'no-assets', null, InputOption::VALUE_NONE, 'leave the scripts and stylesheets as they are' );
+             ->addOption( 'no-assets', null, InputOption::VALUE_NONE, 'leave the scripts, stylesheets and icons as they are' );
     }
 
     protected function execute( InputInterface $input, OutputInterface $output ): int
@@ -99,6 +105,7 @@ final class SyncCommand extends Command
         if ( !$input->getOption( 'no-assets' ) )
         {
             $failed = !$this->assets( $kernel, $output ) || $failed;
+            $failed = !$this->icons( $kernel, $output ) || $failed;
         }
         $failed = !$this->translations( $kernel, (string)$input->getOption( 'locales' ), $output ) || $failed;
         return $failed ? 1 : 0;
@@ -168,6 +175,69 @@ final class SyncCommand extends Command
                               . ( $stale ? '; not in the kernel any more (remove by hand if unused): ' . implode( ', ', $stale ) : '' ) );
         }
         return $ok;
+    }
+
+    /**
+     * Writes the symbols of the icons the library's tags name behind the bundle's own family symbols.
+     *
+     * @param string $kernel
+     * @param OutputInterface $output
+     * @return bool
+     */
+    private function icons( $kernel, OutputInterface $output )
+    {
+        $directory = $this->bundleDir . '/Resources/public/icons';
+        $file = $directory . '/custom-tags.svg';
+        $license = $kernel . '/' . self::ICONS . '/LICENSE';
+        $lines = array();
+        foreach ( explode( "\n", (string)file_get_contents( $file ) ) as $line )
+        {
+            if ( strpos( $line, '<svg ' ) === 0 || strpos( $line, '<symbol id="family-' ) === 0 )
+            {
+                $lines[] = $line;
+            }
+        }
+        if ( !$lines || !is_file( $license ) )
+        {
+            $output->writeln( "FAIL $file or $license not found" );
+            return false;
+        }
+        $names = array();
+        foreach ( $this->library->definitions() as $definition )
+        {
+            $name = (string)$definition->get( 'icon', '' );
+            if ( $name !== '' )
+            {
+                $names[$name] = $name;
+            }
+        }
+        sort( $names, SORT_STRING );
+        $missing = array();
+        foreach ( $names as $name )
+        {
+            $source = $kernel . '/' . self::ICONS . '/svg/' . $name . '.svg';
+            if ( !preg_match( '/^[a-z0-9\-]+$/', $name ) || !is_file( $source )
+              || !preg_match( '#<svg[^>]* viewBox="([0-9. ]+)"[^>]*>(.*)</svg>#s', (string)file_get_contents( $source ), $match ) )
+            {
+                $missing[] = $name;
+                continue;
+            }
+            $lines[] = '<symbol id="' . $name . '" viewBox="' . $match[1] . '" fill="currentColor">' . trim( preg_replace( '/\s*\n\s*/', '', $match[2] ) ) . '</symbol>';
+        }
+        if ( $missing )
+        {
+            $output->writeln( "FAIL $file left as it is, no symbol in the kernel for: " . implode( ', ', $missing ) );
+            return false;
+        }
+        $lines[] = '</svg>';
+        if ( file_put_contents( $file, implode( "\n", $lines ) . "\n" ) === false
+          || file_put_contents( $directory . '/LICENSE-bootstrap-icons', (string)file_get_contents( $license ) ) === false )
+        {
+            $output->writeln( "FAIL $directory could not be written" );
+            return false;
+        }
+        $output->writeln( 'PASS ' . count( $names ) . " tag icons in $file" );
+        return true;
     }
 
     /**
