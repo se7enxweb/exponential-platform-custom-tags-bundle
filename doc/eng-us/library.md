@@ -29,7 +29,8 @@ tags:
 | Key | Meaning |
 | --- | --- |
 | `label`, `description` | English texts; translations come from `custom_tags.<locale>.xliff`. |
-| `family` | layout, text, media, data, commerce, marketing or your own; also picks the toolbar icon. |
+| `family` | layout, text, media, data, commerce, marketing or your own. |
+| `icon` | The toolbar icon: the name of a symbol in `Resources/public/icons/custom-tags.svg`. Without one, or with a name the file does not hold, the tag gets the icon of its family. |
 | `since` | The library release the tag arrived in (the same number as in the kernel library). |
 | `inline` | `true` for a tag inside a paragraph. |
 | `in_default_set` | Offered by `tag_set: default`. |
