@@ -53,6 +53,9 @@ reads a checkout of the kernel (no installation needed) and rewrites, in the bun
   (`design/standard/javascript/customtags`) and family style sheets (`design/standard/stylesheets/customtags`),
   copied unchanged, so the ported templates and the kernel's behavior stay in step. A file the kernel no longer has
   is reported, never removed; `--no-assets` leaves them alone. The bundle's own `customtags.css` is never touched.
+- `public/icons/custom-tags.svg`: the symbol of every icon a library tag names, from the kernel's icon set
+  (`share/icons/bootstrap-icons`, Bootstrap Icons, MIT; its license text is copied next to the file). The family
+  symbols in the same file are the bundle's own and stay. `--no-assets` leaves the file alone too.
 - `config/consent-providers.yaml`: the kernel's consent provider table and its allowed frame hosts
   (`[CustomTagSettings] ConsentFrameHosts[]`); `--no-providers` leaves it alone.
 

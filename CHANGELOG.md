@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- Fixed: Every tag shows its icon in the editor toolbar. The library names an icon for each tag, but the icon file held
+  only the symbols of the families, so the buttons were empty. The file now holds the 319 icons the library names
+  (Bootstrap Icons, MIT; the license text is next to the file).
+- Fixed: A tag of your own whose `icon` or `family` has no symbol in the file gets the icon of its family, else the
+  general one.
+- Updated: exponential:custom-tags:sync also writes the icon file from the kernel's icon set.
+
 - Added: 168 tags with the kernel's own markup, look and behavior, ported from the kernel templates to Twig: the 98
   tags with a script (accordion, tabs, countdowns, calculators, carousels, galleries, players, data_table, copy
   buttons ...) and 70 tags whose meaning lies in their elements (word_break gives <wbr> or a soft hyphen, abbr, kbd,
