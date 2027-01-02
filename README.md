@@ -20,6 +20,25 @@ configuration at runtime.
 composer require se7enxweb/exponential-platform-custom-tags-bundle:^3.0
 ```
 
+Projects made from the Exponential Platform Legacy and Nexus templates need nothing more. In a project of your own on
+PHP 8.1 or earlier, name these packages in the same command. Composer does not install versions with a known security
+advisory, and the corrected releases of the original packages need a newer PHP version; these packages have the
+corrections for the earlier ones.
+
+| PHP | Also require |
+| --- | --- |
+| 8.2 and newer | nothing |
+| 8.1 | `"se7enxweb/jwt:^3.4.7 \|\| ^4.3.2"` |
+| 8.0, 7.4 | the same and `"se7enxweb/twig:^2.16.9 \|\| ^3.11.9"` |
+| 7.3 | the same two and `"se7enxweb/friendsofsymfony-http-cache:^2.17.1.1"` |
+
+For example on PHP 8.0:
+
+```bash
+composer require "se7enxweb/exponential-platform-custom-tags-bundle:^3.0" \
+    "se7enxweb/jwt:^3.4.7 || ^4.3.2" "se7enxweb/twig:^2.16.9 || ^3.11.9"
+```
+
 Register the bundle (Symfony Flex does it for you):
 
 ```php
