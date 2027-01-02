@@ -22,7 +22,7 @@
         "php": "^7.4 || ^8.0",
         "ext-dom": "*",
         "ext-json": "*",
-        "se7enxweb/fieldtype-richtext": "^4.6.33.1",
+        "se7enxweb/fieldtype-richtext": "^4.6.33.5",
         "symfony/config": "^5.4",
         "symfony/console": "^5.4",
         "symfony/dependency-injection": "^5.4",
