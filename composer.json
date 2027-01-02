@@ -12,7 +12,7 @@
         "php": "^8.4",
         "ext-dom": "*",
         "ext-json": "*",
-        "se7enxweb/fieldtype-richtext": "^6.0.0.1",
+        "se7enxweb/fieldtype-richtext": "^6.0.0.4",
         "symfony/config": "^8.1",
         "symfony/console": "^8.1",
         "symfony/dependency-injection": "^8.1",
