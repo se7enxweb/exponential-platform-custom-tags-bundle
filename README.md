@@ -23,11 +23,10 @@ composer require "se7enxweb/exponential-platform-custom-tags-bundle:^2.0@dev"
 Until the first release of this branch Packagist has only its development version (`2.x-dev`), so the
 constraint names it; from the release on, `composer require se7enxweb/exponential-platform-custom-tags-bundle` is enough.
 
-Register the bundle (Symfony Flex does it for you):
+Register the bundle in `app/AppKernel.php`, in the list of `registerBundles()`:
 
 ```php
-// config/bundles.php
-Exponential\Platform\CustomTags\ExponentialPlatformCustomTagsBundle::class => ['all' => true],
+new Exponential\Platform\CustomTags\ExponentialPlatformCustomTagsBundle(),
 ```
 
 Install the public assets (`bin/console assets:install`) and clear the cache. The curated default set of tags now
