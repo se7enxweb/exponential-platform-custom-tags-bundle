@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 3.0.1 (2027-01-02)
 
 - Fixed: Editors can insert the tags. Block tags have a button in the add menu of the editor, inline tags in the toolbar
   of selected text. Until now only the toolbar of a tag that was already in the text was there.
