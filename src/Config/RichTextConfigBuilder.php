@@ -105,16 +105,25 @@ final class RichTextConfigBuilder
         }
         elseif ( $this->editor === 'alloyeditor' )
         {
+            // the button that inserts a tag: block tags in the add menu, inline tags in the toolbar of selected text,
+            // both after the editor's own buttons
             $toolbars = array();
+            $insert = array( 'ezadd' => array(), 'text' => array() );
+            $priority = 0;
             foreach ( $offered as $id )
             {
                 $definition = $this->library->resolve( $id );
+                $insert[$definition && $definition->isInline() ? 'text' : 'ezadd'][$id] = array( 'priority' => --$priority );
                 $toolbars[$id] = array( 'buttons' => $definition && $definition->isInline()
                     ? array( 'ezcustomtagedit' => array( 'priority' => 20 ), 'ezblockremove' => array( 'priority' => 10 ) )
                     : array( 'ezmoveup' => array( 'priority' => 80 ), 'ezmovedown' => array( 'priority' => 70 ),
                              'ezcustomtagedit' => array( 'priority' => 60 ), 'ezanchor' => array( 'priority' => 50 ),
                              'ezembedleft' => array( 'priority' => 40 ), 'ezembedcenter' => array( 'priority' => 30 ),
                              'ezembedright' => array( 'priority' => 20 ), 'ezblockremove' => array( 'priority' => 10 ) ) );
+            }
+            foreach ( array_filter( $insert ) as $toolbar => $buttons )
+            {
+                $toolbars[$toolbar] = array( 'buttons' => $buttons );
             }
             $settings['toolbars'] = $toolbars;
         }

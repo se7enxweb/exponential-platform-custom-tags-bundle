@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Fixed: Editors can insert the tags. Block tags have a button in the add menu of the editor, inline tags in the toolbar
+  of selected text. Until now only the toolbar of a tag that was already in the text was there.
 - Fixed: Every tag shows its icon in the editor toolbar. The library names an icon for each tag, but the icon file held
   only the symbols of the families, so the buttons were empty. The file now holds the 319 icons the library names
   (Bootstrap Icons, MIT; the license text is next to the file).
