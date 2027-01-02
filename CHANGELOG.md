@@ -1,7 +1,9 @@
 # Changelog
 
-## Unreleased
+## 4.0.1 (2027-01-02)
 
+- Updated: The package needs se7enxweb/fieldtype-richtext 4.6.33.5 or newer. With an older version, a text with a tag the
+  editor does not offer does not open and cannot be published.
 - Fixed: Every tag shows its icon in the editor toolbar. The library names an icon for each tag, but the icon file held
   only the symbols of the families, so the buttons were empty. The file now holds the 319 icons the library names
   (Bootstrap Icons, MIT; the license text is next to the file).
